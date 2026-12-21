@@ -9,7 +9,7 @@ export const DEFAULT_MODEL = "claude-v5.5-sonnet";
 
 /** The three address presets offered on the page: a base URL to start from, and a hint for the model field. */
 export const PRESETS = {
-  aicommons: { url: "https://<stage>.execute-api.us-west-2.amazonaws.com/v1", model: DEFAULT_MODEL },
+  aicommons: { url: "https://<stage>.execute-api.us-east-1.amazonaws.com/v1", model: DEFAULT_MODEL },
   huggingface: { url: "https://router.huggingface.co/v1", model: "<provider>/<model>" },
   own: { url: "https://", model: "" },
 };

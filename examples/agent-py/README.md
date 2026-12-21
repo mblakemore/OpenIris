@@ -72,7 +72,7 @@ agent.py has the gateway built in, so the avatar needs nothing extra. Start the 
 the same way:
 
 ```
-export AICOMMONS_BASE_URL="https://<stage>.execute-api.us-west-2.amazonaws.com/v1"
+export AICOMMONS_BASE_URL="https://<stage>.execute-api.us-east-1.amazonaws.com/v1"
 export AICOMMONS_API_KEY="<key>"
 python agent.py --backend-main aicommons --backend-summary aicommons "your task"
 ```

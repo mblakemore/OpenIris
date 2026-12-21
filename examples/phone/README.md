@@ -15,7 +15,7 @@ called directly from the page.
    no sheet in front of her — with a **Start a call** button once she has finished loading.
 2. Press **Start a call** to open the sign-in sheet, then fill in a base URL and a key. Three presets under the
    base-URL field fill in a starting address:
-   - **UCSB AI Commons** — the base URL looks like `https://<stage>.execute-api.us-west-2.amazonaws.com/v1`.
+   - **UCSB AI Commons** — the base URL looks like `https://<stage>.execute-api.us-east-1.amazonaws.com/v1`.
    - **Hugging Face** — `https://router.huggingface.co/v1`, a Hugging Face access token as the key, and a model
      name like `<provider>/<model>` in the Model field.
    - **Your own server** — any `https://` address you run yourself (for example, reachable over Tailscale).

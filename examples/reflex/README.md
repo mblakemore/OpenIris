@@ -70,7 +70,7 @@ over each other. The holding line is queued first, so it is always ahead of the 
 
    - **Your own server** - any `https://` address you run yourself (for example over Tailscale), or `http://` on
      your own machine.
-   - **UCSB AI Commons** - a base URL shaped like `https://<stage>.execute-api.us-west-2.amazonaws.com/v1`.
+   - **UCSB AI Commons** - a base URL shaped like `https://<stage>.execute-api.us-east-1.amazonaws.com/v1`.
    - **Hugging Face** - `https://router.huggingface.co/v1`, a Hugging Face access token as the key, and a model name
      like `<provider>/<model>`.
 

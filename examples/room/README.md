@@ -42,7 +42,7 @@ the kit (see `voice-to-voice`'s `adapters/brain.js`):
 An "Example to fill in" dropdown offers three starting points as placeholders, not three separate code paths — picking
 one only changes the hint text and the greyed-out example in each field, never a value you have already typed:
 
-- **UCSB AI Commons** — a base URL shaped like `https://<stage>.execute-api.us-west-2.amazonaws.com/v1`, reached
+- **UCSB AI Commons** — a base URL shaped like `https://<stage>.execute-api.us-east-1.amazonaws.com/v1`, reached
   either directly, or through `/brain` on this page's own server when it is started with `--proxy` pointed at one
   of your own.
 - **Hugging Face** — `https://router.huggingface.co/v1`, with a Hugging Face access token as the bearer token and a
