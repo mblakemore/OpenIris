@@ -54,9 +54,11 @@ const setupStatus = (text, kind = "") => { $("setup-status").textContent = text;
 /** The call can start only once the avatar has loaded and a base URL and a key have both been typed in. The
  * splash's own button ("Start a call", opening the sign-in sheet) only needs the avatar, not credentials yet. */
 function refreshCallBtn() {
+  // During a call the sheet is the settings, opened over the call: its button only goes back to it.
   const ready = avatarReady && $("base-url").value.trim() && $("api-key").value.trim();
-  $("callbtn").disabled = !ready;
-  if (avatarReady) $("callbtn").textContent = "Start call";
+  $("callbtn").disabled = !live && !ready;
+  if (avatarReady || live) $("callbtn").textContent = live ? "Back to the call" : "Start call";
+  $("callnote").hidden = live;
   $("opensetup").disabled = !avatarReady;
   $("opensetup").textContent = avatarReady ? "Start a call" : "Loading the avatar…";
 }
@@ -271,9 +273,10 @@ $("opensetup").onclick = () => {
 // ---- starting and ending the call
 $("callbtn").onclick = () => {
   if ($("callbtn").disabled) return;
+  if (live) { $("setup").hidden = true; return; }                // back to the call: whatever changed applies from her next line
   stage.unlock();                                            // inside the click: audio may start from now on
   $("setup").hidden = true; $("chrome").hidden = false;
-  live = true; elevenLabsBroken = false; updateState();
+  live = true; elevenLabsBroken = false; updateState(); refreshCallBtn();
   for (const id of ["text", "send"]) $(id).disabled = false;
   if (!Recognition) { $("mic").disabled = true; $("mic").title = "This browser has no speech recognition"; } else $("mic").disabled = false;
   setEars();
@@ -285,8 +288,9 @@ $("endcall").onclick = () => {
   updateState();
   $("transcript").textContent = ""; entries = new Map(); messages = []; n = 0;
   $("corsnote").hidden = true;
-  $("chrome").hidden = true; $("setup").hidden = false;
+  $("chrome").hidden = true; $("setup").hidden = false; refreshCallBtn();
 };
+$("opensettings").onclick = () => { $("setup").hidden = false; $("setup").scrollTop = 0; };
 $("type").onsubmit = e => {
   e.preventDefault();
   const text = $("text").value.trim(); if (!text) return;

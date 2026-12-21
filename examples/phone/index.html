@@ -74,7 +74,7 @@
       memory, and never logged or written down.
     </p>
     <button id="callbtn" class="primary" disabled>Loading the avatar…</button>
-    <p class="note">Enter a base URL and a key above, then press Start call, to begin.</p>
+    <p class="note" id="callnote">Enter a base URL and a key above, then press Start call, to begin.</p>
     <p id="setup-status" class="status" role="status"></p>
     <p class="note"><a href="README.md">How it works (README)</a> · <a href="https://github.com/mblakemore/OpenIris">OpenIris on GitHub</a></p>
   </section>
@@ -115,7 +115,10 @@
         own docs. A server of your own can simply allow this page's origin.
       </p>
 
-      <button id="endcall" class="primary">End call</button>
+      <div class="row" id="callbuttons">
+        <button id="opensettings" type="button" title="Change the avatar, voice, model or instructions without ending the call">Settings</button>
+        <button id="endcall" class="primary">End call</button>
+      </div>
     </div>
   </section>
 

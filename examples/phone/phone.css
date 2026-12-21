@@ -46,6 +46,11 @@ button[aria-pressed=true] { background: #7a2f2f; border-color: #a44; color: var(
 /* ---- the call screen: a phone-call shape, the avatar large and centred ---- */
 #stage { position: relative; margin: 10px 0; border-radius: 16px; overflow: hidden; background: #0b0c0f; }
 #canvas { display: block; width: 100%; aspect-ratio: 704 / 793; }
+/* The picture is dragged and tapped: nothing on it or around it (the state pill, the splash button, the title, any
+   button) is text to select, so a drag that strays off the face highlights nothing. The transcript and the fields stay
+   selectable. */
+header, #stage, button, summary, .pill { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#stage { -webkit-tap-highlight-color: transparent; }
 .pill { position: absolute; left: 10px; top: 10px; margin: 0; display: flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: rgba(15, 16, 19, .78); border: 1px solid var(--line); font-size: 12.5px; letter-spacing: .02em; }
 #dot { width: 9px; height: 9px; border-radius: 50%; background: var(--state); box-shadow: 0 0 9px var(--state); }
 .select-pill { left: auto; right: 10px; padding: 3px 8px; }
