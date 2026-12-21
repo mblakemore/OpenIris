@@ -89,8 +89,8 @@ function refreshCallBtn() {
   $("opensetup").textContent = avatarReady ? "Start a call" : "Loading the avatar…";
 }
 
-// The download, on the splash: a bar and the megabytes so far. The full model is about 44 MB.
-const MB = { full: 44.3, small: 27.5, tiny: 3.9 }[QUALITY];
+// The download, on the splash: a bar and the megabytes so far. The full model is about 43 MB.
+const MB = { full: 43.2, small: 27.5, tiny: 3.9 }[QUALITY];
 function showProgress(f) {
   const pct = Math.round(Math.min(1, Math.max(0, f)) * 100);
   $("loadfill").style.width = pct + "%"; $("loadbar").setAttribute("aria-valuenow", String(pct));
@@ -119,6 +119,12 @@ try {
     voiceName: await resolveVoiceFor("male", navigator.language),
     pose: { zoom: 1.15, pitch: -0.3 },
     pointer: false,                                            // the picture's presses are his to follow (below), not a drag of the view
+    // His persona, and the limits his model needs: his open smile and smile-ah ghost (doubled lip lines) at middle
+    // weights, so they are not used, and his smile and eye smile are held low while he talks. From the model's guide.
+    behaviour: {
+      persona: { seed: 73, thinkDir: "up-left", leanIn: 0 },
+      config: { noControls: ["xSmileOpen", "xSmileAh"], speakingCaps: { smile: 0.25, xEyeSmile: 0.15 } },
+    },
     onProgress: showProgress,
     onCaption: () => {},
     onStart: item => { speakingId = item.id; updateState(); setEars(); $("stop").disabled = false; },

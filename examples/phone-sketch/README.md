@@ -34,8 +34,17 @@ imports `sanotts-web@0.4.0` from jsDelivr at run time; the package then fetches 
 
 ## The avatar
 
-`avatar/full.bin`, `small.bin` and `tiny.bin` are one model at three sizes, with the same rig as Iris. It is not in
-`avatars/catalogue.json`, and `avatars/LICENSE` does not cover it.
+`avatar/full.bin`, `small.bin` and `tiny.bin` are build v007 of one model at three sizes (113,060 / 71,798 / 9,997
+Gaussians; 43.2 / 27.5 / 3.9 MB; sha256 `02b291ae542e…` / `02522be5162e…` / `0897527d6e92…`), with the same rig and
+control order as Iris. It is not in `avatars/catalogue.json`, and `avatars/LICENSE` does not cover it.
+
+His smile family ghosts at middle weights (doubled, smeared lip lines), more visibly on a charcoal drawing than on a
+photographic face. So the page gives the behaviour module his limits (`createStage`'s `behaviour` option):
+`noControls: ["xSmileOpen", "xSmileAh"]` (a laugh becomes a closed smile) and
+`speakingCaps: { smile: 0.25, xEyeSmile: 0.15 }` while he talks, with his persona `{ seed: 73, thinkDir: "up-left",
+leanIn: 0 }`. In a `[smile] … [laugh] …` reply on the full model the smile peaked at 0.25 and the eye smile at 0.15,
+the other two stayed at 0, and his lips stayed clean; without the limits the smile reached 0.85 and the lips smeared.
+Head turns are limited to 40° yaw, 3° pitch and −1° to 4° roll: he is a front-facing drawing.
 
 ## Files
 
