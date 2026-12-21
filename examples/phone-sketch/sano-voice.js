@@ -4,14 +4,21 @@
 //
 // Its English voices are all female. For the sketch avatar the voice is lowered: the line is synthesized faster by
 // `pitch` (lengthScale) and then played at `pitch` times its sample rate, which lowers the pitch (and the formants) by
-// that factor and brings the speed back to normal. Only the nano voices honour lengthScale, so only they are offered.
+// that factor and brings the speed back to normal. lengthScale replaces the voice's own default rate (meta.json's
+// length_scale, about 1.04 to 1.1 for the older voices), so the default is scaled, not replaced.
 
 const PACKAGE = "https://cdn.jsdelivr.net/npm/sanotts-web@0.4.0/dist/index.js";
 
+// keepsSpeed: the voice honours lengthScale, so a lowered pitch keeps its normal speed. heart ignores it: lowering it
+// also slows it down.
 export const SANO_VOICES = [
-  { key: "hfc-nano", label: "hfc (sanoTTS)" },
-  { key: "amy-nano", label: "amy (sanoTTS)" },
-  { key: "kristin-nano", label: "kristin (sanoTTS)" },
+  { key: "hfc-nano", label: "hfc, nano (sanoTTS)", keepsSpeed: true },
+  { key: "amy-nano", label: "amy, nano (sanoTTS)", keepsSpeed: true },
+  { key: "kristin-nano", label: "kristin, nano (sanoTTS)", keepsSpeed: true },
+  { key: "heart", label: "heart (sanoTTS; slower when lowered)", keepsSpeed: false },
+  { key: "hfc", label: "hfc, older, 22 kHz (sanoTTS)", keepsSpeed: true },
+  { key: "amy", label: "amy, older, 22 kHz (sanoTTS)", keepsSpeed: true },
+  { key: "kristin", label: "kristin, older, 22 kHz (sanoTTS)", keepsSpeed: true },
 ];
 
 let ready = null;
@@ -42,7 +49,9 @@ function wavFromFloat(samples, rate) {
 export async function speakWithSano(text, { voice = SANO_VOICES[0].key, pitch = 1 } = {}) {
   const tts = await loadSano();
   const p = Math.min(1, Math.max(0.5, +pitch || 1));
-  const r = await tts.synthesize(text, { voice, lengthScale: p, maxSeconds: 30 });
+  const bundle = await tts.loadVoice(voice);
+  const base = +bundle?.meta?.length_scale || 1;
+  const r = await tts.synthesize(text, { voice, lengthScale: base * p, maxSeconds: 30 });
   if (!r.samples?.length) throw new Error("sanoTTS gave no audio for that line.");
   return { wav: wavFromFloat(r.samples, Math.round(r.sampleRate * p)), timings: null };
 }

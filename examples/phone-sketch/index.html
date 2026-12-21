@@ -44,6 +44,28 @@
       <button type="button" id="try-voice" class="chip">Hear the voice</button>
     </div>
     <p id="voice-status" class="status" role="status"></p>
+    <details id="eldetails">
+      <summary>ElevenLabs (for the "ElevenLabs" voice above)</summary>
+      <label class="field">ElevenLabs API key
+        <input id="el-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="xi-api-key">
+      </label>
+      <div class="row">
+        <label class="field">ElevenLabs voice ID
+          <input id="el-voice" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 21m00Tcm4TlvDq8ikWAM" list="el-voice-list">
+          <datalist id="el-voice-list"></datalist>
+        </label>
+        <label class="field">&nbsp;
+          <button type="button" id="el-fetch-voices" class="chip">Find my voices</button>
+        </label>
+      </div>
+      <p id="el-voice-status" class="status" role="status"></p>
+      <p class="note">
+        ElevenLabs' own guidance is that an API key given to a browser should be treated as already compromised:
+        the key belongs on a server you control, not typed into a page. This page has none, so if you use this,
+        prefer a key scoped to this alone, and rotate it if you are ever unsure where it has been. Held in this
+        tab's memory only, sent only to ElevenLabs, never logged or written down.
+      </p>
+    </details>
     <details>
       <summary>His instructions (a system prompt)</summary>
       <textarea id="persona" spellcheck="false"></textarea>

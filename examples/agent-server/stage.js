@@ -15,10 +15,11 @@ export const AVATARS = ["iris", "sofia", "marcus", "nova", "nami"];
 export const QUALITIES = ["full", "small", "tiny"];
 
 // modelUrl: a model file outside ../../avatars/ (then `avatar` is only a name, and no per-avatar zoom correction applies).
-export async function createStage({ canvas, audio, avatar = "iris", quality = "small", modelUrl, background = "#14151a", voiceName, pose, onProgress, onCaption = () => {}, onStart = () => {}, onEnd = () => {}, onIdle = () => {} }) {
+// pointer: false leaves the canvas's drag and zoom to the page.
+export async function createStage({ canvas, audio, avatar = "iris", quality = "small", modelUrl, pointer = true, background = "#14151a", voiceName, pose, onProgress, onCaption = () => {}, onStart = () => {}, onEnd = () => {}, onIdle = () => {} }) {
   if (!modelUrl && !AVATARS.includes(avatar)) avatar = AVATARS[0];
   if (!QUALITIES.includes(quality)) quality = "small";
-  const viewer = await OpenAvatarViewer.create(canvas, { modelUrl: modelUrl || `../../avatars/${avatar}/${quality}.bin`, background, pointer: true, on: { progress: onProgress } });
+  const viewer = await OpenAvatarViewer.create(canvas, { modelUrl: modelUrl || `../../avatars/${avatar}/${quality}.bin`, background, pointer, on: { progress: onProgress } });
   await OpenAvatarViewer.loadLexicon();                           // optional pronouncing dictionary: better lip shapes
   // The default camera frames a close talking-head shot (her hairline runs off the top of the canvas); a page with
   // more room to show her in can pull back and down instead, with { zoom, pitch } (see openavatar-viewer.js's own

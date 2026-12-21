@@ -1,16 +1,17 @@
 // A second phone page, for trying two things together: the sketch avatar (avatar/*.bin in this folder) and sanoTTS
-// as his voice (sano-voice.js). The rest is the phone example's (../phone/): the same text-model call straight from
+// as his voice (sano-voice.js), next to ElevenLabs and the browser's own voice for comparison. The rest is the phone example's (../phone/): the same text-model call straight from
 // the page, the same streaming sentence by sentence, the same microphone handling.
 import { createStage } from "../agent-server/stage.js";
 import { resolveVoiceFor } from "../agent-server/browser-voice.js";
 import { askGateway, streamReply, DEFAULT_MODEL, PRESETS, forAvatar, forTranscript } from "../phone/gateway.js";
 import { capHistory } from "../voice-to-voice/adapters/brain.js";
 import { SANO_VOICES, loadSano, speakWithSano } from "./sano-voice.js";
+import { speakWithElevenLabs, listElevenLabsVoices } from "../phone/elevenlabs.js";
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const QUALITY = ["full", "small", "tiny"].includes(query.get("quality")) ? query.get("quality") : "full";
-const BROWSER = "browser";
+const BROWSER = "browser", ELEVENLABS = "elevenlabs";
 
 const PERSONA = "You are Sketch, a man drawn in pencil, talking as a voice assistant with a face. You are on a phone " +
   "call: the person is listening rather than reading, so every reply should sound like something a person would say " +
@@ -36,20 +37,44 @@ $("preset-aicommons").onclick = () => usePreset(PRESETS.aicommons);
 $("preset-hf").onclick = () => usePreset(PRESETS.huggingface);
 $("preset-own").onclick = () => usePreset(PRESETS.own);
 
-// ---- his voice: a sanoTTS voice, lowered by the pitch slider, or the browser's own male voice for comparison
+// ---- his voice: a sanoTTS voice, lowered by the pitch slider; ElevenLabs; or the browser's own male voice
 for (const v of SANO_VOICES) $("voice-select").add(new Option(v.label, v.key));
+$("voice-select").add(new Option("ElevenLabs (key below)", ELEVENLABS));
 $("voice-select").add(new Option("The browser's own voice", BROWSER));
 if (query.get("voice")) $("voice-select").value = query.get("voice");
 if (query.get("pitch")) $("pitch").value = query.get("pitch");
 const pitch = () => +$("pitch").value;
 const showPitch = () => { $("pitch-value").textContent = pitch().toFixed(2); };
 $("pitch").oninput = showPitch; showPitch();
-const useSano = () => $("voice-select").value !== BROWSER;
+const engine = () => ($("voice-select").value === BROWSER ? BROWSER : $("voice-select").value === ELEVENLABS ? ELEVENLABS : "sano");
 const voiceStatus = (text, kind = "") => { $("voice-status").textContent = text; $("voice-status").className = "status" + (kind ? " " + kind : ""); };
-if (useSano()) {
-  voiceStatus("Loading his voice (sanoTTS, about 17 MB the first time)…");
-  loadSano().then(() => voiceStatus("")).catch(e => voiceStatus("sanoTTS could not load: " + (e?.message || e) + " The browser's voice will be used.", "error"));
+let sanoLoading = false;
+/** The pitch slider is for sanoTTS only; picking ElevenLabs opens its fields; a sanoTTS voice starts its download. */
+function onVoiceChange() {
+  const e = engine();
+  $("pitch").disabled = e !== "sano";
+  if (e === ELEVENLABS) $("eldetails").open = true;
+  voiceBroken = false;
+  if (e === "sano" && !sanoLoading) {
+    sanoLoading = true;
+    voiceStatus("Loading his voice (sanoTTS, about 17 MB the first time)…");
+    loadSano().then(() => voiceStatus("")).catch(err => { sanoLoading = false; voiceStatus("sanoTTS could not load: " + (err?.message || err) + " The browser's voice will be used.", "error"); });
+  } else if (e !== "sano") voiceStatus("");
 }
+let voiceBroken = false;
+$("voice-select").onchange = onVoiceChange; onVoiceChange();
+
+$("el-fetch-voices").onclick = async () => {
+  const apiKey = $("el-key").value.trim(), status = $("el-voice-status");
+  if (!apiKey) { status.textContent = "Type an API key first."; status.className = "status error"; return; }
+  status.textContent = "Looking up your voices…"; status.className = "status";
+  try {
+    const voices = await listElevenLabsVoices({ apiKey });
+    $("el-voice-list").replaceChildren(...voices.map(v => { const o = document.createElement("option"); o.value = v.id; o.label = v.label; return o; }));
+    status.textContent = voices.length ? `${voices.length} voice${voices.length === 1 ? "" : "s"} found - pick one from the voice-ID field.` : "That account has no voices.";
+    status.className = "status";
+  } catch (error) { status.textContent = error.message; status.className = "status error"; }
+};
 
 let stage = null, entries = new Map(), speakingId = null, messages = [], n = 0, avatarReady = false;
 const setupStatus = (text, kind = "") => { $("setup-status").textContent = text; $("setup-status").className = "status" + (kind ? " " + kind : ""); };
@@ -90,6 +115,7 @@ try {
     canvas: $("canvas"), audio: $("voice"), avatar: "sketch", quality: QUALITY, modelUrl: `avatar/${QUALITY}.bin`,
     voiceName: await resolveVoiceFor("male", navigator.language),
     pose: { zoom: 1.15, pitch: -0.3 },
+    pointer: false,                                            // the picture's presses are his to follow (below), not a drag of the view
     onProgress: showProgress,
     onCaption: () => {},
     onStart: item => { speakingId = item.id; updateState(); setEars(); $("stop").disabled = false; },
@@ -102,18 +128,54 @@ try {
   $("setup").hidden = false;
   throw error;
 }
+
+// ---- he looks where you point: press (or tap, or click) on the picture and his eyes and head turn to that spot;
+// drag and they follow it. Let go and he holds the look a moment, then comes back to you. A motion layer added after
+// the behaviour module's, so its gaze wins while a look is on and his own head motion carries on underneath.
+const LOOK = { holdS: 1.8, followS: 0.18, returnS: 0.45, eyeX: 32, eyeY: 22, headShare: 0.75, pitchShare: 0.35 };
+const look = { want: null, x: 0, y: 0, pressed: false, releasedAt: 0, on: false };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+/** A point on the page, in degrees from his eyes: x+ to the picture's right, y+ up. His eyes sit about 40% down it. */
+function degreesAt(clientX, clientY) {
+  const r = $("canvas").getBoundingClientRect();
+  const x = (clientX - (r.left + r.width / 2)) / r.width, y = (clientY - (r.top + r.height * 0.4)) / r.height;
+  return { x: clamp(x * 90, -LOOK.eyeX, LOOK.eyeX), y: clamp(-y * 80, -LOOK.eyeY, LOOK.eyeY) };
+}
+const lookAt = e => { look.want = degreesAt(e.clientX, e.clientY); look.on = true; stage.behaviour.pauseDirector(LOOK.holdS + 1); };
+const surface = $("canvas").parentElement;                     // the picture and what lies over it (the splash, the state badge)
+const onControl = e => !!e.target.closest("button, a, input, select, textarea, label, summary");
+surface.style.touchAction = "none";
+surface.addEventListener("pointerdown", e => {
+  if (onControl(e)) return;
+  surface.setPointerCapture(e.pointerId); look.pressed = true; lookAt(e);
+});
+surface.addEventListener("pointermove", e => { if (look.pressed) lookAt(e); });
+const release = () => { if (look.pressed) { look.pressed = false; look.releasedAt = performance.now(); } };
+surface.addEventListener("pointerup", release); surface.addEventListener("pointercancel", release);
+
+stage.viewer.addLayer(ctx => {
+  const dt = clamp(+ctx.dt || 0, 0, 0.1);
+  if (look.want && !look.pressed && performance.now() - look.releasedAt > LOOK.holdS * 1000) look.want = null;
+  const to = look.want || { x: 0, y: 0 }, k = 1 - Math.exp(-dt / (look.want ? LOOK.followS : LOOK.returnS));
+  look.x += (to.x - look.x) * k; look.y += (to.y - look.y) * k;
+  if (!look.want && Math.abs(look.x) + Math.abs(look.y) < 0.3) { look.x = look.y = 0; look.on = false; }
+  if (!look.on) return null;                                   // nothing to add: the behaviour module's gaze and head as they were
+  stage.behaviour.pauseDirector(1);
+  return { gaze: { x: look.x, y: look.y }, yawDeg: -look.x * LOOK.headShare, pitchDeg: look.y * LOOK.pitchShare };
+});
 window.phone = { get stage() { return stage; }, get messages() { return messages; } };   // for the console and the tests
 
 // "Hear the voice": one line with the current voice and pitch, before any call (the click unlocks the audio).
 $("try-voice").onclick = async () => {
-  stage.unlock();
+  stage.unlock(); voiceBroken = false;
   try { await speak("Hello. I'm Sketch. This is how I sound at this pitch.", null, null, { quiet: true }); }
   catch (error) { voiceStatus(error.message, "error"); }
 };
 
-let turnAbort = null, sanoBroken = false;
-/** Queues one sentence of a reply. With sanoTTS, the audio is made here first and the stage aligns the mouth to it;
- * if sanoTTS fails, the browser's own voice takes over for the rest of the call, with one note. */
+let turnAbort = null;
+/** Queues one sentence of a reply. With sanoTTS or ElevenLabs the audio is made here first (sanoTTS: the stage aligns
+ * the mouth to it; ElevenLabs sends its own timings). If either fails, the browser's own voice takes over until the
+ * call ends or another voice is picked, with one note. */
 async function speak(text, bubbleId, signal, { quiet = false } = {}) {
   const id = "a" + n++;
   const clean = forTranscript(text);
@@ -123,14 +185,18 @@ async function speak(text, bubbleId, signal, { quiet = false } = {}) {
     entries.set(id, el);
   }
   let audio = null;
-  if (useSano() && !sanoBroken) {
+  const e = engine();
+  if (e !== BROWSER && !voiceBroken) {
     try {
-      audio = await speakWithSano(clean, { voice: $("voice-select").value, pitch: pitch() });
+      if (e === ELEVENLABS) {
+        if (!$("el-key").value.trim() || !$("el-voice").value.trim()) throw new Error("fill in the API key and voice ID first.");
+        audio = await speakWithElevenLabs(clean, { apiKey: $("el-key").value.trim(), voiceId: $("el-voice").value.trim(), signal });
+      } else audio = await speakWithSano(clean, { voice: $("voice-select").value, pitch: pitch() });
       if (signal?.aborted) throw new DOMException("aborted", "AbortError");
     } catch (error) {
       if (signal?.aborted) throw error;
-      sanoBroken = true;
-      const msg = "sanoTTS: " + (error?.message || error) + " Using the browser's voice instead.";
+      voiceBroken = true;
+      const msg = (e === ELEVENLABS ? "ElevenLabs: " : "sanoTTS: ") + (error?.message || error) + " Using the browser's voice instead.";
       if (live) addNote(msg); else voiceStatus(msg, "error");
     }
   }
@@ -196,7 +262,7 @@ $("callbtn").onclick = () => {
   if ($("callbtn").disabled) return;
   stage.unlock();
   $("setup").hidden = true; $("chrome").hidden = false;
-  live = true; sanoBroken = false; updateState();
+  live = true; voiceBroken = false; updateState();
   for (const id of ["text", "send"]) $(id).disabled = false;
   if (!Recognition) { $("mic").disabled = true; $("mic").title = "This browser has no speech recognition"; } else $("mic").disabled = false;
   setEars();
