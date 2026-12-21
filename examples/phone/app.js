@@ -340,6 +340,6 @@ function setEars() {
 }
 $("mic").onclick = () => { micOn = !micOn; $("mic").setAttribute("aria-pressed", String(micOn)); $("micnote").hidden = false; setEars(); };
 $("headphones").onchange = setEars;
-$("stage").addEventListener("click", () => { if (live && stage?.speaking) interrupt(); });
+// A tap on the picture is a look (look.js), never an interruption: the Stop button and Esc interrupt.
 addEventListener("keydown", e => { if (e.key === "Escape" && live) interrupt(); });
 addEventListener("pagehide", () => { rec?.abort(); stage?.destroy(); });

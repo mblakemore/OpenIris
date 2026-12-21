@@ -25,7 +25,7 @@ called directly from the page.
 3. Press **Start call**, allow the microphone, or type. While the call is live the microphone listens
    continuously, the way a phone call does, and closes itself while she is talking (the recognizer would otherwise
    hear her voice from the speakers and answer it); on headphones, check "I'm on headphones" and speaking over her
-   becomes an interruption too. A tap on the avatar, the **Stop** button, or Esc always interrupts her.
+   becomes an interruption too. The **Stop** button or Esc always interrupts her; a tap on the avatar only makes her look there.
 4. **Switch avatars any time** — the small picker on the splash and call screens, or the Avatar field on the
    sign-in sheet, all switch in place: nothing else typed in is lost, and switching mid-call interrupts whatever
    she was saying, then keeps the same conversation going as the new face once it has loaded.
