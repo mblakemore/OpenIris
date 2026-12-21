@@ -12,6 +12,9 @@ const GUIDE = fs.readFileSync(path.join(ROOT, "docs/INTEGRATION.md"), "utf8");
 const IDS = ["iris", "sofia", "marcus", "nova", "nami", "iris-360"];
 const FRONT_RIG = "ah wide oo ee mid smile press gazeX gazeY blink xBrowUp xFrown xEyeSmile xSmileOpen xEyesWide xSad xSmileAh browUp furrow breath";
 const ORBIT_RIG = "ah wide oo ee mid smile press gazeX gazeY";
+// Nova's build has speech shapes, gaze and blink only: no brows, breath or trained expressions (docs/INTEGRATION.md's rig table).
+const NOVA_RIG = "ah wide oo ee mid smile press gazeX gazeY blink";
+const rigOf = id => (id === "iris-360" ? ORBIT_RIG : id === "nova" ? NOVA_RIG : FRONT_RIG);
 const LOAD_MS = 180_000;
 
 function block(name) {
@@ -59,7 +62,7 @@ test("every model: the rig table of the guide (headers of all sizes)", () => {
     const fd = fs.openSync(path.join(ROOT, "avatars", id, size + ".bin"), "r"), b4 = Buffer.alloc(4); fs.readSync(fd, b4, 0, 4, 0);
     const hb = Buffer.alloc(b4.readUInt32LE(0)); fs.readSync(fd, hb, 0, hb.length, 4); fs.closeSync(fd);
     const h = JSON.parse(hb.toString("utf8"));
-    assert.equal(h.rig.controls.join(" "), id === "iris-360" ? ORBIT_RIG : FRONT_RIG, `${id}/${size} controls`);
+    assert.equal(h.rig.controls.join(" "), rigOf(id), `${id}/${size} controls`);
     assert.equal(`${h.img_w}/${h.img_h}`, "704/793", `${id}/${size} aspect`);
     assert.equal(!!h.rig.orbit, id === "iris-360", `${id}/${size} orbit`);
   }
@@ -84,12 +87,12 @@ test("every model loads in the viewer: controls, limits, orbit, blink", { timeou
   for (const id of IDS) {
     const r = await page.evaluate(i => window.rig(i), id);
     const front = id !== "iris-360";
-    assert.equal(r.names, front ? FRONT_RIG : ORBIT_RIG, id + " controls");
+    assert.equal(r.names, rigOf(id), id + " controls");
     assert.ok(Math.abs(r.aspect - 704 / 793) < 1e-9, id + " aspect");
     assert.deepEqual(r.zoom, [0.25, 2.5]);
     assert.match(r.renderer, /^gpu/, id + " renderer");
     assert.equal(r.threw, "unknown control noSuchControl");
-    if (front) { assert.deepEqual([r.yaw, r.pitch, r.roll], [[-40, 40], [-3, 3], [-1, 4]], id + " head limits"); assert.equal(r.orbit, null); assert.equal(r.blink, true); }
+    if (front) { const tilt = id === "nova" ? 2 : 3; assert.deepEqual([r.yaw, r.pitch, r.roll], [[-40, 40], [-tilt, tilt], [-1, 4]], id + " head limits"); assert.equal(r.orbit, null); assert.equal(r.blink, true); }
     else { assert.deepEqual([r.yaw, r.pitch], [[-34, 34], [-2, 2]], id + " head limits"); assert.equal(r.orbit.full, true); assert.equal(r.blink, false); assert.ok(Math.abs(r.orbitSet - Math.PI / 2) < 1e-6, "orbit set: " + r.orbitSet + " " + JSON.stringify(r.orbit)); }
   }
   assert.deepEqual(page.errors, []);

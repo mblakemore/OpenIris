@@ -58,7 +58,7 @@ All six are fictional characters, not likenesses of real people. Every model has
 | `iris` | woman, 30s | 47.7 / 27.9 / 4.2 MB | 124,649 / 72,911 / 10,799 |
 | `sofia` | woman, late 20s | 46.8 / 27.7 / 4.2 MB | 122,433 / 72,438 / 10,798 |
 | `marcus` | man, early 30s | 48.7 / 28.0 / 4.2 MB | 127,285 / 73,095 / 10,799 |
-| `nova` | android | 44.5 / 27.7 / 4.2 MB | 116,459 / 72,392 / 10,798 |
+| `nova` | android | 24.4 / 17.3 / 2.4 MB | 100,736 / 71,458 / 9,992 |
 | `nami` | water spirit, 20s (teal hair, glowing forehead markings) | 48.1 / 28.1 / 4.2 MB | 125,779 / 73,529 / 10,799 |
 | `iris-360` | Iris, viewable from every side | 56.5 / 35.2 / 2.3 MB | 247,571 / 154,376 / 10,000 |
 
@@ -69,7 +69,8 @@ download matters most. `tiny` has a softer face; every mouth shape still works.
 
 | Models | Controls | Head |
 |---|---|---|
-| `iris`, `sofia`, `marcus`, `nova`, `nami` | Speech shapes `ah wide oo ee mid smile press`; gaze `gazeX gazeY`; `blink`; `browUp`, `furrow`; `breath`; seven trained expressions `xBrowUp xFrown xEyeSmile xSmileOpen xEyesWide xSad xSmileAh` | The camera stays in front. The head turns up to ±40°, tilts ±3° up and down, and rolls −1° to +4°. |
+| `iris`, `sofia`, `marcus`, `nami` | Speech shapes `ah wide oo ee mid smile press`; gaze `gazeX gazeY`; `blink`; `browUp`, `furrow`; `breath`; seven trained expressions `xBrowUp xFrown xEyeSmile xSmileOpen xEyesWide xSad xSmileAh` | The camera stays in front. The head turns up to ±40°, tilts ±3° up and down, and rolls −1° to +4°. |
+| `nova` | Speech shapes, gaze and `blink` only: `ah wide oo ee mid smile press gazeX gazeY blink` | The camera stays in front. The head turns up to ±40°, tilts ±2° up and down, and rolls −1° to +4°. |
 | `iris-360` | Speech shapes and gaze only: `ah wide oo ee mid smile press gazeX gazeY` | Orbit: the camera goes all the way round (`setPose({ orbit })`). Head turn ±34°, tilt ±2°. |
 
 `iris-360` has no blink, brow, breath or expression controls. The behaviour module runs on it, but its blinks and expression cues
@@ -82,7 +83,7 @@ do nothing there, and `v.blink()` returns `false`.
 | `iris` | Big grins and laughs show a narrow mouth slit with see-through tooth edges. A faint blue-grey patch under the lower lip at 15° to 30° turns to one side. |
 | `sofia` | One ear is pale and soft at 15° to 30° turns. A soft blur band at the far jaw edge at a 30° turn. A soft reddish patch on the lower lip in laughs and grins. Loose hair has no strand detail. |
 | `marcus` | No visible lower-teeth row (a thin dark gap instead). A fine crinkle texture on the forehead. A soft centre line on the lower lip at ee, mm and oo. Slight cheek mottle with a strong eye smile on a turned head. |
-| `nova` | A white haze inside the open mouth on open vowels. Brow raise, frown and wide eyes draw faint grey eyebrow strokes. The open smile creases one cheek and muddies the mouth. |
+| `nova` | A faint diagonal streak below the collar, at the bottom left. `tiny` is soft and blotchy. No expressions (see the rig table). |
 | `nami` | Softer than the others: irises and lashes are soft at 30° turns, there is no lower-teeth row, and the oo opening is small. A pale outline in front of one ear at far turns, a small dark smudge on top of the bun, a faint cyan band at the base of the neck. |
 
 `iris-360` has a softer face than `iris`. On every `tiny` model open smiles look poor, and the behaviour module caps them there:

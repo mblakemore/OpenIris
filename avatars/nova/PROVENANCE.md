@@ -6,11 +6,12 @@ Nova is a fictional android character, not a likeness of any real person.
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `full.bin` | 44,525,459 | `6c1644757450ea55a911021a1bd8ac2cc716032a8d9f2b27e05ecf739a8044e8` |
-| `small.bin` | 27,691,864 | `299978e92c0c5a63935e2672117b3238d27ac1dee3302f5ba2fd52f81110a3aa` |
-| `tiny.bin` | 4,162,956 | `5d3f21427e94766c5b3837bf6d9d9e65d9e4ceb8f67d3c51def49d3ac8ab1dc8` |
+| `full.bin` | 24,401,059 | `72412fd8469c074202bdd14221a4ec900918d1c627fa10f9286ee07931ab0434` |
+| `small.bin` | 17,315,782 | `93825c31e3a0ac2f8826c466739997b9f341db00f2d4a670159087bf4c5e2da9` |
+| `tiny.bin` | 2,441,009 | `61cfcb18f4592eee0d6b1a64985b37b8a020455a20a91b9bf9968ad7e576de62` |
 
-The three `.bin` files are the same model, version **v1-hq**, at three sizes. The same sizes and hashes are in `../catalogue.json`.
+The three `.bin` files are the same model, the **template** build, at three sizes. The same sizes and hashes are in
+`../catalogue.json`. It replaces the earlier `v1-hq` build, whose open mouth showed a white haze in speech.
 
 ## How the model was made
 
@@ -23,10 +24,15 @@ Creative Commons Attribution 4.0 International (CC BY 4.0, `../LICENSE`). Credit
 
 > "Nova" avatar by Mike Blakemore, from OpenIris (https://github.com/mblakemore/OpenIris), CC BY 4.0
 
+## Rig
+
+Speech shapes (`ah wide oo ee mid smile press`), gaze (`gazeX gazeY`) and `blink` only. There are no brow, furrow or breath
+controls and no trained expressions, so expression tags such as `[smile]` or `[brow]` do nothing on her.
+
 ## Known visual gaps
 
-- A grey seam area at the neck, under the high collar.
-- Mouth shapes are less exact than on the human avatars: the face tracker used in training misreads an android face.
+- A faint diagonal streak below the collar, at the bottom left of the picture.
+- `tiny` is noticeably softer and blotchier than `small` and `full`.
 
 ## A request about use
 

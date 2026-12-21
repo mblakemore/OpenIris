@@ -5,7 +5,7 @@
 | **Iris** | v25 | `iris/full.bin`, `iris/small.bin`, `iris/tiny.bin` | [`iris/PROVENANCE.md`](iris/PROVENANCE.md) |
 | **Sofia** | v8 | `sofia/full.bin`, `sofia/small.bin`, `sofia/tiny.bin` | [`sofia/PROVENANCE.md`](sofia/PROVENANCE.md) |
 | **Marcus** | v4 | `marcus/full.bin`, `marcus/small.bin`, `marcus/tiny.bin` | [`marcus/PROVENANCE.md`](marcus/PROVENANCE.md) |
-| **Nova** | v1-hq | `nova/full.bin`, `nova/small.bin`, `nova/tiny.bin` | [`nova/PROVENANCE.md`](nova/PROVENANCE.md) |
+| **Nova** | template | `nova/full.bin`, `nova/small.bin`, `nova/tiny.bin` | [`nova/PROVENANCE.md`](nova/PROVENANCE.md) |
 | **Nami** | v2 | `nami/full.bin`, `nami/small.bin`, `nami/tiny.bin` | [`nami/PROVENANCE.md`](nami/PROVENANCE.md) |
 | **Iris, 360°** | v6b | `iris-360/full.bin`, `iris-360/small.bin`, `iris-360/tiny.bin` | [`iris-360/PROVENANCE.md`](iris-360/PROVENANCE.md) |
 
