@@ -47,7 +47,7 @@ $("pitch").oninput = showPitch; showPitch();
 const useSano = () => $("voice-select").value !== BROWSER;
 const voiceStatus = (text, kind = "") => { $("voice-status").textContent = text; $("voice-status").className = "status" + (kind ? " " + kind : ""); };
 if (useSano()) {
-  voiceStatus("Loading sanoTTS…");
+  voiceStatus("Loading his voice (sanoTTS, about 17 MB the first time)…");
   loadSano().then(() => voiceStatus("")).catch(e => voiceStatus("sanoTTS could not load: " + (e?.message || e) + " The browser's voice will be used.", "error"));
 }
 
@@ -59,6 +59,15 @@ function refreshCallBtn() {
   if (avatarReady) $("callbtn").textContent = "Start call";
   $("opensetup").disabled = !avatarReady;
   $("opensetup").textContent = avatarReady ? "Start a call" : "Loading the avatar…";
+}
+
+// The download, on the splash: a bar and the megabytes so far. The full model is about 44 MB.
+const MB = { full: 44.3, small: 27.5, tiny: 3.9 }[QUALITY];
+function showProgress(f) {
+  const pct = Math.round(Math.min(1, Math.max(0, f)) * 100);
+  $("loadfill").style.width = pct + "%"; $("loadbar").setAttribute("aria-valuenow", String(pct));
+  if (!avatarReady) $("opensetup").textContent = `Loading… ${(MB * pct / 100).toFixed(1)} of ${MB} MB`;
+  setupStatus(`Loading the avatar ${pct}%…`);
 }
 for (const id of ["base-url", "api-key"]) $(id).addEventListener("input", refreshCallBtn);
 
@@ -81,13 +90,13 @@ try {
     canvas: $("canvas"), audio: $("voice"), avatar: "sketch", quality: QUALITY, modelUrl: `avatar/${QUALITY}.bin`,
     voiceName: await resolveVoiceFor("male", navigator.language),
     pose: { zoom: 1.15, pitch: -0.3 },
-    onProgress: f => setupStatus(`Loading ${Math.round(f * 100)}%…`),
+    onProgress: showProgress,
     onCaption: () => {},
     onStart: item => { speakingId = item.id; updateState(); setEars(); $("stop").disabled = false; },
     onEnd: () => { speakingId = null; },
     onIdle: () => { $("stop").disabled = true; setEars(); updateState(); },
   });
-  setupStatus(""); avatarReady = true; refreshCallBtn();
+  setupStatus(""); avatarReady = true; refreshCallBtn(); $("loadbar").hidden = true;
 } catch (error) {
   setupStatus(error?.code === "webgl2" ? "This browser has no WebGL 2, which the avatar needs." : "Could not load the avatar: " + (error?.message || error), "error");
   $("setup").hidden = false;
