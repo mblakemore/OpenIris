@@ -9,7 +9,7 @@ import { SANO_VOICES, loadSano, speakWithSano } from "./sano-voice.js";
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
-const QUALITY = ["full", "small", "tiny"].includes(query.get("quality")) ? query.get("quality") : "small";
+const QUALITY = ["full", "small", "tiny"].includes(query.get("quality")) ? query.get("quality") : "full";
 const BROWSER = "browser";
 
 const PERSONA = "You are Sketch, a man drawn in pencil, talking as a voice assistant with a face. You are on a phone " +

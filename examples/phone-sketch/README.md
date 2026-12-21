@@ -3,7 +3,7 @@
 A second version of [`../phone/`](../phone/) for trying two things together: the sketch avatar (`avatar/`) and
 [sanoTTS](https://github.com/Ampixa/sanoTTS) as his voice. Nothing else in the repository links here.
 
-Open `examples/phone-sketch/` (`?quality=tiny|small|full`, default `small`). Pick a voice and a pitch, press
+Open `examples/phone-sketch/` (`?quality=tiny|small|full`, default `full`). Pick a voice and a pitch, press
 **Hear the voice** to try them, then fill in a text model's base URL and key and start a call as on the phone page.
 
 ## The voice
