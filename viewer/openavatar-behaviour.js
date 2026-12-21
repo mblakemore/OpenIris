@@ -424,6 +424,11 @@ export const DEFAULT_BEHAVIOUR = {
   echoGate: { enabled: false, marginDb: 6, strictDb: 40, maxLagS: 0.4, decaysDbS: [60, 120, 240], minOpenS: 0.06, estEveryS: 0.25, minActiveS: 1.0,
               minCorr: 0.35, windowS: 8, jitterS: 0.04, extendS: 0.3, minClearS: 0.12, bands: true, bandMarginDb: 8 },
   thinkTimeoutS: 9,             // thinking without a reply falls back to listening
+  // PER-FACE LIMITS (iris irissub4, 2026-12-21; both off by default). noControls: controls of the model this module must not use, as if the model lacked
+  // them, so every cue takes its fallback (["xSmileOpen"]: [laugh], [grin], laughing along and joy become closed smiles; a face whose open smile ghosts
+  // at middle weights). speakingCaps: { control: cap } held while she speaks, e.g. { smile: 0.25, xEyeSmile: 0.15 } for a face whose smile and eye
+  // smile smear the speech shapes; eased in over ~0.1 s when speech starts and out over ~0.5 s after the reply, so the cap never steps.
+  noControls: [], speakingCaps: null,
   idleAfterS: 8,                // no user voice this long after a reply / turn: idle
   gaze: {
     listen: { onS: [1.9, 3.6], awayS: [0.9, 1.6] },             // ~70 % on the user (Argyle)
@@ -516,7 +521,8 @@ export function createEngine(o = {}) {
   if (o.legacy) { cfg.micro = { ...cfg.micro, enabled: false }; cfg.lively = { ...cfg.lively, enabled: false }; }      // the behaviour before 2026-11-26 (spikes/lf_micro), frame for frame
   const persona = o.persona && o.persona.thinkDir ? { ...DEFAULT_PERSONA, ...o.persona } : makePersona((o.persona && o.persona.seed) || o.seed || 1, o.persona || {});
   const rand = o.random || seededRandom((persona.seed || 1) * 31 + 5), rr = (a, b) => a + (b - a) * rand(), rrA = a => rr(a[0], a[1]);
-  const names = (o.controls || []).slice(), has = n => names.includes(n), ranges = o.ranges || {};
+  const dropped = new Set(Array.isArray(cfg.noControls) ? cfg.noControls : []);
+  const names = (o.controls || []).filter(n => !dropped.has(n)), has = n => names.includes(n), ranges = o.ranges || {};
   const handlers = {}; const emit = (ev, arg) => { for (const fn of (handlers[ev] || []).slice()) { try { fn(arg); } catch (e) { console.error(e); } } };
   let T = 0;                                                       // engine time (s)
   const st = { name: "idle", since: 0, manual: false, auto: o.auto !== false };
@@ -1276,8 +1282,9 @@ export function createEngine(o = {}) {
     }
     if (has("browUp")) ctlOut.browUp = (ctlOut.browUp || 0) + Math.max(0, mood.engagement - 0.6) * 0.3;
     if (has("xSad") && mood.valence < 0) ctlOut.xSad = (ctlOut.xSad || 0) + Math.min(cfg.expr.sadMax, -mood.valence * cfg.expr.sadPerValence);   // a sad mood: inner brows up, corners down
-    if (has("xSmileOpen") && mood.valence >= cfg.expr.joyValence && st.name !== "speaking" && !user.voice && refractory("joy", cfg.expr.joyRefractoryS) && rand() < 0.5) {
-      openSmile(cfg.expr.joyOpen * persona.expressiveness, 2.2, 0.4); emit("cue", { name: "joy", t: T });   // joy: now and then an open smile between turns
+    if ((has("xSmileOpen") || dropped.has("xSmileOpen")) && mood.valence >= cfg.expr.joyValence && st.name !== "speaking" && !user.voice && refractory("joy", cfg.expr.joyRefractoryS) && rand() < 0.5) {
+      if (has("xSmileOpen")) openSmile(cfg.expr.joyOpen * persona.expressiveness, 2.2, 0.4); else smile(Math.min(1, 1.2 * cfg.expr.joyOpen * persona.expressiveness), 2.2, 0.4);   // noControls: a closed smile
+      emit("cue", { name: "joy", t: T });   // joy: now and then an open smile between turns
     }
     const bv = breath.out;
     if (has("breath")) ctlOut.breath = (ctlOut.breath || 0) + bv;
@@ -1318,6 +1325,12 @@ export function createEngine(o = {}) {
     } else if (ctlOut.xSmileOpen) {
       const closing = (dw.press || 0) > 0.02 || ((dw.mid || 0) > 0.02 && !["ah", "wide", "oo", "ee"].some(n => (dw[n] || 0) > 0.05));
       ctlOut.xSmileOpen *= closing ? 0 : (vs || anySpeech ? 0.2 : 1);
+    }
+    // (noControls / speakingCaps) per-face caps while she speaks: a gate that rises in ~0.1 s with the speech and falls over ~0.5 s after the reply
+    if (cfg.speakingCaps) {
+      const on = st.name === "speaking" || vs || anySpeech ? 1 : 0; mic.capG = (mic.capG || 0) + (on - (mic.capG || 0)) * lagK(dt, on > (mic.capG || 0) ? 0.04 : 0.25);
+      const g = ss(mic.capG);
+      if (g > 1e-4) for (const n of Object.keys(cfg.speakingCaps)) { const cap = +cfg.speakingCaps[n]; if (Number.isFinite(cap) && ctlOut[n] !== undefined && ctlOut[n] > cap) ctlOut[n] -= g * (ctlOut[n] - cap); }
     }
     // caps: trained expressions stay modest; the mouth ones together under openMax
     const capX = { xBrowUp: cfg.expr.browMax, xFrown: cfg.expr.frownMax, xEyeSmile: cfg.expr.eyeSmileMax, xEyesWide: cfg.expr.wideMax, xSad: cfg.expr.sadMax, xSmileOpen: cfg.expr.openMax, xSmileAh: cfg.expr.smileAhMax };

@@ -315,7 +315,7 @@ picture's left.
 | `v.audioLatency` | Seconds from the audio clock to the ear ([sync rules](#keep-the-mouth-in-sync)) |
 | `v.attachAudio(src, { driver, lookahead, startTime, gain })` | `src`: a media element or a Web Audio node |
 | `v.detachAudio()`, `v.pauseAudio()` | Stop driving the mouth; pause the attached element |
-| `v.setDriver(name, settings)`, `v.setTrack({ timings })` | `"loudness"` or `"timed"`, driver settings, and the timings of the clip |
+| `v.setDriver(name, settings)`, `v.setTrack({ timings })` | `"loudness"` or `"timed"`, driver settings, and the timings of the clip. Pass `{ soft: true }` (to `setTrack` as a second argument, to `setDriver` among the settings) when the same sound plays on and only its timings or driver change: the mouth cross-fades over 60 ms instead of restarting its 0.18 s release |
 | `v.setRender(options)`, `v.getRender()` | Change or read render options |
 | `v.getPreset()`, `v.setPreset(obj)` | All tuning (driver, idle motion, head beats) as JSON |
 | `v.destroy()` | See [Clean up](#clean-up) |
@@ -405,6 +405,15 @@ thread, and `legacy: true` turns off the small content-timed movements and the l
 - When the reply ends it becomes `yielding` (the gaze returns to the user), `listening` 1.6 s later, and `idle` after 8 quiet
   seconds (`config.idleAfterS`).
 - `b.setState(name)` sets a state by hand. `b.auto = false` stops the automatic changes until you set it back.
+
+### Per-face limits
+
+Two `config` keys, both off by default, for a model whose expressions do not render well at middle weights:
+
+- `config.noControls: ["xSmileOpen"]`: controls the module never uses, as if the model lacked them. Each cue then takes its
+  fallback: `[laugh]`, `[grin]`, laughing along and joy become closed smiles.
+- `config.speakingCaps: { smile: 0.25, xEyeSmile: 0.15 }`: caps held while the avatar speaks. They ease in over about 0.1 s when
+  speech starts and out over about 0.5 s after it, so nothing jumps.
 
 ### Tags and cues
 
