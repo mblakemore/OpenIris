@@ -16,6 +16,9 @@
       A call with the sketch avatar. His voice is sanoTTS, a small neural voice that runs in this page; a text model
       reached straight from the page writes what he says.
     </p>
+    <label class="field">His instructions (a system prompt)
+      <textarea id="persona" spellcheck="false" rows="11"></textarea>
+    </label>
     <div id="livefields">
       <label class="field">Text model base URL
         <input id="base-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…/v1">
@@ -65,10 +68,6 @@
         prefer a key scoped to this alone, and rotate it if you are ever unsure where it has been. Held in this
         tab's memory only, sent only to ElevenLabs, never logged or written down.
       </p>
-    </details>
-    <details>
-      <summary>His instructions (a system prompt)</summary>
-      <textarea id="persona" spellcheck="false"></textarea>
     </details>
     <p class="note">
       The key is sent only to the base URL above, as <code>Authorization: Bearer …</code>, held in this tab's
