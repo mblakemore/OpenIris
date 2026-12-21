@@ -2095,10 +2095,19 @@ async function create(canvas, options = {}) {
   const drivers = {}; let driver = null, source = null, driverData = null;
   const getDriver = name => { if (drivers[name]) return drivers[name]; const f = driverRegistry[name]; if (!f) throw new Error("unknown driver " + name); return (drivers[name] = f(env)); };
   let speechCut = false;                                          // set by every change of driver, track or audio: the speech release starts at the next frame
-  function selectDriver() {
-    speechCut = true; if (driver) driver.detach(); driver = null;
-    const name = preset.driver.name; if (!name || name === "none" || !named) return;
-    driver = getDriver(name); if (driver.setData) driver.setData(driverData); if (source) driver.attach(source);
+  // SOFT HAND-OVER (setTrack / setDriver with { soft: true } while the sound plays on): no speech release from a frozen frame. The old driver (or a copy of
+  // the timed driver with the old track) keeps running on the same clock for SOFT_FADE_S and its output is cross-faded (smoothstep) into the new one's, so
+  // an identical track changes nothing and a changed one eases over 60 ms. Until 2026-12-21 every timing update mid-speech restarted the 0.18 s release from
+  // the last shown frame: the mouth lagged a frame and eased back, softening a lip closure on ~15 % of updates at 30 fps (iris irissub4 report-ash-temporal).
+  let fade = null; const SOFT_FADE_S = 0.06;
+  function endFade() { if (!fade) return; if (fade.drv !== driver) { try { fade.drv.detach(); } catch (e) { /* */ } } fade = null; }
+  const softOk = () => !!(driver && source && source.playing());
+  function selectDriver(soft = false) {
+    const old = soft && softOk() ? driver : null; endFade();
+    speechCut = !old; if (driver && !old) driver.detach(); driver = null;
+    const name = preset.driver.name; if (!name || name === "none" || !named) { if (old) old.detach(); speechCut = true; return; }
+    driver = getDriver(name); if (driver.setData) driver.setData(driverData); if (source && driver !== old) driver.attach(source);
+    if (old && old !== driver) fade = { drv: old, t: 0 };
   }
 
   // ---- idle motion (gaze, head sway, blink)
@@ -2360,7 +2369,7 @@ async function create(canvas, options = {}) {
     return { words: clipA.words.map(w => ({ ...w })), phrases: ph, duration: a ? a.duration : (clipA.words.length ? clipA.words[clipA.words.length - 1].end : null), hop: a ? a.hop : null, rms: a ? a.rms : null, f0: a ? a.f0 : null, sr: a ? a.sr : null };
   }
   function trackAt(fp, j0, j1) { const tr = rig.track; j1 = Math.min(j1, tr[0].length); const F = D.frames, f0 = Math.max(0, Math.min(F - 1, Math.floor(fp))), f1 = Math.min(F - 1, f0 + 1), u = Math.max(0, Math.min(1, fp - f0)); for (let j = j0; j < j1; j++) rigW[j] = tr[f0][j] * (1 - u) + tr[f1][j] * u; }
-  const speechBuf = new Float32Array(Math.max(Ks, 1));
+  const speechBuf = new Float32Array(Math.max(Ks, 1)), fadeBuf = new Float32Array(Math.max(Ks, 1));
   function computeWeights(dt) {
     if (!named) { if (rig.track) trackAt(Math.min(phase * D.fps, D.frames - 1), 0, Km); return; }
     const t = idle.t, cut = speechLive(dt); stepIdle(dt, cut);
@@ -2370,6 +2379,11 @@ async function create(canvas, options = {}) {
     if (gi.x >= 0) { rigW[gi.x] = idle.gazeVal[0]; rigW[gi.y] = idle.gazeVal[1]; }
     // speech
     speechBuf.fill(0); if (driver) driver.update(dt, speechBuf);
+    if (fade) {                                                  // SOFT HAND-OVER: the old driver's output cross-faded into the new one's
+      fadeBuf.fill(0); fade.drv.update(dt, fadeBuf); fade.t += dt; const u = ss(fade.t / SOFT_FADE_S);
+      for (let j = 0; j < Ks; j++) speechBuf[j] = fadeBuf[j] + (speechBuf[j] - fadeBuf[j]) * u;
+      if (fade.t >= SOFT_FADE_S || !source || !source.playing()) endFade();
+    }
     relMouth.step(dt, speechBuf, cut); for (let j = 0; j < Ks; j++) speechBuf[j] = clamp(speechBuf[j], 0, 1);   // the mouth eases to rest (or to the new clip) after a cut
     const Dv = preset.driver;
     for (let j = 0; j < Ks; j++) {
@@ -2516,18 +2530,24 @@ async function create(canvas, options = {}) {
     setPreset(p) { if (p && p.render) api.setRender(p.render); const next = mergeDeep(DEFAULT_PRESET, p || {}); const was = preset.driver.name; preset = next; if (was !== next.driver.name || !driver) selectDriver(); if (source && !source.fixedLookahead) source.setLookahead(preset.driver.lookahead); dirty = true; return api.getPreset(); },
     getPresetName() { return preset.driver.name; },
     setDriver(name, o = {}) {                                    // settings go into the preset; { track } / { timings } are runtime data for the timed driver
-      const { track, timings, phones, words, ...settings } = o; if (name && name !== "none" && !driverRegistry[name]) throw new Error("unknown driver " + name);
+      const { track, timings, phones, words, soft, ...settings } = o; if (name && name !== "none" && !driverRegistry[name]) throw new Error("unknown driver " + name);
       const d = mergeDeep(preset.driver, settings); d.name = name; preset.driver = d;
       if (track !== undefined || timings !== undefined || phones !== undefined || words !== undefined) { driverData = { track, timings, phones, words }; setWords(driverData); }
-      selectDriver(); dirty = true; return api.getPreset();
+      selectDriver(!!soft); dirty = true; return api.getPreset();
     },
-    setTrack(d) { driverData = d; setWords(d); speechCut = true; if (driver && driver.setData) driver.setData(d); dirty = true; },
+    // o.soft: the same clip plays on (more timings of it, a better alignment): cross-fade from the old track instead of a speech release (SOFT HAND-OVER)
+    setTrack(d, o = {}) {
+      const f = driverRegistry[preset.driver.name];
+      if (o.soft && softOk() && driver.setData && f) { endFade(); const old = f(env); old.setData(driverData); old.attach(source); fade = { drv: old, t: 0 }; }
+      else { endFade(); speechCut = true; }
+      driverData = d; setWords(d); if (driver && driver.setData) driver.setData(d); dirty = true;
+    },
     attachAudio(src, o = {}) {
       api.detachAudio(); clipA.a = null; clipA.key = null; clipA.busy = false; source = makeSource(src, { ...o, fixedLookahead: typeof o.lookahead === "number", lookahead: o.lookahead ?? (typeof HTMLMediaElement !== "undefined" && src instanceof HTMLMediaElement ? preset.driver.lookahead : undefined) });
       const set = {}; if (o.gain !== undefined) set.gain = o.gain; if (o.driver) { api.setDriver(o.driver, set); } else if (o.gain !== undefined) preset.driver.gain = o.gain;
       if (!driver) selectDriver(); if (driver) driver.attach(source); dirty = true; return api;
     },
-    detachAudio() { speechCut = true; if (source) { source.detach(); source = null; } if (driver) driver.detach(); },
+    detachAudio() { endFade(); speechCut = true; if (source) { source.detach(); source = null; } if (driver) driver.detach(); },
     // (lf_duplex) output gain of an attached media element, e.g. to duck her voice on a barge-in: a linear ramp over rampS from the current value.
     // The drivers' analyser taps the sound BEFORE this gain, so lip sync is unchanged while ducked. false when there is no element (a Web Audio node
     // attached: put your own GainNode after it) or no Web Audio gain.
