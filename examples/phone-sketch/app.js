@@ -41,7 +41,7 @@ $("preset-own").onclick = () => usePreset(PRESETS.own);
 for (const v of SANO_VOICES) $("voice-select").add(new Option(v.label, v.key));
 $("voice-select").add(new Option("ElevenLabs (key below)", ELEVENLABS));
 $("voice-select").add(new Option("The browser's own voice", BROWSER));
-if (query.get("voice")) $("voice-select").value = query.get("voice");
+$("voice-select").value = query.get("voice") || "hfc";              // the older 22 kHz hfc, lowered to 0.7 (index.html)
 if (query.get("pitch")) $("pitch").value = query.get("pitch");
 const pitch = () => +$("pitch").value;
 const showPitch = () => { $("pitch-value").textContent = pitch().toFixed(2); };
