@@ -41,12 +41,23 @@ $("preset-own").onclick = () => usePreset(PRESETS.own);
 
 // ---- her voice (the browser's own): a guess by gender/language, picked from this browser's real, installed
 // voices rather than left as a guess, by listing them for a person to choose from directly.
+// "Automatic" is the guess for the avatar shown (a Google voice of her gender when the browser has one). A change
+// applies from her next line: the stage takes a new voice without reloading the avatar.
 let voiceOverride = query.get("voice") || "";
 resolveVoices().then(voices => {
-  for (const v of voices) $("voice-select").add(new Option(v.name + (v.network ? " (network)" : ""), v.name));
+  for (const v of voices) $("voice-select").add(new Option(`${v.name} (${v.lang}${v.network ? ", network" : ""})`, v.name));
   if (voiceOverride && [...$("voice-select").options].some(o => o.value === voiceOverride)) $("voice-select").value = voiceOverride;
 });
-$("voice-select").onchange = () => { voiceOverride = $("voice-select").value; loadAvatar(avatar); };
+$("voice-select").onchange = async () => {
+  voiceOverride = $("voice-select").value;
+  if (stage) stage.voiceName = voiceOverride || await resolveVoiceFor(GENDER[avatar] || "female", navigator.language);
+};
+// Her voice: the browser's own (the default) or ElevenLabs. Only the chosen one's settings show.
+const useElevenLabs = () => $("engine").value === "elevenlabs";
+$("engine").onchange = () => {
+  $("browserfield").hidden = useElevenLabs(); $("eldetails").hidden = !useElevenLabs();
+  elevenLabsBroken = false;
+};
 
 // ---- the avatar loads while the sheet is up, so it is ready to show the moment the call starts
 let stage = null, entries = new Map(), speakingId = null, messages = [], n = 0, avatarReady = false, loadingAvatar = false, firstLoad = true;
@@ -186,7 +197,7 @@ async function speak(text, bubbleId, signal) {
   el.textContent = (el.textContent === "…" ? "" : el.textContent + " ") + clean;
   entries.set(id, el);
   let audio = null;
-  if (elevenLabsConfigured() && !elevenLabsBroken) {
+  if (useElevenLabs() && elevenLabsConfigured() && !elevenLabsBroken) {
     try {
       audio = await speakWithElevenLabs(clean, { apiKey: $("el-key").value.trim(), voiceId: $("el-voice").value.trim(), signal });
     } catch (error) {

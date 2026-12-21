@@ -8,11 +8,12 @@
 import { OpenAvatarViewer } from "../../viewer/openavatar-viewer.js";
 import { alignText, decodeAudio } from "../../viewer/openavatar-align.js";
 import { createBehaviour, parseTags, anchorCues } from "../../viewer/openavatar-behaviour.js";
-import { estimateTimings, silentWavUrl, speakWithBrowser, unlockBrowserVoice } from "./browser-voice.js";
+import { estimateTimings, silentWavUrl, speakWithBrowser, unlockBrowserVoice, resolveVoiceFor } from "./browser-voice.js";
 import { homeZoomFor } from "../../avatars/home-zoom.js";
 
 export const AVATARS = ["iris", "sofia", "marcus", "nova", "nami"];
 export const QUALITIES = ["full", "small", "tiny"];
+const MALE = new Set(["marcus", "sketch"]);                       // for the browser voice's guess; the rest are women
 
 // modelUrl: a model file outside ../../avatars/ (then `avatar` is only a name, and no per-avatar zoom correction applies).
 // pointer: false leaves the canvas's drag and zoom to the page.
@@ -20,6 +21,9 @@ export const QUALITIES = ["full", "small", "tiny"];
 export async function createStage({ canvas, audio, avatar = "iris", quality = "small", modelUrl, pointer = true, behaviour: face = {}, background = "#14151a", voiceName, pose, onProgress, onCaption = () => {}, onStart = () => {}, onEnd = () => {}, onIdle = () => {} }) {
   if (!modelUrl && !AVATARS.includes(avatar)) avatar = AVATARS[0];
   if (!QUALITIES.includes(quality)) quality = "small";
+  // No voice named: one guessed for this avatar from the browser's own (a Google voice of the right gender if it has
+  // one; browser-voice.js's voiceNameFor), rather than the browser's default voice, whoever that is.
+  if (!voiceName) voiceName = await resolveVoiceFor(MALE.has(avatar) ? "male" : "female", globalThis.navigator?.language) || undefined;
   const viewer = await OpenAvatarViewer.create(canvas, { modelUrl: modelUrl || `../../avatars/${avatar}/${quality}.bin`, background, pointer, on: { progress: onProgress } });
   await OpenAvatarViewer.loadLexicon();                           // optional pronouncing dictionary: better lip shapes
   // The default camera frames a close talking-head shot (her hairline runs off the top of the canvas); a page with

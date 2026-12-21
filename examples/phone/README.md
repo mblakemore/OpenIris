@@ -62,17 +62,18 @@ setting turned on; see its docs. A server of your own can simply allow the page'
 
 ## Her voice
 
-By default she speaks with the browser's own voice (Web Speech API), picked to match the avatar's gender and, now,
-the exact region of your browser's own language (`en-US` rather than just "English") by the installed voice's own
-name (`../agent-server/browser-voice.js`'s `voiceNameFor`), preferring a cloud ("network") voice over a local one
-when both match — a cloud voice (Chrome's Google voices, Edge's "Online (Natural)" ones) is almost always far more
-natural than an offline one of the same name. That guess is only ever a proxy for the real thing: a **Her voice**
-dropdown on the sign-in sheet lists every voice your own browser actually has installed (via the same file's
-`resolveVoices()`), defaulting to "Automatic" (the guess above), so you can just pick the one you want directly.
-Picking one reloads the avatar with it, live or not.
+**Her voice** on the sign-in sheet is the browser's own voice (the default) or ElevenLabs; only the chosen one's
+settings show.
 
-**ElevenLabs**, under "Speak with ElevenLabs instead of the browser's voice" on the sign-in sheet, is optional and
-off by default. Give an API key and a voice ID and every line is sent to ElevenLabs' "stream with timestamps" route
+The browser's own voice (Web Speech API) is picked to match the avatar's gender by the installed voice's own name
+(`../agent-server/browser-voice.js`'s `voiceNameFor`). A Google voice of that gender comes first when the browser
+has one (Chrome's cloud voices: "Google US English" for a woman on an `en-US` page, "Google UK English Male" for a
+man, the only male one), then the exact region of your browser's language (`en-US` rather than just "English"),
+preferring a cloud ("network") voice over a local one. Every page that uses the shared stage without naming a voice
+gets the same guess. The **Browser voice** list below it shows every voice your browser has (the same file's
+`resolveVoices()`), starting on "Automatic" (the guess); a pick applies from her next line, without reloading her.
+
+**ElevenLabs**, chosen under **Her voice**, is optional. Give an API key and a voice ID and every line is sent to ElevenLabs' "stream with timestamps" route
 before it is queued, so the avatar speaks real ElevenLabs audio with real per-character timing instead of an
 estimate (`elevenlabs.js`, the same route `../agent-server/tts.mjs`'s `elevenlabsEngine()` uses server-side,
 reimplemented here without Node's `Buffer`). A failure (a bad key, a network problem) falls back to the browser's
@@ -174,10 +175,11 @@ node --test tests/phone.test.mjs      # from the repository root
 - **Her own two abilities**: `[look:left]`/`[look:right]`/`[look:center]` turns her head without ever being spoken
   or shown; `[switch:<name>]` switches her face mid-reply without a page reload, without interrupting the rest of
   that same reply, and without losing the conversation so far - neither tag is ever shown in the transcript.
-- **The voice picker**: `voiceNameFor`'s own unit tests cover the exact-region preference (an installed `en-GB`
-  voice no longer answers an `en-US` request when an `en-US` one is also installed) and `listVoices`/
-  `resolveVoices`; the page's own **Her voice** dropdown lists whatever the browser reports (nothing, in headless
-  Chromium) plus the "Automatic" default.
+- **The voice picker**: `voiceNameFor`'s own unit tests cover the Google-first preference, a male guess never taking
+  a voice named "Female", and the exact-region preference (an installed `en-GB` voice no longer answers an `en-US`
+  request when an `en-US` one is also installed), and `listVoices`/`resolveVoices`; the page's own **Browser voice**
+  dropdown lists whatever the browser reports (nothing, in headless Chromium) plus the "Automatic" default, and only
+  ElevenLabs' fields show once it is chosen.
 - **ElevenLabs**, against a stand-in reached by intercepting the page's own request to `api.elevenlabs.io` (Playwright
   route interception, not a real account): the key is sent as the `xi-api-key` header, never as part of the URL and
   never logged; the clean, tag-free line is what is sent, not the raw tagged reply; a bad key falls back to the

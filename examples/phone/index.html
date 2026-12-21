@@ -40,15 +40,20 @@
         <select id="avatar"></select>
       </label>
     </div>
-    <label class="field">Her voice (this browser's own)
+    <label class="field">Her voice
+      <select id="engine">
+        <option value="browser">The browser's own voice</option>
+        <option value="elevenlabs">ElevenLabs</option>
+      </select>
+    </label>
+    <label class="field" id="browserfield">Browser voice
       <select id="voice-select"><option value="">Automatic</option></select>
     </label>
     <details>
       <summary>Her instructions (a system prompt)</summary>
       <textarea id="persona" spellcheck="false"></textarea>
     </details>
-    <details id="eldetails">
-      <summary>Speak with ElevenLabs instead of the browser's voice (optional)</summary>
+    <div id="eldetails" hidden>
       <label class="field">ElevenLabs API key
         <input id="el-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="xi-api-key">
       </label>
@@ -66,10 +71,9 @@
         ElevenLabs' own guidance is that an API key given to a browser should be treated as already compromised:
         the key belongs on a server you control, not typed into a page. This page has none, so if you use this,
         prefer a key scoped to this alone, and rotate it if you are ever unsure where it has been. Held in this
-        tab's memory only, sent only to ElevenLabs, never logged or written down. Leave both fields blank to use
-        the browser's own voice instead.
+        tab's memory only, sent only to ElevenLabs, never logged or written down.
       </p>
-    </details>
+    </div>
     <p class="note">
       The key is sent only to the base URL above, as <code>Authorization: Bearer …</code>, held in this tab's
       memory, and never logged or written down.

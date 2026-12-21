@@ -3,8 +3,8 @@
 A second version of [`../phone/`](../phone/) for trying two things together: the sketch avatar (`avatar/`) and
 [sanoTTS](https://github.com/Ampixa/sanoTTS) as his voice. Nothing else in the repository links here.
 
-Open `examples/phone-sketch/` (`?quality=tiny|small|full`, default `full`). Pick a voice and a pitch, press
-**Hear the voice** to try them, then fill in a text model's base URL and key and start a call as on the phone page.
+Open `examples/phone-sketch/` (`?quality=tiny|small|full`, default `full`). He starts on the browser's own
+voice; pick another (and, for a sanoTTS one, a pitch), press **Hear the voice** to try it, then fill in a text model's base URL and key and start a call as on the phone page.
 
 **He looks where you point.** Press, tap or click anywhere on the picture and his eyes and head turn to that spot;
 drag and they follow. Let go and he holds the look for about two seconds, then turns back to you. It is the phone
@@ -29,8 +29,10 @@ imports `sanotts-web@0.4.0` from jsDelivr at run time; the package then fetches 
 - **ElevenLabs** is in the list too, with the key and voice fields of the phone page (and its **Find my voices**
   lookup). It sends its own timings, so no alignment is needed; the pitch slider does not apply. The key warning is
   the phone page's: a key typed into a page should be one you can rotate.
-- **The browser's own voice** is in the list for comparison, and takes over if the chosen voice fails, until the
-  call ends or another voice is picked.
+- **The browser's own voice** is the default: Google UK English Male when the browser has it (Chrome's), else the
+  shared guess for a man (`../agent-server/browser-voice.js`). Its **Browser voice** list shows every voice the
+  browser has, this page's language first. It also takes over if another chosen voice fails, until the call ends
+  or another voice is picked. Each choice shows only its own settings (pitch, browser voice, ElevenLabs' fields).
 
 ## The avatar
 

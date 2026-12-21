@@ -70,6 +70,16 @@ export function voiceNameFor(gender, lang) {
   const pool = lang ? voices.filter(v => v.lang?.toLowerCase().replace("_", "-").startsWith(family)) : voices;
   const hints = gender === "male" ? MALE_VOICE_NAMES : FEMALE_VOICE_NAMES;
   const sameRegion = v => !low.includes("-") || v.lang?.toLowerCase().replace("_", "-") === low;
+  // A Google voice first, when the browser has one of the right gender (Chrome's cloud voices, the most natural of
+  // the free ones): the exact region first, then any of the language. "Google UK English Male" is the only one named
+  // male; the unnamed ones ("Google US English", "Google Deutsch", …) are female voices.
+  const googleGender = name => (/female/i.test(name) ? "female" : /\bmale\b/i.test(name) ? "male" : "female");
+  for (const preferRegion of [true, false]) {
+    const g = pool.find(v => /^google\b/i.test(v.name) && googleGender(v.name) === gender && (!preferRegion || sameRegion(v)));
+    if (g) return g.name;
+  }
+  // "male" is inside "female": a male hint never matches a name that says female.
+  const matches = (name, hint) => name.includes(hint) && !(gender === "male" && name.includes("female"));
   // Prefer, in order: the exact region, not just the language family (an installed "en-GB" voice answering an
   // "en-US" page would sound British, which is correct for neither this list's intent nor most callers' actual
   // language), and a cloud ("network") voice, since a cloud voice (Chrome's Google voices, Edge's "Online
@@ -77,7 +87,7 @@ export function voiceNameFor(gender, lang) {
   for (const preferRegion of [true, false]) {
     for (const preferNetwork of [true, false]) {
       for (const hint of hints) {
-        const v = pool.find(v => v.name.toLowerCase().includes(hint) && (!preferNetwork || v.localService === false) && (!preferRegion || sameRegion(v)));
+        const v = pool.find(v => matches(v.name.toLowerCase(), hint) && (!preferNetwork || v.localService === false) && (!preferRegion || sameRegion(v)));
         if (v) return v.name;
       }
     }
@@ -130,7 +140,8 @@ export function speakWithBrowser(text, o = {}) {
   // No speech synthesis at all, or one that already failed to start and still lists no voices: do not wait for it again.
   if (!hasBrowserVoice() || (neverStarted && synth().getVoices().length === 0)) { finish("silent"); return { done, cancel() {} }; }
   const u = new SpeechSynthesisUtterance(text);
-  const voice = o.voiceName ? synth().getVoices().find(v => v.name.toLowerCase().includes(o.voiceName.toLowerCase())) : null;
+  const all = o.voiceName ? synth().getVoices() : [], want = String(o.voiceName || "").toLowerCase();
+  const voice = o.voiceName ? all.find(v => v.name.toLowerCase() === want) || all.find(v => v.name.toLowerCase().includes(want)) : null;   // the exact name first
   if (voice) u.voice = voice;
   u.onstart = () => { if (state !== "waiting") return; state = "speaking"; neverStarted = false; clearTimeout(timer); o.onStart?.(); };
   u.onboundary = e => { if (state === "speaking" && (e.name === "word" || !e.name)) o.onWord?.(e.charIndex); };

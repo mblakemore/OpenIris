@@ -42,7 +42,7 @@ $("preset-own").onclick = () => usePreset(PRESETS.own);
 for (const v of SANO_VOICES) $("voice-select").add(new Option(v.label, v.key));
 $("voice-select").add(new Option("ElevenLabs (key below)", ELEVENLABS));
 $("voice-select").add(new Option("The browser's own voice", BROWSER));
-$("voice-select").value = query.get("voice") || "hfc";              // the older 22 kHz hfc, lowered to 0.7 (index.html)
+$("voice-select").value = query.get("voice") || BROWSER;          // the browser's own voice; a sanoTTS one is pitched to 0.7 (index.html)
 if (query.get("pitch")) $("pitch").value = query.get("pitch");
 const pitch = () => +$("pitch").value;
 const showPitch = () => { $("pitch-value").textContent = pitch().toFixed(2); };
@@ -79,6 +79,12 @@ $("el-fetch-voices").onclick = async () => {
     status.className = "status";
   } catch (error) { status.textContent = error.message; status.className = "status error"; }
 };
+
+// His browser voice: Google UK English Male when the browser has it (Chrome's), else browser-voice.js's guess for a man.
+async function sketchBrowserVoice() {
+  const voices = await resolveVoices();
+  return voices.find(v => v.name === "Google UK English Male")?.name || await resolveVoiceFor("male", navigator.language) || undefined;
+}
 
 let stage = null, entries = new Map(), speakingId = null, messages = [], n = 0, avatarReady = false;
 const setupStatus = (text, kind = "") => { $("setup-status").textContent = text; $("setup-status").className = "status" + (kind ? " " + kind : ""); };
@@ -119,7 +125,7 @@ function setThinking(on) { thinking = on; updateState(); }
 try {
   stage = await createStage({
     canvas: $("canvas"), audio: $("voice"), avatar: "sketch", quality: QUALITY, modelUrl: `avatar/${QUALITY}.bin`,
-    voiceName: await resolveVoiceFor("male", navigator.language),
+    voiceName: await sketchBrowserVoice(),
     pose: { zoom: 1.15, pitch: -0.3 },
     pointer: false,                                            // the picture's presses are his to follow (below), not a drag of the view
     // His persona, and the limits his model needs: his open smile and smile-ah ghost (doubled lip lines) at middle

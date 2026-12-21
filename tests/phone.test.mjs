@@ -65,16 +65,29 @@ async function startGateway(o = {}) {
 globalThis.SpeechSynthesisUtterance = globalThis.SpeechSynthesisUtterance || function () {};
 function fakeVoices(voices) { globalThis.speechSynthesis = { getVoices: () => voices.map(name => ({ name, lang: "en-US" })), addEventListener: () => {} }; }
 
-test("voiceNameFor: a female or male voice is picked by its own name, in no particular installed order; an unknown gender's name list, or no matching voice, falls back to null (the browser's own default)", () => {
-  fakeVoices(["Microsoft David Desktop", "Microsoft Zira Desktop", "Google UK English Male"]);
+test("voiceNameFor: a female or male voice is picked by its own name (a Google one first), in no particular installed order; an unknown gender's name list, or no matching voice, falls back to null (the browser's own default)", () => {
+  fakeVoices(["Microsoft David Desktop", "Microsoft Zira Desktop"]);
   assert.equal(voiceNameFor("female"), "Microsoft Zira Desktop");
   assert.equal(voiceNameFor("male"), "Microsoft David Desktop");
-  fakeVoices(["Google 日本語", "Otoya"]);
+  fakeVoices(["Microsoft David Desktop", "Microsoft Zira Desktop", "Google UK English Male"]);
+  assert.equal(voiceNameFor("male"), "Google UK English Male", "a Google voice of the right gender comes first");
+  fakeVoices(["Otoya", "Kyoko"]);
   assert.equal(voiceNameFor("female"), null, "no name on the female list is installed");
   fakeVoices([]);
   assert.equal(voiceNameFor("female"), null, "no voices at all yet");
   delete globalThis.speechSynthesis;
   assert.equal(voiceNameFor("female"), null, "no speech synthesis in this browser at all");
+});
+
+test("voiceNameFor: a Google voice of the right gender comes first (the exact region, then the language); a male guess never takes a voice named female", () => {
+  const set = vs => { globalThis.speechSynthesis = { getVoices: () => vs.map(([name, lang, network]) => ({ name, lang, localService: !network })), addEventListener: () => {} }; };
+  set([["Microsoft David - English (United States)", "en-US"], ["Microsoft Zira - English (United States)", "en-US"], ["Google US English", "en-US", true], ["Google UK English Female", "en-GB", true], ["Google UK English Male", "en-GB", true], ["Google Deutsch", "de-DE", true]]);
+  assert.equal(voiceNameFor("female", "en-US"), "Google US English");
+  assert.equal(voiceNameFor("male", "en-US"), "Google UK English Male", "Google's only male voice is British: it still beats a local en-US one");
+  assert.equal(voiceNameFor("female", "en-GB"), "Google UK English Female");
+  assert.equal(voiceNameFor("female", "de-DE"), "Google Deutsch");
+  set([["Google UK English Female", "en-GB", true], ["Samantha", "en-US"]]);
+  assert.equal(voiceNameFor("male", "en-US"), null, "'male' is inside 'female': no male voice here, so none");
 });
 
 test("voiceNameFor: a lang filter only considers that language's voices", () => {
@@ -311,7 +324,7 @@ test("ElevenLabs speaks the line herself once an API key and voice ID are both g
     await openSetup(page);
     await page.fill("#base-url", gateway.url);
     await page.fill("#api-key", "a-key");
-    await page.evaluate(() => { document.getElementById("eldetails").open = true; });
+    await page.selectOption("#engine", "elevenlabs");
     await page.fill("#el-key", "xi-test-key");
     await page.fill("#el-voice", "voice123");
     await page.waitForFunction(() => !document.getElementById("callbtn").disabled, null, { timeout: 60000 });
@@ -341,7 +354,7 @@ test("a bad ElevenLabs key falls back to the browser's voice, once, with a note,
     await openSetup(page);
     await page.fill("#base-url", gateway.url);
     await page.fill("#api-key", "a-key");
-    await page.evaluate(() => { document.getElementById("eldetails").open = true; });
+    await page.selectOption("#engine", "elevenlabs");
     await page.fill("#el-key", "wrong-key");
     await page.fill("#el-voice", "voice123");
     await page.waitForFunction(() => !document.getElementById("callbtn").disabled, null, { timeout: 60000 });
@@ -370,7 +383,7 @@ test("'Find my voices' lists an ElevenLabs account's own voices by name, as sugg
       }) });
     });
     await openSetup(page);
-    await page.evaluate(() => { document.getElementById("eldetails").open = true; });
+    await page.selectOption("#engine", "elevenlabs");
     await page.fill("#el-key", "xi-test-key");
     await page.click("#el-fetch-voices");
     await page.waitForFunction(() => document.getElementById("el-voice-list").options.length === 2, null, { timeout: 10000 });
@@ -381,7 +394,7 @@ test("'Find my voices' lists an ElevenLabs account's own voices by name, as sugg
   } finally { await page.close(); }
 });
 
-test("the voice-select dropdown lists the browser's own installed voices (plus an Automatic default), and picking one reloads the avatar with it", { timeout: 30000 }, async () => {
+test("the voice-select dropdown lists the browser's own installed voices (plus an Automatic default); ElevenLabs' fields show only when it is chosen", { timeout: 30000 }, async () => {
   const page = await openPhone({ width: 1280, height: 800 });
   try {
     await page.waitForFunction(() => !document.getElementById("opensetup").disabled, null, { timeout: 60000 });
@@ -391,6 +404,12 @@ test("the voice-select dropdown lists the browser's own installed voices (plus a
     // only confirms the dropdown never throws and always keeps the one safe option, not the real, installed list
     // (impossible to test outside a real browser with real voices; see the README's own "not tested" note).
     assert.deepEqual(labels, ["Automatic"]);
+    // The browser's own voice is the default: its list shows, ElevenLabs' fields do not, and the other way round.
+    await openSetup(page);
+    assert.equal(await page.inputValue("#engine"), "browser");
+    assert.ok(await page.isVisible("#voice-select")); assert.ok(await page.isHidden("#el-key"));
+    await page.selectOption("#engine", "elevenlabs");
+    assert.ok(await page.isHidden("#voice-select")); assert.ok(await page.isVisible("#el-key"));
   } finally { await page.close(); }
 });
 
