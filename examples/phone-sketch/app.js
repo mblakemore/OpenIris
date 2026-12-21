@@ -80,8 +80,10 @@ let stage = null, entries = new Map(), speakingId = null, messages = [], n = 0, 
 const setupStatus = (text, kind = "") => { $("setup-status").textContent = text; $("setup-status").className = "status" + (kind ? " " + kind : ""); };
 
 function refreshCallBtn() {
-  $("callbtn").disabled = !(avatarReady && $("base-url").value.trim() && $("api-key").value.trim());
-  if (avatarReady) $("callbtn").textContent = "Start call";
+  // During a call the sheet is the settings, opened over the call: its button only goes back to it.
+  $("callbtn").disabled = !live && !(avatarReady && $("base-url").value.trim() && $("api-key").value.trim());
+  if (avatarReady) $("callbtn").textContent = live ? "Back to the call" : "Start call";
+  $("callnote").hidden = live;
   $("opensetup").disabled = !avatarReady;
   $("opensetup").textContent = avatarReady ? "Start a call" : "Loading the avatar…";
 }
@@ -260,9 +262,10 @@ $("opensetup").onclick = () => { if ($("opensetup").disabled) return; $("intro")
 
 $("callbtn").onclick = () => {
   if ($("callbtn").disabled) return;
+  if (live) { $("setup").hidden = true; return; }                // back to the call: whatever changed applies from his next line
   stage.unlock();
   $("setup").hidden = true; $("chrome").hidden = false;
-  live = true; voiceBroken = false; updateState();
+  live = true; voiceBroken = false; updateState(); refreshCallBtn();
   for (const id of ["text", "send"]) $(id).disabled = false;
   if (!Recognition) { $("mic").disabled = true; $("mic").title = "This browser has no speech recognition"; } else $("mic").disabled = false;
   setEars();
@@ -274,8 +277,9 @@ $("endcall").onclick = () => {
   updateState();
   $("transcript").textContent = ""; entries = new Map(); messages = []; n = 0;
   $("corsnote").hidden = true;
-  $("chrome").hidden = true; $("setup").hidden = false;
+  $("chrome").hidden = true; $("setup").hidden = false; refreshCallBtn();
 };
+$("opensettings").onclick = () => { $("setup").hidden = false; $("setup").scrollTop = 0; };
 $("type").onsubmit = e => {
   e.preventDefault();
   const text = $("text").value.trim(); if (!text) return;

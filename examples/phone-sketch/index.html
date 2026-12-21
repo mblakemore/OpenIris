@@ -76,7 +76,7 @@
       ampixa.github.io and its voice from Hugging Face; your text stays in this page.
     </p>
     <button id="callbtn" class="primary" disabled>Loading the avatar…</button>
-    <p class="note">Enter a base URL and a key above, then press Start call, to begin.</p>
+    <p class="note" id="callnote">Enter a base URL and a key above, then press Start call, to begin.</p>
     <p id="setup-status" class="status" role="status"></p>
   </section>
 
@@ -114,7 +114,10 @@
         own docs. A server of your own can simply allow this page's origin.
       </p>
 
-      <button id="endcall" class="primary">End call</button>
+      <div class="row" id="callbuttons">
+        <button id="opensettings" type="button" title="Change his voice, the model or his instructions without ending the call">Settings</button>
+        <button id="endcall" class="primary">End call</button>
+      </div>
     </div>
   </section>
   </div>
