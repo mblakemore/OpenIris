@@ -99,7 +99,15 @@ been. See the note on the page itself.
   the transcript), `capHistory` (what goes back to the model) (imported, not edited).
 
 Added here: `gateway.js` (the one request to the text model, the persona, the presets, the CORS message),
-`elevenlabs.js` (the optional real-voice call), `app.js`, `index.html`, `phone.css` (the page).
+`elevenlabs.js` (the optional real-voice call), `look.js` (she looks where you point, below), `app.js`, `index.html`,
+`phone.css` (the page).
+
+## She looks where you point
+
+Press, tap or click anywhere on the picture and her eyes and head turn to that spot; drag and they follow. Let go and
+she holds the look for about two seconds, then turns back to you. `look.js` is a motion layer added after the
+behaviour module's, so her own small movements carry on underneath, while she talks too. The stage is created with
+`pointer: false`, so the viewer's own drag (which turned the view, and pinch or wheel to zoom) is off on this page.
 
 ## Her persona
 

@@ -7,6 +7,7 @@ import { askGateway, streamReply, DEFAULT_MODEL, PRESETS, forAvatar, forTranscri
 import { capHistory } from "../voice-to-voice/adapters/brain.js";
 import { SANO_VOICES, loadSano, speakWithSano } from "./sano-voice.js";
 import { speakWithElevenLabs, listElevenLabsVoices } from "../phone/elevenlabs.js";
+import { lookWherePointed } from "../phone/look.js";
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -131,40 +132,8 @@ try {
   throw error;
 }
 
-// ---- he looks where you point: press (or tap, or click) on the picture and his eyes and head turn to that spot;
-// drag and they follow it. Let go and he holds the look a moment, then comes back to you. A motion layer added after
-// the behaviour module's, so its gaze wins while a look is on and his own head motion carries on underneath.
-const LOOK = { holdS: 1.8, followS: 0.18, returnS: 0.45, eyeX: 32, eyeY: 22, headShare: 0.75, pitchShare: 0.35 };
-const look = { want: null, x: 0, y: 0, pressed: false, releasedAt: 0, on: false };
-const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-/** A point on the page, in degrees from his eyes: x+ to the picture's right, y+ up. His eyes sit about 40% down it. */
-function degreesAt(clientX, clientY) {
-  const r = $("canvas").getBoundingClientRect();
-  const x = (clientX - (r.left + r.width / 2)) / r.width, y = (clientY - (r.top + r.height * 0.4)) / r.height;
-  return { x: clamp(x * 90, -LOOK.eyeX, LOOK.eyeX), y: clamp(-y * 80, -LOOK.eyeY, LOOK.eyeY) };
-}
-const lookAt = e => { look.want = degreesAt(e.clientX, e.clientY); look.on = true; stage.behaviour.pauseDirector(LOOK.holdS + 1); };
-const surface = $("canvas").parentElement;                     // the picture and what lies over it (the splash, the state badge)
-const onControl = e => !!e.target.closest("button, a, input, select, textarea, label, summary");
-surface.style.touchAction = "none";
-surface.addEventListener("pointerdown", e => {
-  if (onControl(e)) return;
-  surface.setPointerCapture(e.pointerId); look.pressed = true; lookAt(e);
-});
-surface.addEventListener("pointermove", e => { if (look.pressed) lookAt(e); });
-const release = () => { if (look.pressed) { look.pressed = false; look.releasedAt = performance.now(); } };
-surface.addEventListener("pointerup", release); surface.addEventListener("pointercancel", release);
-
-stage.viewer.addLayer(ctx => {
-  const dt = clamp(+ctx.dt || 0, 0, 0.1);
-  if (look.want && !look.pressed && performance.now() - look.releasedAt > LOOK.holdS * 1000) look.want = null;
-  const to = look.want || { x: 0, y: 0 }, k = 1 - Math.exp(-dt / (look.want ? LOOK.followS : LOOK.returnS));
-  look.x += (to.x - look.x) * k; look.y += (to.y - look.y) * k;
-  if (!look.want && Math.abs(look.x) + Math.abs(look.y) < 0.3) { look.x = look.y = 0; look.on = false; }
-  if (!look.on) return null;                                   // nothing to add: the behaviour module's gaze and head as they were
-  stage.behaviour.pauseDirector(1);
-  return { gaze: { x: look.x, y: look.y }, yawDeg: -look.x * LOOK.headShare, pitchDeg: look.y * LOOK.pitchShare };
-});
+// He looks where you point (press, tap or click on the picture; drag and he follows): ../phone/look.js.
+lookWherePointed($("canvas").parentElement, { canvas: () => $("canvas") }).attach(stage);
 window.phone = { get stage() { return stage; }, get messages() { return messages; } };   // for the console and the tests
 
 // "Hear the voice": one line with the current voice and pitch, before any call (the click unlocks the audio).

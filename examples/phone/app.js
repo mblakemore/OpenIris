@@ -8,6 +8,7 @@ import { resolveVoiceFor, resolveVoices } from "../agent-server/browser-voice.js
 import { askGateway, streamReply, systemPrompt, IRIS_PERSONA, DEFAULT_MODEL, PRESETS, forAvatar, forTranscript } from "./gateway.js";
 import { capHistory } from "../voice-to-voice/adapters/brain.js";
 import { speakWithElevenLabs, listElevenLabsVoices } from "./elevenlabs.js";
+import { lookWherePointed } from "./look.js";
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -106,6 +107,7 @@ function freshCanvas() {
  * over the same canvas (see freshCanvas()). If the new one fails to load, `stage` is left null and every call site
  * that touches it already allows for that (see the null checks below).
  */
+const look = lookWherePointed($("stage"), { canvas: () => $("canvas") });
 async function loadAvatar(id, { soft = false } = {}) {
   if (!AVATARS.includes(id) || loadingAvatar) return;
   loadingAvatar = true;
@@ -123,6 +125,7 @@ async function loadAvatar(id, { soft = false } = {}) {
     const voiceName = voiceOverride || await resolveVoiceFor(GENDER[id] || "female", navigator.language);
     stage = await createStage({
       canvas: freshCanvas(), audio: $("voice"), avatar: id, quality: query.get("quality") || "small", voiceName,
+      pointer: false,                                          // presses on the picture are hers to follow (look.js), not a drag of the view
       pose: { zoom: 1.15, pitch: -0.3 },   // the default close talking-head shot crops her hairline against the top of the canvas; pulled back and tilted down a little so her whole head shows, with room above it
       onProgress: f => setupStatus(`Loading ${Math.round(f * 100)}%…`),
       onCaption: () => {},   // a turn can hold several queued sentences sharing one transcript line (see speak()); each one's own text is already shown the moment it is queued, so nothing more to add as it plays
@@ -130,6 +133,7 @@ async function loadAvatar(id, { soft = false } = {}) {
       onEnd: () => { speakingId = null; },
       onIdle: () => { $("stop").disabled = true; setEars(); updateState(); },
     });
+    look.attach(stage);         // she looks where you press, tap or click on the picture (look.js)
     if (live) stage.unlock();   // this avatar's own audio wiring; the page's first click already happened
     setupStatus(""); avatarReady = true; refreshCallBtn();
   } catch (error) {

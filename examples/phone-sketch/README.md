@@ -7,8 +7,8 @@ Open `examples/phone-sketch/` (`?quality=tiny|small|full`, default `full`). Pick
 **Hear the voice** to try them, then fill in a text model's base URL and key and start a call as on the phone page.
 
 **He looks where you point.** Press, tap or click anywhere on the picture and his eyes and head turn to that spot;
-drag and they follow. Let go and he holds the look for about two seconds, then turns back to you. It is a motion
-layer added after the behaviour module's, so his own small movements carry on underneath. His head tilts only
+drag and they follow. Let go and he holds the look for about two seconds, then turns back to you. It is the phone
+page's `look.js`, a motion layer added after the behaviour module's, so his own small movements carry on underneath. His head tilts only
 ±3°, so looking up or down is mostly his eyes.
 
 ## The voice
@@ -43,5 +43,5 @@ imports `sanotts-web@0.4.0` from jsDelivr at run time; the package then fetches 
 |---|---|
 | `index.html`, `app.js` | the page; the styles and the text-model code are `../phone/`'s |
 | `sano-voice.js` | loading sanoTTS and turning a line into a WAV at the chosen pitch |
-| `../phone/elevenlabs.js` | the ElevenLabs voice, shared with the phone page |
+| `../phone/elevenlabs.js`, `../phone/look.js` | the ElevenLabs voice and looking where you point, shared with the phone page |
 | `avatar/` | the sketch model |
