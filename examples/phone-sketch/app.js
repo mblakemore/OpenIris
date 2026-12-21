@@ -2,7 +2,7 @@
 // as his voice (sano-voice.js), next to ElevenLabs and the browser's own voice for comparison. The rest is the phone example's (../phone/): the same text-model call straight from
 // the page, the same streaming sentence by sentence, the same microphone handling.
 import { createStage } from "../agent-server/stage.js";
-import { resolveVoiceFor } from "../agent-server/browser-voice.js";
+import { resolveVoiceFor, resolveVoices } from "../agent-server/browser-voice.js";
 import { askGateway, streamReply, DEFAULT_MODEL, PRESETS, forAvatar, forTranscript } from "../phone/gateway.js";
 import { capHistory } from "../voice-to-voice/adapters/brain.js";
 import { SANO_VOICES, loadSano, speakWithSano } from "./sano-voice.js";
@@ -51,10 +51,13 @@ const engine = () => ($("voice-select").value === BROWSER ? BROWSER : $("voice-s
 const voiceStatus = (text, kind = "") => { $("voice-status").textContent = text; $("voice-status").className = "status" + (kind ? " " + kind : ""); };
 let sanoLoading = false;
 /** The pitch slider is for sanoTTS only; picking ElevenLabs opens its fields; a sanoTTS voice starts its download. */
+/** Only the chosen engine's own settings show: the pitch for sanoTTS, the voice list for the browser's voice, the key
+ * and voice ID for ElevenLabs. */
 function onVoiceChange() {
   const e = engine();
-  $("pitch").disabled = e !== "sano";
-  if (e === ELEVENLABS) $("eldetails").open = true;
+  $("pitchfield").hidden = e !== "sano";
+  $("browserfield").hidden = e !== BROWSER;
+  $("elfields").hidden = e !== ELEVENLABS;
   voiceBroken = false;
   if (e === "sano" && !sanoLoading) {
     sanoLoading = true;
@@ -140,6 +143,16 @@ try {
 
 // He looks where you point (press, tap or click on the picture; drag and he follows): ../phone/look.js.
 lookWherePointed($("canvas").parentElement, { canvas: () => $("canvas") }).attach(stage);
+
+// The browser's own voices, for "The browser's own voice": this page's language first, the guessed male voice chosen.
+resolveVoices().then(voices => {
+  const lang = (navigator.language || "en").slice(0, 2).toLowerCase(), mine = v => v.lang.toLowerCase().startsWith(lang);
+  const sorted = [...voices].sort((a, b) => mine(b) - mine(a) || a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
+  for (const v of sorted) $("browser-voice").add(new Option(`${v.name} (${v.lang}${v.network ? ", network" : ""})`, v.name));
+  if (!sorted.length) $("browser-voice").add(new Option("This browser lists no voices", ""));
+  if (stage.voiceName) $("browser-voice").value = stage.voiceName;
+});
+$("browser-voice").onchange = () => { stage.voiceName = $("browser-voice").value; };
 window.phone = { get stage() { return stage; }, get messages() { return messages; } };   // for the console and the tests
 
 // "Hear the voice": one line with the current voice and pitch, before any call (the click unlocks the audio).

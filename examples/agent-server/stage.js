@@ -108,6 +108,8 @@ export async function createStage({ canvas, audio, avatar = "iris", quality = "s
 
   return {
     viewer, behaviour, avatar, quality,
+    /** The browser voice's name (the next line said with the browser's voice uses it). */
+    get voiceName() { return voiceName; }, set voiceName(v) { voiceName = v || undefined; },
     get speaking() { return !!current || queue.length > 0; },
     /** Inside the first click or tap: wire the audio element to the viewer and let the browser's voice start later. */
     unlock() {

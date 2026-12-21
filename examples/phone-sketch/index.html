@@ -40,15 +40,17 @@
         <select id="voice-select"></select>
       </label>
     </div>
-    <label class="field">Pitch: <output id="pitch-value">0.70</output>
+    <label class="field" id="browserfield" hidden>Browser voice
+      <select id="browser-voice"></select>
+    </label>
+    <label class="field" id="pitchfield">Pitch: <output id="pitch-value">0.70</output>
       <input id="pitch" type="range" min="0.6" max="1" step="0.02" value="0.7">
     </label>
     <div class="row">
       <button type="button" id="try-voice" class="chip">Hear the voice</button>
     </div>
     <p id="voice-status" class="status" role="status"></p>
-    <details id="eldetails">
-      <summary>ElevenLabs (for the "ElevenLabs" voice above)</summary>
+    <div id="elfields" hidden>
       <label class="field">ElevenLabs API key
         <input id="el-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="xi-api-key">
       </label>
@@ -68,7 +70,7 @@
         prefer a key scoped to this alone, and rotate it if you are ever unsure where it has been. Held in this
         tab's memory only, sent only to ElevenLabs, never logged or written down.
       </p>
-    </details>
+    </div>
     <p class="note">
       The key is sent only to the base URL above, as <code>Authorization: Bearer …</code>, held in this tab's
       memory, and never logged or written down. sanoTTS (GPL-3.0) is loaded from jsDelivr, its WebAssembly from
