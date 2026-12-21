@@ -1563,6 +1563,28 @@ export const GAZE_CAL = { xDegPerUnit: 22, yDegPerUnit: 11.5 };
 // the right jaw edge frays past +4). Pass as options.limits to open the head up; the header's pitch_limit / pitch_up_limit / roll_limit do the same per model.
 export const FREE_HEAD = { pitchDownDeg: 3, pitchUpDeg: 3, rollDeg: [-1, 4] };
 export const ROLL_DEFAULT_DEG = [-1, 4];                          // roll range when neither the header nor the options give one (nothing before 2026-11-25 sets roll)
+// MODEL HINTS (iris PLAN-editor W5, 2026-12-21): what the model's own header declares about itself, for the page and the behaviour module (pure, tested).
+// The header's rig may carry, in degrees, yaw_limit (either way), pitch_limit (chin down; chin up too without pitch_up_limit) and pitch_up_limit, and
+// behaviour = { noControls: [control names never used], speakingCaps: { control: cap 0..1 held while she speaks } } (OpenIrisEditor shared/head-limits.js
+// writes them; its qa gate measures them). Returns { yawLimitDeg, pitchLimitDeg, pitchUpLimitDeg, behaviour }, null where the header has none or the value
+// is malformed: behaviour keeps only a list of names and caps that are numbers in 0..1, and is null when neither is there. A fresh copy on every call.
+// The viewer's own head limits already obey yaw_limit / pitch_limit (viewer.limits, which options.limits can still override); these are the declared values.
+export function readModelHints(hdr) {
+  const r = hdr && hdr.rig && typeof hdr.rig === "object" && !Array.isArray(hdr.rig) ? hdr.rig : {}, num = v => typeof v === "number" && Number.isFinite(v);
+  const yaw = num(r.yaw_limit) && r.yaw_limit > 0 ? r.yaw_limit : null, pitch = num(r.pitch_limit) && r.pitch_limit >= 0 ? r.pitch_limit : null;
+  const pitchUp = num(r.pitch_up_limit) && r.pitch_up_limit >= 0 ? r.pitch_up_limit : pitch;
+  let behaviour = null; const b = r.behaviour;
+  if (b && typeof b === "object" && !Array.isArray(b)) {
+    const o = {};
+    if (Array.isArray(b.noControls)) o.noControls = b.noControls.filter(n => typeof n === "string" && n);
+    if (b.speakingCaps && typeof b.speakingCaps === "object" && !Array.isArray(b.speakingCaps)) {
+      const c = {}; for (const [n, v] of Object.entries(b.speakingCaps)) if (num(v) && v >= 0 && v <= 1) c[n] = v;
+      o.speakingCaps = c;
+    }
+    if (Object.keys(o).length) behaviour = o;
+  }
+  return { yawLimitDeg: yaw, pitchLimitDeg: pitch, pitchUpLimitDeg: pitchUp, behaviour };
+}
 // soft limit of an offset x inside [lo, hi] (lo <= 0 <= hi): linear up to 75 % of the room, then eases into the limit (no flat-topped clip). 0 -> 0 exactly.
 function softLimit(x, lo, hi) {
   const side = (v, L) => { if (!(L > 0)) return 0; const k = 0.75 * L; return v <= k ? v : k + (L - k) * Math.tanh((v - k) / (L - k)); };
@@ -2495,6 +2517,7 @@ async function create(canvas, options = {}) {
   const api = {
     on,
     get controls() { return ctlInfo.map(c => ({ ...c, value: rigW ? rigW[c.index] : 0 })); },
+    modelHints() { return readModelHints(D.hdr); },             // the model's declared head limits and behaviour hints (readModelHints)
     get limits() { return { yaw: limits ? [-limits.yaw, limits.yaw] : null, pitch: limits ? [-limits.pitch, limits.pitchUp] : null, roll: limits ? limits.roll.slice() : null, pitchNegFade: limits && limits.negFade ? limits.negFade.slice() : null, zoom: [0.25, 2.5] }; },
     get pose() { return { yaw: eff.yaw, pitch: eff.pitch, roll: eff.roll, zoom: eff.zoom, orbit: eff.orbit, face: eff.face, exprGain: eff.exprGain, tiltYaw: eff.tiltYaw, follow: orb ? ss(orb.gainP) : 0 }; },
     get basePose() { return { yaw: base.yaw, pitch: base.pitch, zoom: base.zoom, orbit: base.orbit }; },
@@ -2629,6 +2652,6 @@ async function create(canvas, options = {}) {
 function registerDriver(name, factory) { driverRegistry[name] = factory; }
 // a driver on its own, for tests and for pages that want the weights without a viewer: makeDriver(name, { controls, Ks, index(name), settings() })
 function makeDriver(name, env) { const f = driverRegistry[name]; if (!f) throw new Error("unknown driver " + name); return f(env); }
-export const OpenAvatarViewer = { create, RENDER_DEFAULTS, RENDER_PROFILES, DETAIL_DEFAULTS, readDetail, lookNormFactor, motionNormFactor, readMotionNorm, CATCHLIGHT_DEFAULTS, PORTRAIT_POST, catchlightPoint, GAZE_CAL, FREE_HEAD, ROLL_DEFAULT_DEG, nodCurve, wordsFromTimings, analysePcm, softLimit, registerDriver, makeDriver, makeRelease, makeBlinker, blinkSweepWeight, blinkSweepHeight, readBlinkSweep, SPEECH_RELEASE_S, SPEECH_RELEASE_MOUTH_S, followCurve, FORMAT_MAJOR, DEFAULT_PRESET, VISEME_WEIGHTS, lettersToVisemes, timingsToPhones, wordToPhones, phonesToTrack,
+export const OpenAvatarViewer = { create, readModelHints, RENDER_DEFAULTS, RENDER_PROFILES, DETAIL_DEFAULTS, readDetail, lookNormFactor, motionNormFactor, readMotionNorm, CATCHLIGHT_DEFAULTS, PORTRAIT_POST, catchlightPoint, GAZE_CAL, FREE_HEAD, ROLL_DEFAULT_DEG, nodCurve, wordsFromTimings, analysePcm, softLimit, registerDriver, makeDriver, makeRelease, makeBlinker, blinkSweepWeight, blinkSweepHeight, readBlinkSweep, SPEECH_RELEASE_S, SPEECH_RELEASE_MOUTH_S, followCurve, FORMAT_MAJOR, DEFAULT_PRESET, VISEME_WEIGHTS, lettersToVisemes, timingsToPhones, wordToPhones, phonesToTrack,
   setLexicon, loadLexicon, lexiconInfo };
 export default OpenAvatarViewer;

@@ -306,6 +306,7 @@ picture's left.
 |---|---|
 | `v.info` | `{ aspect, n (Gaussians), version, … }` |
 | `v.limits` | `{ yaw: [min, max], pitch, roll, zoom }`, angles in radians |
+| `v.modelHints()` | What the model's header declares about itself: `{ yawLimitDeg, pitchLimitDeg, pitchUpLimitDeg, behaviour }`, in degrees, `null` where it says nothing. `behaviour` is `{ noControls, speakingCaps }` ([per-face limits](#per-face-limits)) or `null`. `v.limits` already obeys the declared head limits unless the `limits` option overrides them. |
 | `v.pose`, `v.basePose` | The pose shown now (with idle motion) and the pose you set |
 | `v.orbitLimits` | `null` on front-facing models. On `iris-360`: `{ full: true, … }`; turn with `v.setPose({ orbit: radians })` |
 | `v.setAutoOrbit(on)`, `v.setFollowHead(on)` | `iris-360` only. Auto orbit: the bust turns as one rigid body. Follow head: near the front, the head turns part of the way toward the camera. |
@@ -414,6 +415,17 @@ Two `config` keys, both off by default, for a model whose expressions do not ren
   fallback: `[laugh]`, `[grin]`, laughing along and joy become closed smiles.
 - `config.speakingCaps: { smile: 0.25, xEyeSmile: 0.15 }`: caps held while the avatar speaks. They ease in over about 0.1 s when
   speech starts and out over about 0.5 s after it, so nothing jumps.
+
+A model can declare these itself, in its header's `rig.behaviour` (the OpenIrisEditor gate writes them, with the head limits
+`rig.yaw_limit` and `rig.pitch_limit`). `createBehaviour` reads them from `v.modelHints()` and puts them under your `config`, so you
+need no per-face code, and your page still decides:
+
+- Your `noControls`, even `[]`, replaces the model's list.
+- Your `speakingCaps` object is merged over the model's, control by control; yours wins. `speakingCaps: null` turns the model's
+  caps off.
+- `createBehaviour(v, { modelHints: false })` ignores the model's hints altogether.
+- `b.modelHints` is what the viewer gave, and `b.config` the config the module runs with. A model without hints runs exactly as
+  before, with your `config` as it is.
 
 ### Tags and cues
 

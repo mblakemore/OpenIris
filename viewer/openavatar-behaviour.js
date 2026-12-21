@@ -1408,8 +1408,24 @@ function mergeDeep(a, b) {
   return o;
 }
 
+// MODEL HINTS (iris PLAN-editor W5, 2026-12-21): a model may declare its own per-face limits in its header (rig.behaviour, read by viewer.modelHints()).
+// They go UNDER the page's config, so the page still decides: a page noControls (even []) replaces the model's list; a page speakingCaps object is merged
+// control by control over the model's caps (the page's value wins), and a page speakingCaps: null turns the model's caps off. Without hints the page's
+// config is returned as it is (the same object), so a model without hints behaves exactly as before. createBehaviour(v, { modelHints: false }) ignores them.
+export function configWithHints(config, hints) {
+  const b = hints && hints.behaviour; if (!b || typeof b !== "object") return config;
+  const page = config && typeof config === "object" ? config : {}, out = { ...page };
+  if (!("noControls" in page) && Array.isArray(b.noControls) && b.noControls.length) out.noControls = b.noControls.slice();
+  if (b.speakingCaps && typeof b.speakingCaps === "object" && Object.keys(b.speakingCaps).length) {
+    if (!("speakingCaps" in page)) out.speakingCaps = { ...b.speakingCaps };
+    else if (page.speakingCaps && typeof page.speakingCaps === "object") out.speakingCaps = { ...b.speakingCaps, ...page.speakingCaps };
+  }
+  return "noControls" in out === "noControls" in page && "speakingCaps" in out === "speakingCaps" in page && out.speakingCaps === page.speakingCaps ? config : out;
+}
+
 // ------------------------------------------------------------------ the viewer adapter
 // createBehaviour(viewer, { persona, seed, random, config, clock, enabled }) -> the engine's API plus:
+//   modelHints (what viewer.modelHints() gave, its rig.behaviour merged under config: configWithHints), config (what the engine got)
 //   enable(on) / enabled, attachListener(src) (an ATTEND listener with on(), an AnalyserNode, or null), attachAttention(att), destroy(), mode
 // With the layer API (viewer.addLayer) the engine's output is added each frame. Without it (an older viewer): a reduced stand-in that moves the
 // pose and holds gaze / lid / brow controls from the frame event (no mouth deltas: they would override the speech driver).
@@ -1429,7 +1445,9 @@ export function createBehaviour(viewer, o = {}) {
       : (g, s) => (typeof viewer.setOutputGain === "function" ? viewer.setOutputGain(g, { rampS: s }) : false),
     pause: typeof BIo.pause === "function" ? BIo.pause : () => (typeof viewer.pauseAudio === "function" ? viewer.pauseAudio() : false)
   };
-  const eng = createEngine({ ...o, tier, controls: ctlList, ranges, canShake, canWink, limits: () => viewer.limits || null, audio });
+  let hints = null; if (o.modelHints !== false && typeof viewer.modelHints === "function") { try { hints = viewer.modelHints() || null; } catch (e) { hints = null; } }
+  const hinted = configWithHints(o.config, hints);              // the model's rig.behaviour under the page's config (the same object when there are none)
+  const eng = createEngine({ ...o, ...(hinted !== o.config ? { config: hinted } : {}), tier, controls: ctlList, ranges, canShake, canWink, limits: () => viewer.limits || null, audio });
   let enabled = o.enabled !== false, listener = null, offs = [], attention = null, savedPreset = null, last = null;
   const mode = typeof viewer.addLayer === "function" ? "layer" : "stub";
   const AC = { buf: null };
@@ -1550,9 +1568,11 @@ export function createBehaviour(viewer, o = {}) {
       attention = { att, offs: offs2 };
     },
     get last() { return last; },
+    get modelHints() { return hints; },                          // what viewer.modelHints() gave (null: none, or ignored)
+    get config() { return hinted; },                             // the page config the engine got, the model's hints merged under it
     destroy() { api.attachListener(null); api.attachAttention(null); if (enabled) { detach(); tunePreset(false); } enabled = false; }
   }));
   return api;
 }
 
-export default { bandLevels, ECHO_BANDS, createBehaviour, createEngine, heardSoFar, rampGain, makeSmoothFollower, analyseClip, analyseClipAsync, analyseClipSteps, pitchMcLeod, parseTags, anchorCues, timingWords, microWordCues, MICRO_WORDS, LEGACY_TAGS, makePersona, createVoiceDetector, seededRandom, makeNoise, makeFollower, DEFAULT_PERSONA, DEFAULT_BEHAVIOUR, TAGS, STATES, BEHAVIOUR_VERSION };
+export default { bandLevels, ECHO_BANDS, createBehaviour, configWithHints, createEngine, heardSoFar, rampGain, makeSmoothFollower, analyseClip, analyseClipAsync, analyseClipSteps, pitchMcLeod, parseTags, anchorCues, timingWords, microWordCues, MICRO_WORDS, LEGACY_TAGS, makePersona, createVoiceDetector, seededRandom, makeNoise, makeFollower, DEFAULT_PERSONA, DEFAULT_BEHAVIOUR, TAGS, STATES, BEHAVIOUR_VERSION };
