@@ -295,6 +295,10 @@ $("endcall").onclick = () => {
   $("chrome").hidden = true; $("setup").hidden = false; refreshCallBtn();
 };
 $("opensettings").onclick = () => { $("setup").hidden = false; $("setup").scrollTop = 0; };
+// Close (or Escape): back to the call, or with no call on, back to the picture and its "Start a call".
+function closeSetup() { $("setup").hidden = true; if (!live) $("intro").hidden = false; }
+$("closesetup").onclick = closeSetup;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("setup").hidden) closeSetup(); });
 $("type").onsubmit = e => {
   e.preventDefault();
   const text = $("text").value.trim(); if (!text) return;

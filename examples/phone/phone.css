@@ -12,9 +12,13 @@ main { width: 100%; max-width: 420px; padding: 16px 16px 28px; }
 [hidden] { display: none !important; }
 
 /* #screens holds both screens; the setup sheet overlays only this area (never the header above it), so the avatar
-   can load at full size behind it, like a sign-in screen in front of the call it is about to start. */
-#screens { position: relative; }
+   can load at full size behind it, like a sign-in screen in front of the call it is about to start. It is at least
+   the screen's height below the header (main's padding and the header take about 98 px), so the sheet fills the
+   screen instead of only the picture's height. */
+#screens { position: relative; min-height: calc(100vh - 98px); min-height: calc(100dvh - 98px); }
 #setup.sheet { position: absolute; inset: 0; z-index: 5; background: var(--bg); overflow-y: auto; }
+/* Close, at the top of the sheet and staying there as it scrolls: back to the picture (or the call). */
+.sheet-top { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding: 2px 0 4px; background: var(--bg); }
 
 header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 header h1 { font-size: 18px; margin: 0; letter-spacing: -.01em; }

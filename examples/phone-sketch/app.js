@@ -150,7 +150,7 @@ resolveVoices().then(voices => {
   const sorted = [...voices].sort((a, b) => mine(b) - mine(a) || a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
   for (const v of sorted) $("browser-voice").add(new Option(`${v.name} (${v.lang}${v.network ? ", network" : ""})`, v.name));
   if (!sorted.length) $("browser-voice").add(new Option("This browser lists no voices", ""));
-  if (stage.voiceName) $("browser-voice").value = stage.voiceName;
+  if (sorted.some(v => v.name === stage.voiceName)) $("browser-voice").value = stage.voiceName;   // else the first stays chosen, not a blank box
 });
 $("browser-voice").onchange = () => { stage.voiceName = $("browser-voice").value; };
 window.phone = { get stage() { return stage; }, get messages() { return messages; } };   // for the console and the tests
@@ -268,6 +268,10 @@ $("endcall").onclick = () => {
   $("chrome").hidden = true; $("setup").hidden = false; refreshCallBtn();
 };
 $("opensettings").onclick = () => { $("setup").hidden = false; $("setup").scrollTop = 0; };
+// Close (or Escape): back to the call, or with no call on, back to the picture and its "Start a call".
+function closeSetup() { $("setup").hidden = true; if (!live) $("intro").hidden = false; }
+$("closesetup").onclick = closeSetup;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("setup").hidden) closeSetup(); });
 $("type").onsubmit = e => {
   e.preventDefault();
   const text = $("text").value.trim(); if (!text) return;
