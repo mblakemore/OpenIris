@@ -11,9 +11,9 @@ import { createBehaviour, parseTags, anchorCues } from "../../viewer/openavatar-
 import { estimateTimings, silentWavUrl, speakWithBrowser, unlockBrowserVoice, resolveVoiceFor } from "./browser-voice.js";
 import { homeZoomFor } from "../../avatars/home-zoom.js";
 
-export const AVATARS = ["iris", "sofia", "marcus", "nova", "nami"];
+export const AVATARS = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash"];
 export const QUALITIES = ["full", "small", "tiny"];
-const MALE = new Set(["marcus", "sketch"]);                       // for the browser voice's guess; the rest are women
+const MALE = new Set(["marcus", "ash", "sketch"]);                // for the browser voice's guess; the rest are women
 
 // modelUrl: a model file outside ../../avatars/ (then `avatar` is only a name, and no per-avatar zoom correction applies).
 // pointer: false leaves the canvas's drag and zoom to the page.

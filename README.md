@@ -14,14 +14,18 @@ module and one model file.
 <td align="center" width="140"><img src="media/samples/sofia.webp" width="140" height="175" alt="Sofia speaking"></td>
 <td align="center" width="140"><img src="media/samples/marcus.webp" width="140" height="175" alt="Marcus speaking"></td>
 <td align="center" width="140"><img src="media/samples/nova.webp" width="140" height="175" alt="Nova speaking"></td>
+</tr>
+<tr>
 <td align="center" width="140"><img src="media/samples/nami.webp" width="140" height="175" alt="Nami speaking"></td>
+<td align="center" width="140"><img src="media/samples/soli.webp" width="140" height="175" alt="Soli speaking"></td>
+<td align="center" width="140"><img src="media/samples/ash.webp" width="140" height="175" alt="Ash speaking"></td>
 <td align="center" width="140"><img src="media/samples/iris-360.webp" width="140" height="175" alt="Iris seen from every side"></td>
 </tr>
 </table>
 
-<sub>Iris · Sofia · Marcus · Nova · Nami · Iris, 360°. Recorded from the viewer in this repository.</sub>
+<sub>Iris · Sofia · Marcus · Nova · Nami · Soli · Ash · Iris, 360°. Recorded from the viewer in this repository.</sub>
 
-**Live: [the demo](https://mblakemore.github.io/OpenIris/examples/basic/) · [all five at once](https://mblakemore.github.io/OpenIris/examples/basic/grid.html) · [phone interaction](https://mblakemore.github.io/OpenIris/examples/phone/) · [avatar meeting room](https://mblakemore.github.io/OpenIris/examples/room/) · [360 hologram projection](https://mblakemore.github.io/OpenIris/examples/hologram/) · [filler clips](https://mblakemore.github.io/OpenIris/examples/fillers/) · [mouth drivers](https://mblakemore.github.io/OpenIris/examples/mouth-drivers/)**
+**Live: [the demo](https://mblakemore.github.io/OpenIris/examples/basic/) · [all seven at once](https://mblakemore.github.io/OpenIris/examples/basic/grid.html) · [phone interaction](https://mblakemore.github.io/OpenIris/examples/phone/) · [avatar meeting room](https://mblakemore.github.io/OpenIris/examples/room/) · [360 hologram projection](https://mblakemore.github.io/OpenIris/examples/hologram/) · [filler clips](https://mblakemore.github.io/OpenIris/examples/fillers/) · [mouth drivers](https://mblakemore.github.io/OpenIris/examples/mouth-drivers/)**
 
 - **One module, one model file.** No build step, no dependencies, no server of its own. It runs in any browser with WebGL 2,
   phones included.
@@ -55,7 +59,7 @@ Each folder has its own README with the steps and what was tested.
 
 | Example | Live | What it shows |
 |---|---|---|
-| [`examples/basic/`](examples/basic/) | [live](https://mblakemore.github.io/OpenIris/examples/basic/) | **The demo.** Drag her head, hear her speak, a guided tour of her expressions, all five avatars, and a grid that drives them with one voice. `minimal.html` is the page to copy. |
+| [`examples/basic/`](examples/basic/) | [live](https://mblakemore.github.io/OpenIris/examples/basic/) | **The demo.** Drag her head, hear her speak, a guided tour of her expressions, all seven avatars, and a grid that drives them with one voice. `minimal.html` is the page to copy. |
 | [`examples/phone/`](examples/phone/) | [live](https://mblakemore.github.io/OpenIris/examples/phone/) | **A phone call with the avatar.** No server of your own: your microphone and the browser's own voice talk straight to a text model you connect in the page (UCSB AI Commons, Hugging Face, or a server of your own), streamed sentence by sentence so she starts talking before the model has finished. |
 | [`examples/room/`](examples/room/) | [live](https://mblakemore.github.io/OpenIris/examples/room/) | **A room of avatars.** Two to nine avatars talk with each other over one shared line, one voice at a time, and you join by typing. One text model and one speech server serve every seat; the live link opens the connection screen for your own servers. |
 | [`examples/hologram/`](examples/hologram/) | [live](https://mblakemore.github.io/OpenIris/examples/hologram/) | **A hologram on your phone.** The 360° model shown four ways for a clear plastic pyramid standing on the screen. A cutting template is included. |

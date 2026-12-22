@@ -3,7 +3,7 @@
 // It runs the viewer's own "timed" and "loudness" drivers and the audio-viseme analyser over a clip that has true timings,
 // and prints how the two audio drivers agree with the timed one.
 //
-//   node examples/mouth-drivers/compare.mjs                     all five recorded lines (media/samples/<id>.wav + .json)
+//   node examples/mouth-drivers/compare.mjs                     all seven recorded lines (media/samples/<id>.wav + .json)
 //   node examples/mouth-drivers/compare.mjs --clip nova         one of them
 //   node examples/mouth-drivers/compare.mjs --clip path/to/clip a clip of your own: path/to/clip.wav (16-bit PCM) and
 //                                                               path/to/clip.json { text, timings: [{ char, start, end }] }
@@ -19,7 +19,7 @@ import { simulateDrivers, compareTracks, decodeWav, openness, frameAccuracy } fr
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "../..");
 export const MODEL_FILE = path.join(HERE, "../voice-to-voice/vendor/headaudio/dist/model-en-mixed.bin");
-export const SAMPLES = ["iris", "sofia", "marcus", "nova", "nami"];
+export const SAMPLES = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash"];
 /** The rate the page's audio context runs at: the clip is resampled to it, as the page does. */
 export const RATE = 48000;
 

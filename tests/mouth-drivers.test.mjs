@@ -58,7 +58,7 @@ test("the three drivers on the recorded lines: both audio drivers follow the tim
     assert.ok(r.accuracy.frames > 250 && r.accuracy.exact > 0.1 && r.accuracy.exact < 0.5 && r.accuracy.top3 >= r.accuracy.exact, JSON.stringify(r.accuracy));
     assert.match(report(r), /correlation of mouth opening\s+0\.\d\d\s+0\.\d\d/);
   }
-  // over the five lines (not on every one: on Nova's the two are level)
+  // over the seven lines (not on every one: on Nova's the two are level)
   assert.ok(mean(r => r.visemes.opennessR) > mean(r => r.loudness.opennessR) + 0.05);
   assert.ok(mean(r => r.visemes.meanAbsDiff) < mean(r => r.loudness.meanAbsDiff) - 0.03);
   assert.ok(mean(r => Math.abs(r.visemes.bestLagS)) < mean(r => Math.abs(r.loudness.bestLagS)), "loudness runs early, shapes from audio do not");

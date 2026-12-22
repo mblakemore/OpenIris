@@ -1,11 +1,11 @@
-// The five front-facing avatars of the kit, and how this example picks a model file and an avatar from the address.
-// All five are fictional characters. Their models live in ../../avatars/<id>/ as full.bin, small.bin and tiny.bin.
+// The seven front-facing avatars of the kit, and how this example picks a model file and an avatar from the address.
+// All seven are fictional characters. Their models live in ../../avatars/<id>/ as full.bin, small.bin and tiny.bin.
 
 // sub: a short description shown under the name. pron: the pronoun for "Hear her speak" and "turn her head".
 // voice: the avatar has its own recording of the two demo lines in clips/<voice>_hello / _story (.mp3 + .json).
 // homeZoom: each model's own default camera distance is baked in at capture time and is not identical avatar to
 // avatar; most sit close enough together that one shared zoom (HOME_ZOOM, set by the page) looks consistent across
-// all five, but Marcus's is noticeably closer, cropping tighter than the others at the same zoom - this multiplies
+// all seven, but Marcus's is noticeably closer, cropping tighter than the others at the same zoom - this multiplies
 // the page's own HOME_ZOOM for that one avatar only, so every card (or the single-avatar page) frames the same
 // amount of head and shoulders. 1 = no correction, the default for every avatar that does not need one.
 export const AVATARS = [
@@ -14,6 +14,8 @@ export const AVATARS = [
   { id: "marcus", name: "Marcus", sub: "man, early 30s",    pron: "him", voice: "marcus", homeZoom: 1.27 },
   { id: "nova",   name: "Nova",   sub: "android",           pron: "it" },
   { id: "nami",   name: "Nami",   sub: "water spirit, 20s", pron: "her" },
+  { id: "soli",   name: "Soli",   sub: "fire elemental, 20s", pron: "her" },
+  { id: "ash",    name: "Ash",    sub: "autumn spirit",     pron: "him" },
 ];
 export const GRID = "grid";
 export const byId = id => AVATARS.find(p => p.id === id) || null;

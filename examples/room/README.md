@@ -80,7 +80,7 @@ All optional, and every one of them is also a field on the connection screen, so
 
 | Option | Meaning | Default |
 |---|---|---|
-| `seats` | 2 to 9. Seats six to nine reuse an avatar with another name and character | `4` |
+| `seats` | 2 to 9. Seats eight and nine reuse an avatar with another name and character | `4` |
 | `quality` | `full` (about 45 MB a seat), `small` (28 MB), `tiny` (4 MB) | `small` for up to four seats with a mouse, `tiny` otherwise |
 | `topic` | what the room talks about | a question about the sea and the mountains |
 | `turns` | stop after this many turns (yours count) | `30` |

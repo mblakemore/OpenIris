@@ -113,6 +113,50 @@
       "sampleVoice": "af_river"
     },
     {
+      "id": "soli",
+      "name": "Soli",
+      "about": "A fire elemental: warm, upbeat, energising.",
+      "files": {
+        "full": "soli/full.bin",
+        "small": "soli/small.bin",
+        "tiny": "soli/tiny.bin"
+      },
+      "bytes": {
+        "full": 53008532,
+        "small": 29025807,
+        "tiny": 4143473
+      },
+      "sha256": {
+        "full": "bbfd178513fe58567401a167526bc40f05360fdd8805bde473a87ae86e7c4e18",
+        "small": "3c8aea0a5ca2547d3823b78bd367ad0819e9d373b8dae635f069943c3b859bff",
+        "tiny": "a3a020a9ae334637dc0f30440b28c7753d8c0aff4811b6fc02edfe247d18ee52"
+      },
+      "poster": "soli/poster.webp",
+      "sampleVoice": "af_kore"
+    },
+    {
+      "id": "ash",
+      "name": "Ash",
+      "about": "An autumn spirit: cosy, generous, unhurried.",
+      "files": {
+        "full": "ash/full.bin",
+        "small": "ash/small.bin",
+        "tiny": "ash/tiny.bin"
+      },
+      "bytes": {
+        "full": 51085329,
+        "small": 27508671,
+        "tiny": 3855229
+      },
+      "sha256": {
+        "full": "f361916e5b6be83dd3d18f79179c7c2a203fe33e8a5d14b66de23ae078253e75",
+        "small": "8947dc118a68b0d87796d1c1b5fbb32b315c21a708c6062895d3394de7bc356c",
+        "tiny": "06508b0183319bada9f9d3dc3dba2a3c84c85aa4ac87a18801c57962e1c766b2"
+      },
+      "poster": "ash/poster.webp",
+      "sampleVoice": "am_echo"
+    },
+    {
       "id": "iris-360",
       "name": "Iris, 360°",
       "about": "Iris seen from every side. A softer face; speech and gaze only.",

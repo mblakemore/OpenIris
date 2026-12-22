@@ -14,8 +14,8 @@ const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const name = id => id[0].toUpperCase() + id.slice(1);
 
-// Marcus is the one male character in this kit; every other avatar here is written and voiced as female.
-const GENDER = { iris: "female", sofia: "female", marcus: "male", nova: "female", nami: "female" };
+// Marcus and Ash are the male characters in this kit; every other avatar here is written and voiced as female.
+const GENDER = { iris: "female", sofia: "female", marcus: "male", nova: "female", nami: "female", soli: "female", ash: "male" };
 
 // ---- avatar and persona, filled in before the call
 for (const sel of [$("avatar"), $("avatar-live")]) for (const id of AVATARS) sel.add(new Option(name(id), id));

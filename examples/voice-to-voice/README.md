@@ -204,7 +204,7 @@ All optional. The panel on the page has the same settings.
 | Option | Meaning | Default |
 |---|---|---|
 | `mode` | `brain` (text model with a voice) or `realtime` (speech to speech only) | `brain` |
-| `avatar` | `iris`, `sofia`, `marcus`, `nova`, `nami` | `iris` |
+| `avatar` | `iris`, `sofia`, `marcus`, `nova`, `nami`, `soli`, `ash` | `iris` |
 | `quality` | `full` (about 45 MB), `small` (28 MB), `tiny` (4 MB) | `full` with a mouse, `small` on touch screens |
 | `lfm3` | the audio model's http address, for `brain` mode | `/lfm3` on the page's own server |
 | `brain` | the text model's http address (with or without `/v1`) | `/brain` on the page's own server |

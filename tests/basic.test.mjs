@@ -110,13 +110,13 @@ test("index.html#nami: the hash selects the avatar", { timeout: 240_000 }, async
   } finally { await page.close(); }
 });
 
-test("grid.html: all five faces load and speak the shared line", { timeout: 600_000 }, async () => {
+test("grid.html: all seven faces load and speak the shared line", { timeout: 600_000 }, async () => {
   // wide enough for one row of five: the page stops drawing cards that are scrolled off screen, and those would not speak
   const page = await openPage(ctx.browser, base + "grid.html?quality=tiny", { width: 1200, height: 600 });
   try {
     await page.waitForFunction(() => window.__demo && window.__demo.loaded, null, { timeout: 5 * LOAD });
     const cards = await page.evaluate(() => window.__demo.cards.map(c => ({ id: c.p.id, ok: !!(c.v && c.b), n: c.v ? c.v.info.n : 0, msg: c.msg.textContent })));
-    assert.deepEqual(cards.map(c => c.id), ["iris", "sofia", "marcus", "nova", "nami"]);
+    assert.deepEqual(cards.map(c => c.id), ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash"]);
     for (const c of cards) assert.ok(c.ok && c.n > 1000, `${c.id} loaded (${c.msg})`);
 
     await page.click("#play");

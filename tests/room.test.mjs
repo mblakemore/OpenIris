@@ -222,7 +222,7 @@ test("a phone-sized connection screen does not scroll sideways, and all nine sea
     canvases: [...document.querySelectorAll(".cell canvas")].map(c => { const b = c.getBoundingClientRect(); return b.width / b.height; }) }));
   if (process.env.ROOM_SHOTS) await page.screenshot({ path: path.join(process.env.ROOM_SHOTS, "room-connect-390.png") });
   assert.equal(r.notice, false, "the no-answer notice is shown");
-  assert.deepEqual(r.seats, ["Iris", "Marcus", "Sofia", "Nova", "Nami", "Nora", "Vera", "Theo", "Mina"], "nine real seats, none of them a recorded stand-in");
+  assert.deepEqual(r.seats, ["Iris", "Marcus", "Sofia", "Nova", "Nami", "Soli", "Ash", "Nora", "Vera"], "nine real seats, none of them a recorded stand-in");
   assert.deepEqual(r.options, Array.from({ length: 8 }, (_, i) => String(i + 2)), "seats 2 to 9 are all selectable, none disabled for want of a recording");
   assert.equal(r.select, "9"); assert.equal(r.start, "Start", "Start failed quietly to connect; it did not fall back to a demo");
   assert.ok(r.overflow <= 0, `the page is ${r.overflow} px wider than the screen`);

@@ -9,7 +9,7 @@ import { start, openPage } from "./helpers.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GUIDE = fs.readFileSync(path.join(ROOT, "docs/INTEGRATION.md"), "utf8");
-const IDS = ["iris", "sofia", "marcus", "nova", "nami", "iris-360"];
+const IDS = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash", "iris-360"];
 const FRONT_RIG = "ah wide oo ee mid smile press gazeX gazeY blink xBrowUp xFrown xEyeSmile xSmileOpen xEyesWide xSad xSmileAh browUp furrow breath";
 const ORBIT_RIG = "ah wide oo ee mid smile press gazeX gazeY";
 // Nova's build has speech shapes, gaze and blink only: no brows, breath or trained expressions (docs/INTEGRATION.md's rig table).
@@ -92,7 +92,7 @@ test("every model loads in the viewer: controls, limits, orbit, blink", { timeou
     assert.deepEqual(r.zoom, [0.25, 2.5]);
     assert.match(r.renderer, /^gpu/, id + " renderer");
     assert.equal(r.threw, "unknown control noSuchControl");
-    if (front) { const tilt = id === "nova" ? 2 : 3; assert.deepEqual([r.yaw, r.pitch, r.roll], [[-40, 40], [-tilt, tilt], [-1, 4]], id + " head limits"); assert.equal(r.orbit, null); assert.equal(r.blink, true); }
+    if (front) { const tilt = id === "nova" ? 2 : 3, turn = id === "ash" ? 9 : 40; assert.deepEqual([r.yaw, r.pitch, r.roll], [[-turn, turn], [-tilt, tilt], [-1, 4]], id + " head limits"); assert.equal(r.orbit, null); assert.equal(r.blink, true); }
     else { assert.deepEqual([r.yaw, r.pitch], [[-34, 34], [-2, 2]], id + " head limits"); assert.equal(r.orbit.full, true); assert.equal(r.blink, false); assert.ok(Math.abs(r.orbitSet - Math.PI / 2) < 1e-6, "orbit set: " + r.orbitSet + " " + JSON.stringify(r.orbit)); }
   }
   assert.deepEqual(page.errors, []);

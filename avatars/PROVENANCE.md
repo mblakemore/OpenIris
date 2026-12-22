@@ -7,10 +7,13 @@
 | **Marcus** | v4 | `marcus/full.bin`, `marcus/small.bin`, `marcus/tiny.bin` | [`marcus/PROVENANCE.md`](marcus/PROVENANCE.md) |
 | **Nova** | template | `nova/full.bin`, `nova/small.bin`, `nova/tiny.bin` | [`nova/PROVENANCE.md`](nova/PROVENANCE.md) |
 | **Nami** | v2 | `nami/full.bin`, `nami/small.bin`, `nami/tiny.bin` | [`nami/PROVENANCE.md`](nami/PROVENANCE.md) |
+| **Soli** | v005 | `soli/full.bin`, `soli/small.bin`, `soli/tiny.bin` | [`soli/PROVENANCE.md`](soli/PROVENANCE.md) |
+| **Ash** | v008 | `ash/full.bin`, `ash/small.bin`, `ash/tiny.bin` | [`ash/PROVENANCE.md`](ash/PROVENANCE.md) |
 | **Iris, 360°** | v6b | `iris-360/full.bin`, `iris-360/small.bin`, `iris-360/tiny.bin` | [`iris-360/PROVENANCE.md`](iris-360/PROVENANCE.md) |
 
-All are fictional characters, not likenesses of real people. The training images of every model were generated with
-Wan 2.2 T2V-A14B (Apache-2.0). The 360° model is Iris again, trained on views from all around. `catalogue.json` records the
+All are fictional characters, not likenesses of real people. The training images of Iris, Sofia, Marcus, Nova, Nami and
+the 360° model were generated with Wan 2.2 T2V-A14B (Apache-2.0). Soli and Ash were made from a generated portrait with
+image models instead (Z-Image-Turbo, FLUX.2 [klein] 4B and Qwen-Image-Edit-2511, all Apache-2.0); their own files say how. The 360° model is Iris again, trained on views from all around. `catalogue.json` records the
 size and SHA-256 of each file.
 
 ## License

@@ -91,7 +91,7 @@ All optional.
 
 | Option | Meaning |
 |---|---|
-| `avatar=iris\|sofia\|marcus\|nova\|nami` | The face and the persona. Default `iris` |
+| `avatar=iris\|sofia\|marcus\|nova\|nami\|soli\|ash` | The face and the persona. Default `iris` |
 | `quality=full\|small\|tiny` | The avatar's model. Default: `full` with a mouse, `small` on a touch screen |
 | `silence=<ms>` | Silence that ends your turn. Default 600 |
 | `bargein=0` | Do not let your voice interrupt the reply |

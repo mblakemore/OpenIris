@@ -3,7 +3,7 @@
 //
 // Address options (all optional):
 //   mode=brain|realtime      brain (default): audio model for ears and voice, text model for answers. realtime: the audio model alone
-//   avatar=iris|sofia|marcus|nova|nami        quality=full|small|tiny
+//   avatar=iris|sofia|marcus|nova|nami|soli|ash  quality=full|small|tiny
 //   lfm3=<http address>      the audio model's server for brain mode (default: /lfm3 on this page's own server, see --proxy)
 //   brain=<http address>     the text model's server (default: /brain on this page's own server)      model=<name>      think=1
 //   realtime=<ws address>    the audio model's WebSocket for realtime mode (default: ws://127.0.0.1:8900/v1/realtime)
