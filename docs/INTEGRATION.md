@@ -62,7 +62,7 @@ All nine are fictional characters, not likenesses of real people. Every model ha
 | `nami` | water spirit, 20s (teal hair, glowing forehead markings) | 48.1 / 28.1 / 4.2 MB | 125,779 / 73,529 / 10,799 |
 | `soli` | fire elemental, 20s (flame-like hair, ember freckles) | 53.0 / 29.0 / 4.1 MB | 138,708 / 75,926 / 10,789 |
 | `ash` | autumn spirit, a man (gold-to-crimson hair with leaves) | 51.1 / 27.5 / 3.9 MB | 133,638 / 71,919 / 9,999 |
-| `basalt` | stone golem (dark basalt, moss brows, a glowing amber crack) | 71.6 / 37.0 / 6.2 MB | 187,299 / 96,730 / 16,234 |
+| `basalt` | stone golem (dark basalt, moss brows, a glowing amber crack) | 73.6 / 39.0 / 7.1 MB | 192,547 / 101,978 / 18,564 |
 | `iris-360` | Iris, viewable from every side | 56.5 / 35.2 / 2.3 MB | 247,571 / 154,376 / 10,000 |
 
 Sizes are the files on disk (1 MB = 1,000,000 bytes). Use `full` on a desktop, `small` on phones, and `tiny` in tests or where the
@@ -91,7 +91,7 @@ do nothing there, and `v.blink()` returns `false`.
 | `nova` | A faint diagonal streak below the collar, at the bottom left. `tiny` is soft and blotchy. No expressions (see the rig table). |
 | `soli` | No visible lower-teeth row, and the upper teeth look a little grey in a wide-open mouth. Her `xSmileOpen` goes up to 0.65, not 1. |
 | `ash` | Turns blur past about 9°, which is why his head limit is 9° (see the rig table). The lower-teeth row hides behind the lower lip. His model also tells the behaviour module (through `viewer.modelHints()`) to leave `xSmileOpen` out and to cap `smile` at 0.25 and `xEyeSmile` at 0.15 while he talks. Past a small sideways gaze one eye ghosts, so his gaze range is narrower than the others'. |
-| `basalt` | His eyes do not close fully in a blink. `tiny` is blurry, and `small` ghosts slightly in a smile. On wide the mouth pinches at the corners and has a small step near the middle of the lower lip; a slight dip in the chin. His model tells the behaviour module to leave out `xBrowUp`, `xFrown`, `xEyesWide`, `xSmileOpen` and `xSmileAh`, and to cap `xEyeSmile` at 0.15 while he talks. His gaze range is narrow. He is the heaviest model: about 1.4 times the Gaussians of the others, so check the frame rate on a phone. |
+| `basalt` | `tiny` is blurry, and `small` ghosts slightly in a smile. On wide the mouth pinches at the corners and has a small step near the middle of the lower lip; a slight dip in the chin. His model tells the behaviour module to leave out `xBrowUp`, `xFrown`, `xEyesWide`, `xSmileOpen` and `xSmileAh`, and to cap `xEyeSmile` at 0.15 while he talks. His gaze range is narrow. He is the heaviest model: about 1.4 times the Gaussians of the others, so check the frame rate on a phone. |
 | `nami` | Softer than the others: irises and lashes are soft at 30° turns, there is no lower-teeth row, and the oo opening is small. A pale outline in front of one ear at far turns, a small dark smudge on top of the bun, a faint cyan band at the base of the neck. |
 
 `iris-360` has a softer face than `iris`. On every `tiny` model open smiles look poor, and the behaviour module caps them there:

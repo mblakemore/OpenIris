@@ -9,7 +9,7 @@
 | **Nami** | v2 | `nami/full.bin`, `nami/small.bin`, `nami/tiny.bin` | [`nami/PROVENANCE.md`](nami/PROVENANCE.md) |
 | **Soli** | v005 | `soli/full.bin`, `soli/small.bin`, `soli/tiny.bin` | [`soli/PROVENANCE.md`](soli/PROVENANCE.md) |
 | **Ash** | v008 | `ash/full.bin`, `ash/small.bin`, `ash/tiny.bin` | [`ash/PROVENANCE.md`](ash/PROVENANCE.md) |
-| **Basalt** | v006 | `basalt/full.bin`, `basalt/small.bin`, `basalt/tiny.bin` | [`basalt/PROVENANCE.md`](basalt/PROVENANCE.md) |
+| **Basalt** | v007 | `basalt/full.bin`, `basalt/small.bin`, `basalt/tiny.bin` | [`basalt/PROVENANCE.md`](basalt/PROVENANCE.md) |
 | **Iris, 360°** | v6b | `iris-360/full.bin`, `iris-360/small.bin`, `iris-360/tiny.bin` | [`iris-360/PROVENANCE.md`](iris-360/PROVENANCE.md) |
 
 All are fictional characters, not likenesses of real people. The training images of Iris, Sofia, Marcus, Nova, Nami and

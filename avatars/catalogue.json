@@ -166,14 +166,14 @@
         "tiny": "basalt/tiny.bin"
       },
       "bytes": {
-        "full": 71581338,
-        "small": 36983979,
-        "tiny": 6234507
+        "full": 73585962,
+        "small": 38988604,
+        "tiny": 7124456
       },
       "sha256": {
-        "full": "2802ed36153c7dc48a0b4e72b0cdde9f494c354128f3275ca6fc3af1cf54c08b",
-        "small": "550b92559259402d482acd036ad56e716239c5a94de333d5b8405750202b63e7",
-        "tiny": "ff6a272a9fc935057e68d1894b6be79765e133027a6d692d9ed97fa29cc83c6e"
+        "full": "dc8035ed1823f3ba9798f9da5a7215273591225c01b1f7c901aa992ff527fc23",
+        "small": "81d531c6574a9686b5069b555a4e924097f0c51ef1f8651044aab6167d0e4375",
+        "tiny": "6d5b9f1d78480eb97befa00ba0bc6df0cf1f110ff93c6b6e54c2cd3e730a7dc9"
       },
       "poster": "basalt/poster.webp",
       "sampleVoice": "am_onyx"
