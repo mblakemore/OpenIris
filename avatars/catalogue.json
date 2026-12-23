@@ -33,14 +33,14 @@
         "tiny": "sofia/tiny.bin"
       },
       "bytes": {
-        "full": 46807782,
-        "small": 27709691,
-        "tiny": 4163211
+        "full": 47984454,
+        "small": 28886364,
+        "tiny": 4911279
       },
       "sha256": {
-        "full": "96ee9c93062596214c18ea645c519f77789d705ebd8edb7e5116ed4c3f36b787",
-        "small": "9e2252848181fc9b57813d76711160dfdc3cef63469c73e50a941c929ab6e186",
-        "tiny": "82ef96e38cef524cb65eed74a8fcc246afceaccf4179495001b69fd2e41ac2fa"
+        "full": "403bc038ed328d902be32288f874447ff07d910d1712d3ec38e3d7391d5ef2b8",
+        "small": "b5e4366c04af05652317ed45ce85366d20793c5cf29c05243938bf29f0acccc4",
+        "tiny": "4930b859b5f826774298e80579c03f280a5587497d9ac6efce77792983de76c8"
       },
       "poster": "sofia/poster.webp",
       "sampleVoice": "af_bella"
