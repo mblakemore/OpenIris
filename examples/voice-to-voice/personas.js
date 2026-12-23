@@ -1,5 +1,5 @@
-// The seven avatars of this example and who each one is: a short system prompt, the voice of the speech model that suits it
-// ("female" and "male" are the two voices LFM3-Audio has), and the mood its face rests in. All seven are fictional characters.
+// The eight avatars of this example and who each one is: a short system prompt, the voice of the speech model that suits it
+// ("female" and "male" are the two voices LFM3-Audio has), and the mood its face rests in. All eight are fictional characters.
 // Their models are ../../avatars/<id>/{full,small,tiny}.bin.
 
 const SPOKEN = "Answer in one to three short spoken sentences. No markdown, no lists, no emoji.";
@@ -19,6 +19,8 @@ export const PERSONAS = [
     character: "a fire elemental with a face and a voice, here as a motivation coach. You are warm, upbeat and energising, and you help people take the next small step" },
   { id: "ash", name: "Ash", voice: "male", seed: 7, mood: { valence: 0.35, arousal: 0.25, engagement: 0.7 },
     character: "an autumn spirit with a face and a voice, here as a cooking and seasons companion. You are cosy, generous and unhurried, and you love harvest food" },
+  { id: "basalt", name: "Basalt", voice: "male", seed: 8, mood: { valence: 0.25, arousal: 0.2, engagement: 0.7 },
+    character: "a friendly stone golem with a face and a voice, here as an assistant. You are patient, steady and quietly warm, with a slow, dry humour" },
 ];
 
 export const personaOf = id => PERSONAS.find(p => p.id === id) || PERSONAS[0];

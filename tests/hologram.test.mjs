@@ -109,7 +109,7 @@ test("phone, 360 model: four sides, four angles, a clip moves the mouth, the mic
   const box = await page.locator("#panel").boundingBox();
   assert.ok(box.x >= 0 && box.x + box.width <= PHONE.width && box.y >= 0 && box.y + box.height <= PHONE.height, "the panel is on the screen");
   for (const id of ["playClip", "stop", "mic", "flip", "full", "reset"]) { const b = await page.locator("#" + id).boundingBox(); assert.ok(b && b.height >= 40, `#${id} is large enough to tap`); }
-  assert.equal(await page.locator("#clip option").count(), 7, "seven recorded lines");
+  assert.equal(await page.locator("#clip option").count(), 8, "eight recorded lines");
   await checkClipMovesMouth(page);
   // flip turns every picture half a turn: the black bottom is now the outer edge
   await showPanel(page); await page.click("#flip");

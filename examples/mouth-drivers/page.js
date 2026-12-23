@@ -2,8 +2,8 @@
 // compare them. Everything is computed here by sim.js (the same code as `node compare.mjs` and the tests): no server.
 //
 // Address options (all optional):
-//   avatar=iris|sofia|marcus|nova|nami|soli|ash     the face (three copies of it)
-//   clip=iris|sofia|marcus|nova|nami|soli|ash       the recorded line (default: the avatar's own, ../../media/samples/<id>.wav + .json)
+//   avatar=iris|sofia|marcus|nova|nami|soli|ash|basalt     the face (three copies of it)
+//   clip=iris|sofia|marcus|nova|nami|soli|ash|basalt       the recorded line (default: the avatar's own, ../../media/samples/<id>.wav + .json)
 //   quality=small|tiny|full                the model size (default small: there are three on the page)
 //
 // `window.mouthDrivers` holds what the page worked out (stats, accuracy, duration) and show(t), pick(), opennessAt(t) for the

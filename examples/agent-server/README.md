@@ -26,7 +26,7 @@ node examples/agent-server/say.mjs "Hello, [smile] I can talk now."
 node examples/agent-server/listen.mjs          # prints a JSON line for everything you type or say to her
 ```
 
-Page options: `?avatar=iris|sofia|marcus|nova|nami|soli|ash`, `?quality=full|small|tiny` (small is the default),
+Page options: `?avatar=iris|sofia|marcus|nova|nami|soli|ash|basalt`, `?quality=full|small|tiny` (small is the default),
 `?voice=<part of a browser voice's name>`.
 
 ## Options

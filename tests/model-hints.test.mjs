@@ -25,12 +25,13 @@ const peak = (frames, n) => Math.max(0, ...frames.map(o => o.controls[n] || 0));
 // a laugh at 0.2 s and a smile while she speaks from 1 s to 3.5 s: exercises both hints
 const script = e => run(e, 4.5, t => { if (Math.abs(t - 0.2) < 1e-6) e.cue("laugh"); if (Math.abs(t - 1.2) < 1e-6) e.cue("smile", { dur: 2 }); const sp = t >= 1 && t < 3.5; return { speaking: sp, driverWeights: sp ? { ah: 0.4, wide: 0.3 } : {} }; });
 
-test("readModelHints: the shipped avatars declare limits, and only Ash behaviour; values are checked; a fresh copy each call", () => {
-  for (const a of ["iris", "sofia", "marcus", "nami", "nova", "soli", "ash"]) {
+test("readModelHints: the shipped avatars declare limits, and only Ash and Basalt behaviour; values are checked; a fresh copy each call", () => {
+  for (const a of ["iris", "sofia", "marcus", "nami", "nova", "soli", "ash", "basalt"]) {
     const h = header(`../avatars/${a}/tiny.bin`), m = readModelHints(h);
     assert.equal(m.yawLimitDeg, h.rig.yaw_limit, a); assert.equal(m.pitchLimitDeg, h.rig.pitch_limit, a);
     assert.equal(m.pitchUpLimitDeg, h.rig.pitch_up_limit ?? h.rig.pitch_limit, a);
-    if (a === "ash") { assert.equal(m.yawLimitDeg, 9); assert.deepEqual(m.behaviour, { noControls: ["xSmileOpen"], speakingCaps: { smile: 0.25, xEyeSmile: 0.15 } }); }
+    if (a === "basalt") { assert.equal(m.yawLimitDeg, 12); assert.deepEqual(m.behaviour, { noControls: ["xBrowUp", "xFrown", "xEyesWide", "xSmileOpen", "xSmileAh"], speakingCaps: { xEyeSmile: 0.15 } }); }
+    else if (a === "ash") { assert.equal(m.yawLimitDeg, 9); assert.deepEqual(m.behaviour, { noControls: ["xSmileOpen"], speakingCaps: { smile: 0.25, xEyeSmile: 0.15 } }); }
     else assert.equal(m.behaviour, null, a);
   }
   assert.deepEqual(readModelHints({}), { yawLimitDeg: null, pitchLimitDeg: null, pitchUpLimitDeg: null, behaviour: null });

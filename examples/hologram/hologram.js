@@ -17,7 +17,7 @@ import { AWAKE_SOURCES } from "./awake-video.js";
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 const SIZES = ["tiny", "small", "full"], DEFAULT_AVATAR = "iris-360";
-const CLIPS = [["iris", "Iris"], ["sofia", "Sofia"], ["marcus", "Marcus"], ["nova", "Nova"], ["nami", "Nami"], ["soli", "Soli"], ["ash", "Ash"]];   // media/samples/<id>.wav + <id>.json
+const CLIPS = [["iris", "Iris"], ["sofia", "Sofia"], ["marcus", "Marcus"], ["nova", "Nova"], ["nami", "Nami"], ["soli", "Soli"], ["ash", "Ash"], ["basalt", "Basalt"]];   // media/samples/<id>.wav + <id>.json
 const STORE_KEY = "openiris-hologram-v1", HIDE_MS = 6000, LOOP_GAP_MS = 1500, MAX_RENDER = 512;
 const TURN_RAD_PER_S = 0.3;                                       // a lap in about 21 s: a slow turn, not a spin
 

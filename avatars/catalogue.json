@@ -157,6 +157,28 @@
       "sampleVoice": "am_echo"
     },
     {
+      "id": "basalt",
+      "name": "Basalt",
+      "about": "A friendly stone golem: patient, steady, quietly warm.",
+      "files": {
+        "full": "basalt/full.bin",
+        "small": "basalt/small.bin",
+        "tiny": "basalt/tiny.bin"
+      },
+      "bytes": {
+        "full": 71581338,
+        "small": 36983979,
+        "tiny": 6234507
+      },
+      "sha256": {
+        "full": "2802ed36153c7dc48a0b4e72b0cdde9f494c354128f3275ca6fc3af1cf54c08b",
+        "small": "550b92559259402d482acd036ad56e716239c5a94de333d5b8405750202b63e7",
+        "tiny": "ff6a272a9fc935057e68d1894b6be79765e133027a6d692d9ed97fa29cc83c6e"
+      },
+      "poster": "basalt/poster.webp",
+      "sampleVoice": "am_onyx"
+    },
+    {
       "id": "iris-360",
       "name": "Iris, 360°",
       "about": "Iris seen from every side. A softer face; speech and gaze only.",

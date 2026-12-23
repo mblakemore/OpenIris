@@ -12,7 +12,7 @@ One short line per avatar, used by the README and by the examples.
 `iris-360` has no line of its own: its recording is Iris's line with the camera making one lap around the model.
 
 The voices are Kokoro-82M voices (Apache-2.0 model): `af_heart` (Iris), `af_bella` (Sofia), `am_michael` (Marcus), `af_nova`
-(Nova), `af_river` (Nami), `af_kore` (Soli) and `am_echo` (Ash). Soli's and Ash's lines were spoken a clause at a time with
+(Nova), `af_river` (Nami), `af_kore` (Soli), `am_echo` (Ash) and `am_onyx` (Basalt). Soli's, Ash's and Basalt's lines were spoken a clause at a time with
 short pauses between, and their timings come from the kit's aligner (`../../viewer/openavatar-align.js`): Kokoro's own
 word times drifted from its audio. The recordings were made from this repository's own viewer by `scripts/make-samples.mjs`.
 
