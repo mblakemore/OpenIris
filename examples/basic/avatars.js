@@ -2,7 +2,8 @@
 // All eight are fictional characters. Their models live in ../../avatars/<id>/ as full.bin, small.bin and tiny.bin.
 
 // sub: a short description shown under the name. pron: the pronoun for "Hear her speak" and "turn her head".
-// voice: the avatar has its own recording of the two demo lines in clips/<voice>_hello / _story (.mp3 + .json).
+// voice: the avatar has its own recording of the two demo lines in clips/<voice>_hello / _story (.mp3 + .json);
+// recordedWith: the speech engine they were made with, for the page's note (ElevenLabs when not given).
 // homeZoom: each model's own default camera distance is baked in at capture time and is not identical avatar to
 // avatar; most sit close enough together that one shared zoom (HOME_ZOOM, set by the page) looks consistent across
 // all eight, but Marcus's is noticeably closer, cropping tighter than the others at the same zoom - this multiplies
@@ -16,7 +17,7 @@ export const AVATARS = [
   { id: "nami",   name: "Nami",   sub: "water spirit, 20s", pron: "her" },
   { id: "soli",   name: "Soli",   sub: "fire elemental, 20s", pron: "her" },
   { id: "ash",    name: "Ash",    sub: "autumn spirit",     pron: "him" },
-  { id: "basalt", name: "Basalt", sub: "stone golem",       pron: "him" },
+  { id: "basalt", name: "Basalt", sub: "stone golem",       pron: "him", voice: "basalt", recordedWith: "Kokoro" },
 ];
 export const GRID = "grid";
 export const byId = id => AVATARS.find(p => p.id === id) || null;

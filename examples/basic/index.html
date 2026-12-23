@@ -224,13 +224,14 @@ try {
   $("reset").onclick = () => { from = null; pose({ yaw: 0, pitch: 0, zoom: homeZoomFor(byId(who), HOME_ZOOM) }, true, { easeS: 0.12 }); };   // eased, about half a second
 
   // ---- avatars: picking one loads its model behind the current view and swaps it in. Speech, the tour, idle life and Reset view work the
-  // same. Each avatar greets in its own voice; the tour is Iris's recording, except for Marcus, who has his own (tour.js, lines).
+  // same. Each avatar greets in its own voice; the tour is Iris's recording, except for Marcus and Basalt, who have their own (tour.js, lines).
   const TECH = "A 3D Gaussian-splat head and shoulders with a learned rig: mouth shapes, eyes, brows, breathing and trained facial expressions. Driven by the speech's timings and rendered in real time in your browser with WebGL 2. No video and no server. ";
   const describe = p => {
     const pron = p.pron, poss = pron === "it" ? "its" : pron === "him" ? "his" : "her";
     $("name").textContent = p.name;
     $("lead").textContent = `A fictional character (${p.sub}).`;
-    $("tech").textContent = TECH + (CLIPS.story.ownVoice ? "Both lines are recordings made with ElevenLabs." : `The greeting is in ${poss} own voice; the tour is Iris's recording.`);
+    $("tech").textContent = TECH + (!CLIPS.story.ownVoice ? `The greeting is in ${poss} own voice; the tour is Iris's recording.`
+      : `Both lines are recordings made with ${p.recordedWith || "ElevenLabs"}.`);
     $("hint").textContent = `Drag to turn ${poss} head · scroll or pinch to zoom`;
     $("c").setAttribute("aria-label", p.name + ", a 3D avatar. Drag to turn the head.");
     $("ver").textContent = `${p.name} · ${QUALITY} model`;
