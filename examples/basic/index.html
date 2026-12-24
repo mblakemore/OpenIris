@@ -66,6 +66,7 @@
 <script type="module">
 import { OpenAvatarViewer } from "../../viewer/openavatar-viewer.js";
 import { createBehaviour } from "../../viewer/openavatar-behaviour.js";
+import { behaviourConfigFor } from "../../avatars/behaviour.js";
 import { REST_MOOD, lines, loadLine, createTour, BEHAVIOUR_CONFIG, personaFor, heardTime } from "./tour.js";
 import { GRID, byId, fillPicker, avatarFromUrl, qualityFromUrl, coarsePointer, modelUrl, keepQuery, homeZoomFor } from "./avatars.js";
 const $ = id => document.getElementById(id);
@@ -139,7 +140,7 @@ try {
   const wire = () => {
     if (CLIPS.hello.timings) v.attachAudio(a, { driver: "timed" }); else v.attachAudio(a, { driver: "loudness" });
     const c = cur; cur = null; use(c || CLIPS.hello);
-    b = createBehaviour(v, { persona: personaFor(1), config: BEHAVIOUR_CONFIG });
+    b = createBehaviour(v, { persona: personaFor(1), config: { ...BEHAVIOUR_CONFIG, ...behaviourConfigFor(who || first.id) } });   // e.g. Sofia's smile cap (avatars/behaviour.js)
     b.remember({ visits });
     b.setMood(REST_MOOD);
     b.on("state", e => { const s = e && e.state; seen.state = s; $("state").hidden = false; $("state").textContent = NAMES[s] || s; });

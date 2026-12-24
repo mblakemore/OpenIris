@@ -10,6 +10,7 @@ import { alignText, decodeAudio } from "../../viewer/openavatar-align.js";
 import { createBehaviour, parseTags, anchorCues } from "../../viewer/openavatar-behaviour.js";
 import { estimateTimings, silentWavUrl, speakWithBrowser, unlockBrowserVoice, resolveVoiceFor } from "./browser-voice.js";
 import { homeZoomFor } from "../../avatars/home-zoom.js";
+import { behaviourConfigFor } from "../../avatars/behaviour.js";
 
 export const AVATARS = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash", "basalt"];
 export const QUALITIES = ["full", "small", "tiny"];
@@ -33,7 +34,7 @@ export async function createStage({ canvas, audio, avatar = "iris", quality = "s
   // so he frames the same amount of head and shoulders as whatever zoom the page itself asked for (1, if none did).
   viewer.setPose({ ...pose, zoom: homeZoomFor(avatar, quality, pose?.zoom ?? 1) });
   // An agent often works longer than the behaviour module's 9 s of "thinking": keep her thinking until the page says otherwise.
-  const behaviour = createBehaviour(viewer, { persona: { seed: (AVATARS.indexOf(avatar) + 1) || 7, ...face.persona }, config: { thinkTimeoutS: 120, ...face.config } });
+  const behaviour = createBehaviour(viewer, { persona: { seed: (AVATARS.indexOf(avatar) + 1) || 7, ...face.persona }, config: { thinkTimeoutS: 120, ...(modelUrl ? {} : behaviourConfigFor(avatar)), ...face.config } });   // behaviourConfigFor: e.g. Sofia's smile cap
   behaviour.setDirector(true);                                    // idle life: glances, posture shifts
 
   const queue = [];

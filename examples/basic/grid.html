@@ -61,6 +61,7 @@ import { OpenAvatarViewer } from "../../viewer/openavatar-viewer.js";
 import { createBehaviour, analyseClip } from "../../viewer/openavatar-behaviour.js";
 import { AVATARS, GRID, fillPicker, qualityFromUrl, modelUrl, keepQuery, homeZoomFor } from "./avatars.js";
 import { REST_MOOD, lines, loadLine as fetchLine, createTour, BEHAVIOUR_CONFIG, personaFor, heardTime } from "./tour.js";
+import { behaviourConfigFor } from "../../avatars/behaviour.js";
 const $ = id => document.getElementById(id);
 // eight models on one page: the small ones (about 28 MB each) unless ?quality= says otherwise
 const QUALITY = qualityFromUrl("small");
@@ -81,7 +82,7 @@ const loadLine = k => fetchLine(LINES[k]);
 let leader = -1;
 const HOME_ZOOM = 1.1;                                  // the cards' home framing: a little farther back than the viewer's default (zoom > 1 = farther)
 const behave = c => {
-  c.b = createBehaviour(c.v, { persona: personaFor(c.i + 1), config: BEHAVIOUR_CONFIG });
+  c.b = createBehaviour(c.v, { persona: personaFor(c.i + 1), config: { ...BEHAVIOUR_CONFIG, ...behaviourConfigFor(c.p.id) } });   // e.g. Sofia's smile cap (avatars/behaviour.js)
   c.b.setMood(REST_MOOD);
   c.tour = createTour({ cue: (name, o) => c.b.cue(name, o), setMood: m => c.b.setMood(m), blink: () => c.v.blink({ kind: "long" }) });
   c.v.addLayer(() => c.tour.layer(c.touring && !c.aud.paused ? heardTime(c.aud, c.v) : null));   // after the behaviour's layer, so the tour's turns and gaze win
