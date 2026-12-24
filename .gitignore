@@ -4,5 +4,9 @@ playwright-report/
 .cache/
 *.log
 
-# Too big for git (over 100 MiB): only in the bucket. See avatars/files.js.
-avatars/thrag/full.bin
+# The full and small models are not in git: they are in the storage bucket (avatars/files.js). npm run get-models downloads them.
+avatars/*/full.bin
+avatars/*/small.bin
+examples/phone-sketch/avatar/full.bin
+examples/phone-sketch/avatar/small.bin
+*.bin.part

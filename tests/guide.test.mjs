@@ -1,7 +1,7 @@
 // Runs the code samples of docs/INTEGRATION.md in headless Chromium (software GL), so the guide cannot drift from the kit.
 // Each tested block in the guide is preceded by an HTML comment "guide-test: <name>"; this file reads the blocks from there.
 import test from "node:test";
-import { HOSTED_ONLY } from "../avatars/files.js";
+import { HOSTED_SIZES } from "../avatars/files.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -62,7 +62,7 @@ test.after(async () => { await S?.close(); });
 
 test("every model: the rig table of the guide (headers of all sizes)", () => {
   for (const id of IDS) for (const size of ["full", "small", "tiny"]) {
-    if (HOSTED_ONLY.has(`${id}/${size}.bin`) && !fs.existsSync(path.join(ROOT, "avatars", id, size + ".bin"))) continue;   // in the bucket, not in git (avatars/files.js)
+    if (HOSTED_SIZES.includes(size) && !fs.existsSync(path.join(ROOT, "avatars", id, size + ".bin"))) continue;   // in the bucket, not in git, and not downloaded (npm run get-models)
     const fd = fs.openSync(path.join(ROOT, "avatars", id, size + ".bin"), "r"), b4 = Buffer.alloc(4); fs.readSync(fd, b4, 0, 4, 0);
     const hb = Buffer.alloc(b4.readUInt32LE(0)); fs.readSync(fd, hb, 0, hb.length, 4); fs.closeSync(fd);
     const h = JSON.parse(hb.toString("utf8"));

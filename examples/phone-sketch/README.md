@@ -38,7 +38,9 @@ imports `sanotts-web@0.4.0` from jsDelivr at run time; the package then fetches 
 
 `avatar/full.bin`, `small.bin` and `tiny.bin` are build v007 of one model at three sizes (113,060 / 71,798 / 9,997
 Gaussians; 43.2 / 27.5 / 3.9 MB; sha256 `02b291ae542e…` / `02522be5162e…` / `0897527d6e92…`), with the same rig and
-control order as Iris. It is not in `avatars/catalogue.json`, and `avatars/LICENSE` does not cover it.
+control order as Iris. It is not in `avatars/catalogue.json`, and `avatars/LICENSE` does not cover it. As with the avatars,
+only `tiny.bin` is in git: `full.bin` and `small.bin` are in the storage bucket (`avatar/models.json` lists all three), and
+`npm run get-models -- phone-sketch` downloads them. `npm run serve` sends the page to the bucket for them meanwhile.
 
 His smile family ghosts at middle weights (doubled, smeared lip lines), more visibly on a charcoal drawing than on a
 photographic face. So the page gives the behaviour module his limits (`createStage`'s `behaviour` option):

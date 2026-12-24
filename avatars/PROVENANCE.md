@@ -10,7 +10,7 @@
 | **Soli** | v005 | `soli/full.bin`, `soli/small.bin`, `soli/tiny.bin` | [`soli/PROVENANCE.md`](soli/PROVENANCE.md) |
 | **Ash** | v008 | `ash/full.bin`, `ash/small.bin`, `ash/tiny.bin` | [`ash/PROVENANCE.md`](ash/PROVENANCE.md) |
 | **Basalt** | v007 | `basalt/full.bin`, `basalt/small.bin`, `basalt/tiny.bin` | [`basalt/PROVENANCE.md`](basalt/PROVENANCE.md) |
-| **Thrag** | v005 | `thrag/full.bin` (in the bucket only), `thrag/small.bin`, `thrag/tiny.bin` | [`thrag/PROVENANCE.md`](thrag/PROVENANCE.md) |
+| **Thrag** | v005 | `thrag/full.bin`, `thrag/small.bin`, `thrag/tiny.bin` | [`thrag/PROVENANCE.md`](thrag/PROVENANCE.md) |
 | **Velisse** | v003 | `velisse/full.bin`, `velisse/small.bin`, `velisse/tiny.bin` | [`velisse/PROVENANCE.md`](velisse/PROVENANCE.md) |
 | **Iris, 360°** | v6b | `iris-360/full.bin`, `iris-360/small.bin`, `iris-360/tiny.bin` | [`iris-360/PROVENANCE.md`](iris-360/PROVENANCE.md) |
 
@@ -21,8 +21,8 @@ Basalt's portrait and stills were made with FLUX.2 [klein] 4B, a RefControl LoRA
 Apache-2.0); his file says how. Thrag's and Velisse's portraits and stills were made with FLUX.2 [klein] 4B alone. The 360° model is Iris again, trained on views from all around. `catalogue.json` records the
 size and SHA-256 of each file.
 
-The published site loads the model files from a public storage bucket rather than from GitHub Pages (`files.js`).
-Thrag's `full.bin` is too big for git, so it is only there.
+Only the `tiny.bin` files are in git. Every `full.bin` and `small.bin` is in a public storage bucket at the same path
+(`files.js`), which the published site loads all its models from; `npm run get-models` downloads them into a clone.
 
 ## License
 

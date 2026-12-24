@@ -1,0 +1,20 @@
+{
+  "note": "The sketch man's model files, for scripts/get-models.mjs and scripts/site-avatars.mjs. full.bin and small.bin are not in git: they are in the storage bucket at this same path (../../../avatars/files.js).",
+  "files": {
+    "full": {
+      "path": "full.bin",
+      "bytes": 43220691,
+      "sha256": "02b291ae542ec0f1f155ca68325f096a30bdc80c22252d8d0e31148b6a4ed60f"
+    },
+    "small": {
+      "path": "small.bin",
+      "bytes": 27458607,
+      "sha256": "02522be5162e415c26892101b436f6df2534157722e367e35abb4fa6fe6ea7b5"
+    },
+    "tiny": {
+      "path": "tiny.bin",
+      "bytes": 3850623,
+      "sha256": "0897527d6e9252e90eadd254a11f33084e712642019c18def2214c1d548c0136"
+    }
+  }
+}

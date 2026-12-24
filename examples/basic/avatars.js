@@ -1,6 +1,6 @@
 // The ten front-facing avatars of the kit, and how this example picks a model file and an avatar from the address.
-// All ten are fictional characters. Their models are full.bin, small.bin and tiny.bin in ../../avatars/<id>/, or in the
-// storage bucket on the published site (avatars/files.js).
+// All ten are fictional characters. Their models are full.bin, small.bin and tiny.bin in ../../avatars/<id>/; full and small
+// are not in git but in the storage bucket (avatars/files.js), and the published site loads them all from there.
 
 // sub: a short description shown under the name. pron: the pronoun for "Hear her speak" and "turn her head".
 // voice: the avatar has its own recording of the two demo lines in clips/<voice>_hello / _story (.mp3 + .json);

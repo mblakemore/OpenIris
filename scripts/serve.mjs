@@ -12,12 +12,16 @@
 //            as they come (SSE works). Off unless asked for: it makes that server reachable by everyone who can reach this one.
 //            Everything outside the prefixes is served as before (GET and HEAD of files only).
 //
+// The full and small avatar models are not in git (avatars/files.js). A request for one that has not been downloaded
+// (npm run get-models) is redirected to the public storage bucket that holds them, so the examples work in a fresh clone.
+//
 // Also importable: `const s = await startServer({ port: 0, base: "/OpenIris/" }); s.url; await s.close();`
 import http from "node:http";
 import https from "node:https";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { HOSTED_ROOT } from "../avatars/files.js";
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -105,9 +109,13 @@ function forward(req, res, { proxy, path: targetPath }) {
 }
 
 /**
- * @param {{ root?: string, base?: string, port?: number, host?: string, isolate?: boolean, quiet?: boolean, headers?: object, proxies?: Array<string|{ prefix: string, target: URL }> }} [o]
+ * @param {{ root?: string, base?: string, port?: number, host?: string, isolate?: boolean, quiet?: boolean, headers?: object, proxies?: Array<string|{ prefix: string, target: URL }>, hosted?: boolean }} [o]
+ * hosted (default true): a full.bin or small.bin model that is not on disk is answered with a redirect to the storage bucket.
  */
-export function startServer({ root = REPO_ROOT, base = "/", port = 8787, host = "127.0.0.1", isolate = false, quiet = true, headers = {}, proxies = [] } = {}) {
+// The model files kept only in the bucket: full.bin and small.bin of each avatar, and of the phone-sketch example's own.
+const HOSTED_MODEL = /^(avatars\/[a-z0-9-]+|examples\/phone-sketch\/avatar)\/(full|small)\.bin$/;
+
+export function startServer({ root = REPO_ROOT, base = "/", port = 8787, host = "127.0.0.1", isolate = false, quiet = true, headers = {}, proxies = [], hosted = true } = {}) {
   root = path.resolve(root); base = normaliseBase(base);
   proxies = proxies.map(p => (typeof p === "string" ? parseProxy(p) : p));
   const server = http.createServer((req, res) => {
@@ -124,7 +132,12 @@ export function startServer({ root = REPO_ROOT, base = "/", port = 8787, host = 
     if (r.redirect) return send(302, "", { Location: r.redirect + u.search });
     let file = r.file, st;
     try { st = fs.statSync(file); if (st.isDirectory()) { if (!u.pathname.endsWith("/")) return send(302, "", { Location: u.pathname + "/" + u.search }); file = path.join(file, "index.html"); st = fs.statSync(file); } }
-    catch { return send(404, "not found"); }
+    catch {
+      // A model file that is only in the bucket (avatars/files.js), and not downloaded here: sent on to the bucket.
+      const rel = path.relative(root, file).split(path.sep).join("/");
+      if (hosted && HOSTED_MODEL.test(rel)) return send(302, "", { Location: HOSTED_ROOT + rel, "Access-Control-Allow-Origin": "*" });
+      return send(404, "not found");
+    }
     const common = {
       "Content-Type": mimeFor(file), "Accept-Ranges": "bytes", "Cache-Control": "no-cache",
       "Last-Modified": st.mtime.toUTCString(), "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff",

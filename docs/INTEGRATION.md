@@ -44,7 +44,7 @@ Plain ES modules: no build step, no npm package, no run-time dependencies, no se
 | `viewer/openavatar-behaviour.js` | Optional. Breathing, blinks, gaze, conversation states, head motion from the voice, expression tags. |
 | `viewer/openavatar-align.js` | Optional. Text + audio in, per-character timings out, in the browser. It imports `./openavatar-viewer.js`: keep the two together. |
 | `viewer/lexicon/cmudict.txt` | Optional pronouncing dictionary (3.3 MB) and its license file. Improves lip shapes with timed speech. The viewer looks for it at `lexicon/` next to `openavatar-viewer.js`. |
-| `avatars/<id>/full.bin`, `small.bin`, `tiny.bin` | One avatar in three sizes. You need one file. The published site loads them from a storage bucket instead, and Thrag's `full.bin` (over git's 100 MiB limit) is only there: `avatars/files.js`'s `modelFileUrl(id, size)` gives the right address for either. |
+| `avatars/<id>/full.bin`, `small.bin`, `tiny.bin` | One avatar in three sizes. You need one file. Only `tiny.bin` is in git: `full.bin` and `small.bin` are in a public storage bucket at the same path, and `npm run get-models` downloads them (README, "The model files"). `avatars/files.js`'s `modelFileUrl(id, size)` gives a file's address. |
 | `media/samples/<id>.wav`, `<id>.json` | A short line in each front-facing avatar's voice, with its text and character timings. |
 
 Two upstream modules, `openavatar-listen.js` (microphone listener) and `openavatar-attention.js` (camera attention), are not part of this kit.
@@ -120,7 +120,8 @@ Working pages to copy from. Each folder has its own README that says how to run 
 ## Copy the files and serve them
 
 Copy `viewer/` (all of it, with `lexicon/` inside) and the avatar folders you want. Keep the same layout and the samples in this
-guide work unchanged; otherwise change the paths in `import` and `modelUrl`.
+guide work unchanged; otherwise change the paths in `import` and `modelUrl`. For a `full` or `small` model, run
+`npm run get-models` first: git holds only the `tiny` ones.
 
 - **Serve over HTTP(S), not `file://`.** ES modules and `fetch` do not work from `file://`.
 - **Same origin.** Serve the page, the viewer, the model and your audio from one origin. Anything from another origin needs an

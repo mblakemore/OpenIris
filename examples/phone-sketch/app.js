@@ -8,6 +8,7 @@ import { capHistory } from "../voice-to-voice/adapters/brain.js";
 import { SANO_VOICES, loadSano, speakWithSano } from "./sano-voice.js";
 import { speakWithElevenLabs, listElevenLabsVoices } from "../phone/elevenlabs.js";
 import { lookWherePointed } from "../phone/look.js";
+import { fileUrl } from "../../avatars/files.js";
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -124,7 +125,7 @@ function setThinking(on) { thinking = on; updateState(); }
 
 try {
   stage = await createStage({
-    canvas: $("canvas"), audio: $("voice"), avatar: "sketch", quality: QUALITY, modelUrl: `avatar/${QUALITY}.bin`,
+    canvas: $("canvas"), audio: $("voice"), avatar: "sketch", quality: QUALITY, modelUrl: fileUrl(`examples/phone-sketch/avatar/${QUALITY}.bin`),   // here, or in the storage bucket (avatars/files.js)
     voiceName: await sketchBrowserVoice(),
     pose: { zoom: 1.15, pitch: -0.3 },
     pointer: false,                                            // the picture's presses are his to follow (below), not a drag of the view

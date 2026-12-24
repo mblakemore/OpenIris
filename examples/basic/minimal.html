@@ -15,6 +15,7 @@
 // The viewer draws the avatar and moves the mouth. The behaviour module adds life: breathing, blinks, gaze, expressions.
 import { OpenAvatarViewer } from "../../viewer/openavatar-viewer.js";
 import { createBehaviour, parseTags, anchorCues } from "../../viewer/openavatar-behaviour.js";
+import { modelFileUrl } from "../../avatars/files.js";              // where the model files are: this folder, or the storage bucket
 
 const caption = document.getElementById("caption"), play = document.getElementById("play"), audio = document.getElementById("voice");
 // Model size: full (about 48 MB), small (about 28 MB) or tiny (about 4 MB). ?quality=tiny in the address picks another.
@@ -22,7 +23,7 @@ const quality = new URLSearchParams(location.search).get("quality") || "small";
 
 // 1. Load the model. "progress" must be passed here: create() only returns once the download is done.
 const viewer = await OpenAvatarViewer.create(document.getElementById("avatar"), {
-  modelUrl: `../../avatars/iris/${quality}.bin`,
+  modelUrl: modelFileUrl("iris", quality),        // ../../avatars/iris/<size>.bin, or the storage bucket on the published site
   background: "#14151a",                    // any CSS colour: match your page
   pointer: true,                            // drag to turn the head, scroll or pinch to zoom
   on: { progress: f => { caption.textContent = `Loading ${Math.round(f * 100)}%`; } },

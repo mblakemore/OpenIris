@@ -17,9 +17,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # The avatar models are served from this public storage bucket (Cloudflare R2), not from Pages: with them the site would be
-  # over the 1 GB Pages limit, and Thrag's full model is over git's 100 MiB limit. Remove the line to serve them from Pages.
-  AVATAR_FILES_BASE: https://pub-2abd0b10bdf34cad9d2e17dc5178a6b1.r2.dev/avatars/
+  # The model files are served from this public storage bucket (Cloudflare R2), which holds each at its path in the
+  # repository. Git keeps only the tiny sizes (avatars/files.js), and the site would be over the 1 GB Pages limit with them all.
+  MODEL_FILES_ROOT: https://pub-2abd0b10bdf34cad9d2e17dc5178a6b1.r2.dev/
 
 jobs:
   deploy:
@@ -37,14 +37,15 @@ jobs:
           cp -r index.html viewer avatars media examples docs README.md LICENSE NOTICE _site/
           touch _site/.nojekyll
       - uses: actions/setup-node@v4
-        if: env.AVATAR_FILES_BASE != ''
+        if: env.MODEL_FILES_ROOT != ''
         with:
           node-version: 22
       # Checks that the bucket holds exactly the models of this commit (sizes and hashes), and fails the build if it does not.
-      - name: Point the site at the hosted avatar models
-        if: env.AVATAR_FILES_BASE != ''
+      # Without MODEL_FILES_ROOT the site would have only the tiny models.
+      - name: Point the site at the hosted model files
+        if: env.MODEL_FILES_ROOT != ''
         run: |
-          node scripts/site-avatars.mjs --site _site --base "$AVATAR_FILES_BASE"
+          node scripts/site-avatars.mjs --site _site --root "$MODEL_FILES_ROOT"
           du -sh _site
       - uses: actions/upload-pages-artifact@v3
         with:

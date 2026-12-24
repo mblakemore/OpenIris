@@ -13,8 +13,8 @@ Thrag is a fictional orc character, not a likeness of any real person.
 The three `.bin` files are the same model, version **v005**, at three sizes. The same sizes and hashes are in
 `../catalogue.json`.
 
-`full.bin` is over git's 100 MiB limit, so it is not in the repository. It is in the storage bucket the published site
-loads its models from, and `../files.js` sends every page there for it, a clone included.
+Only `tiny.bin` is in git. `full.bin` and `small.bin` are in the public storage bucket (`../files.js`); `npm run get-models`
+downloads them.
 
 ## How the model was made
 

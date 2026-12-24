@@ -46,14 +46,33 @@ git clone https://github.com/mblakemore/OpenIris.git && cd OpenIris
 npm run serve                 # http://127.0.0.1:8787/   (Node 22 or later; nothing to install)
 ```
 
-Open `http://127.0.0.1:8787/examples/basic/`. Any static file server works as well.
+Open `http://127.0.0.1:8787/examples/basic/`. The examples work straight away: see the next section for the model files.
+
+## The model files
+
+Git holds only the `tiny` model of each avatar (2 to 14 MB). The `full` and `small` models (about 1 GB in all) are in a
+public storage bucket, at the same paths they have in the repository: `avatars/<id>/full.bin`, `avatars/<id>/small.bin`.
+
+- **With `npm run serve` you need do nothing.** A request for a model that isn't in your clone is sent on to the bucket.
+- **To work offline, or with another web server,** download them first. Each file's size and SHA-256 are checked against
+  `avatars/catalogue.json`, and a file you already have is skipped:
+
+```sh
+npm run get-models                        # every avatar, full and small (about 1 GB)
+npm run get-models -- iris sofia          # only these avatars
+npm run get-models -- --sizes full        # only one size
+npm run get-models -- --list              # what you have and what is missing
+```
+
+Any static file server works once the models are downloaded. A model you have downloaded is used in place of the bucket's.
+`avatars/files.js` says where the files are, and `modelFileUrl(id, size)` gives a file's address.
 
 ## Add it to your project
 
 **[The integration guide](docs/INTEGRATION.md)** covers everything: the minimal page, driving the mouth, the viewer's
 options and methods, the behaviour module, speech, phones, a checklist and troubleshooting.
 
-The short version: copy `viewer/` and one folder from `avatars/` into your site, then start from
+The short version: copy `viewer/` and one model file from `avatars/` (downloaded, for `full` or `small`) into your site, then start from
 [`examples/basic/minimal.html`](examples/basic/minimal.html).
 
 ## Examples
@@ -80,7 +99,7 @@ Each folder has its own README with the steps and what was tested.
 | Folder | |
 |---|---|
 | `viewer/` | The viewer, the behaviour module and the aligner (text and audio to timings). |
-| `avatars/` | The six models, a catalogue of them, and where each comes from ([`avatars/PROVENANCE.md`](avatars/PROVENANCE.md)). |
+| `avatars/` | The eleven models (`tiny` in git, `full` and `small` downloaded by `npm run get-models`), a catalogue of them, and where each comes from ([`avatars/PROVENANCE.md`](avatars/PROVENANCE.md)). |
 | `media/samples/` | A recorded line for each avatar, with timings. |
 | `docs/` | The integration guide. |
 | `examples/` | The examples above. |
