@@ -50,16 +50,16 @@ Without `?quality=`, `index.html` loads the full model (45 to 49 MB) on a device
 
 ## Voices and clips
 
-| Line | Iris | Marcus, Basalt | Sofia, Nova, Nami, Soli, Ash, Thrag, Velisse |
+| Line | Iris | Marcus, Basalt, Thrag | Sofia, Nova, Nami, Soli, Ash, Velisse |
 |---|---|---|---|
-| Greeting | `clips/sample.mp3` | `clips/marcus_hello.mp3`, `clips/basalt_hello.mp3` | the avatar's own sample line, `media/samples/<id>.wav` |
-| Tour | `clips/sample2.mp3` | `clips/marcus_story.mp3`, `clips/basalt_story.mp3` | Iris's recording, `clips/sample2.mp3` |
+| Greeting | `clips/sample.mp3` | `clips/marcus_hello.mp3`, `clips/basalt_hello.mp3`, `clips/thrag_hello.mp3` | the avatar's own sample line, `media/samples/<id>.wav` |
+| Tour | `clips/sample2.mp3` | `clips/marcus_story.mp3`, `clips/basalt_story.mp3`, `clips/thrag_story.mp3` | Iris's recording, `clips/sample2.mp3` |
 
 - Iris's and Marcus's four recordings in `clips/` were made with ElevenLabs. `sample.mp3` and `sample2.mp3` are Iris's voice. `marcus_hello.mp3` and `marcus_story.mp3` are Marcus's voice, a stock ElevenLabs male voice. Each has a `.json` file beside it with the text and one `{ char, start, end }` entry (seconds) per character.
-- Sofia, Nova, Nami, Soli and Ash greet with their own line and voice from `media/samples/`. The tagged text for those lines comes from `media/samples/samples.json`.
-- There is no tour recording for Sofia, Nova, Nami, Soli and Ash, so their tour plays Iris's recording. The page says so when it starts.
-- Basalt's two recordings, `basalt_hello.mp3` and `basalt_story.mp3`, are Kokoro's `am_onyx` voice, timed with the kit's aligner (`viewer/openavatar-align.js`).
-- The tour's moves are timed on Iris's recording. Marcus's and Basalt's recordings have the same text at a different pace, so each move's time is mapped onto the same character in their timings (`timeMap` in `tour.js`). Basalt's model leaves out wide eyes, raised brows, the frown and open smiles, so on those moves of the tour he does less.
+- Sofia, Nova, Nami, Soli, Ash and Velisse greet with their own line and voice from `media/samples/`. The tagged text for those lines comes from `media/samples/samples.json`.
+- There is no tour recording for Sofia, Nova, Nami, Soli, Ash and Velisse, so their tour plays Iris's recording. The page says so when it starts.
+- Basalt's two recordings, `basalt_hello.mp3` and `basalt_story.mp3`, are Kokoro's `am_onyx` voice, and Thrag's, `thrag_hello.mp3` and `thrag_story.mp3`, its `am_adam` voice, both timed with the kit's aligner (`viewer/openavatar-align.js`).
+- The tour's moves are timed on Iris's recording. Marcus's, Basalt's and Thrag's recordings have the same text at a different pace, so each move's time is mapped onto the same character in their timings (`timeMap` in `tour.js`). Basalt's model leaves out wide eyes, raised brows, the frown and open smiles, so on those moves of the tour he does less. Thrag's leaves out the sad face and the smiling "ah", and his head turns only to ±23.5°.
 - The grid always plays Iris's two recordings.
 
 The recordings in `clips/` are licensed CC BY 4.0, like the models. The code is Apache-2.0. The avatars are fictional characters.

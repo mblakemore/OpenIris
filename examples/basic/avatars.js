@@ -21,7 +21,7 @@ export const AVATARS = [
   { id: "soli",   name: "Soli",   sub: "fire elemental, 20s", pron: "her" },
   { id: "ash",    name: "Ash",    sub: "autumn spirit",     pron: "him" },
   { id: "basalt", name: "Basalt", sub: "stone golem",       pron: "him", voice: "basalt", recordedWith: "Kokoro" },
-  { id: "thrag",  name: "Thrag",  sub: "orc quartermaster", pron: "him" },
+  { id: "thrag",  name: "Thrag",  sub: "orc quartermaster", pron: "him", voice: "thrag", recordedWith: "Kokoro" },
   { id: "velisse", name: "Velisse", sub: "alien ambassador", pron: "her" },
 ];
 export const GRID = "grid";

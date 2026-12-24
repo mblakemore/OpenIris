@@ -225,7 +225,7 @@ try {
   $("reset").onclick = () => { from = null; pose({ yaw: 0, pitch: 0, zoom: homeZoomFor(byId(who), HOME_ZOOM) }, true, { easeS: 0.12 }); };   // eased, about half a second
 
   // ---- avatars: picking one loads its model behind the current view and swaps it in. Speech, the tour, idle life and Reset view work the
-  // same. Each avatar greets in its own voice; the tour is Iris's recording, except for Marcus and Basalt, who have their own (tour.js, lines).
+  // same. Each avatar greets in its own voice; the tour is Iris's recording, except for Marcus, Basalt and Thrag, who have their own (tour.js, lines).
   const TECH = "A 3D Gaussian-splat head and shoulders with a learned rig: mouth shapes, eyes, brows, breathing and trained facial expressions. Driven by the speech's timings and rendered in real time in your browser with WebGL 2. No video and no server. ";
   const describe = p => {
     const pron = p.pron, poss = pron === "it" ? "its" : pron === "him" ? "his" : "her";

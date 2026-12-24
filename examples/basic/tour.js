@@ -29,9 +29,9 @@ const CLIPS = "clips/", SAMPLES = "../../media/samples/";
 // write it ([smile], [brow], ...): the tags are stripped from the text and timed on its words. tour: the line has the guided tour's moves.
 //
 // p: the avatar (avatars.js).
-//   hello  Iris, Marcus and Basalt: the recorded greeting in clips/ (with the avatar's own name). The others: the avatar's own sample line from
+//   hello  Iris, Marcus, Basalt and Thrag: the recorded greeting in clips/ (with the avatar's own name). The others: the avatar's own sample line from
 //          media/samples/, in its own voice, with the tagged text from media/samples/samples.json.
-//   story  the guided tour. Iris's recording, for every avatar except Marcus and Basalt, who have their own recording of the same text: the tour's
+//   story  the guided tour. Iris's recording, for every avatar except Marcus, Basalt and Thrag, who have their own recording of the same text: the tour's
 //          moves are timed on Iris's recording (ref) and moved onto the same words of theirs (C.tmap, see timeMap).
 // ownVoice: false when the line is heard in another avatar's voice (the pages say so).
 export const lines = (p) => {
