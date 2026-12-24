@@ -6,11 +6,11 @@ Sofia is a fictional character, not a likeness of any real person.
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `full.bin` | 47,984,454 | `403bc038ed328d902be32288f874447ff07d910d1712d3ec38e3d7391d5ef2b8` |
-| `small.bin` | 28,886,364 | `b5e4366c04af05652317ed45ce85366d20793c5cf29c05243938bf29f0acccc4` |
-| `tiny.bin` | 4,911,279 | `4930b859b5f826774298e80579c03f280a5587497d9ac6efce77792983de76c8` |
+| `full.bin` | 62,751,803 | `748ad0226c338ef42af0eb0913e28fcc92e9e03d8b85e041990da921dfe5fb80` |
+| `small.bin` | 35,500,687 | `022c7a4f42669f78e877b8ba686722dab10c74b51055bbc9eca34ec507b74d57` |
+| `tiny.bin` | 6,429,722 | `86aa57f2ef09fa3c1d7f401134420a9c2c89e3df635c22c07bd095764f9be2ee` |
 
-The three `.bin` files are the same model, version **v13**, at three sizes. The same sizes and hashes are in `../catalogue.json`.
+The three `.bin` files are the same model, version **v17**, at three sizes. The same sizes and hashes are in `../catalogue.json`.
 
 ## How the model was made
 
@@ -20,7 +20,8 @@ with the OpenAvatar training pipeline (not part of this repository).
 Version 13 is version 8 reworked with OpenIris Editor and the OpenAvatar tools (neither is part of this repository):
 new eyes and eyelids, with a measured gaze range and a resting point that looks at the camera; `ee`, `smile`, `press`
 and the expressions retrained (her smile no longer doubles); the neckline of her top closed; and her lips repaired on
-"ah" and at the corners of a grin.
+"ah" and at the corners of a grin. Version 17 is version 13 with her mouth rebuilt from her front stills in OpenIris
+Editor, with no further training: her lower teeth now drop with the jaw.
 
 ## License
 
@@ -30,8 +31,9 @@ Creative Commons Attribution 4.0 International (CC BY 4.0, `../LICENSE`). Credit
 
 ## Known visual gaps
 
-- The teeth are a little see-through in a half-open smile.
-- The lower teeth drop less on an open "ah" than in her photos.
+- Black between the upper lip and the teeth in open smiles, and the teeth look a little grey.
+- The "wide" mouth can look cut out, with a few specks at one corner.
+- A grey-brown patch on the near cheek when the head is turned.
 - The ears are ragged when the head is turned, and the far cheek breaks up past 30° turns.
 - Loose hair is softer than Iris's braid: the model has no strand detail.
 

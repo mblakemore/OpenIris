@@ -16,9 +16,9 @@
         "tiny": 4163633
       },
       "sha256": {
-        "full": "2959e248d6661ead147e5f6b55175bd8a6020ca471269b581eab7d15df484833",
-        "small": "7244426f700ce3757279293712e4a7646336922a0f6845168a16eaea67c81cdf",
-        "tiny": "ccc5ddd24d1b30a792f0d226f7a7d3a724367c65b8ae34e9a4c63e03638dba93"
+        "full": "3fa95467a25c8ea6ded8238df8cb27545f33378db706db8a8e0da0d9afee9274",
+        "small": "988c3f5caac432a49978f742d42f576891068fc0f64e37e5af8bc771a0a5cd5c",
+        "tiny": "43172def12e13e9a9f8d9422622ea9e82f157bb393ba29ebd4f0a13bfbffbf98"
       },
       "poster": "iris/poster.webp",
       "sampleVoice": "af_heart"
@@ -33,14 +33,14 @@
         "tiny": "sofia/tiny.bin"
       },
       "bytes": {
-        "full": 47984454,
-        "small": 28886364,
-        "tiny": 4911279
+        "full": 62751803,
+        "small": 35500687,
+        "tiny": 6429722
       },
       "sha256": {
-        "full": "403bc038ed328d902be32288f874447ff07d910d1712d3ec38e3d7391d5ef2b8",
-        "small": "b5e4366c04af05652317ed45ce85366d20793c5cf29c05243938bf29f0acccc4",
-        "tiny": "4930b859b5f826774298e80579c03f280a5587497d9ac6efce77792983de76c8"
+        "full": "748ad0226c338ef42af0eb0913e28fcc92e9e03d8b85e041990da921dfe5fb80",
+        "small": "022c7a4f42669f78e877b8ba686722dab10c74b51055bbc9eca34ec507b74d57",
+        "tiny": "86aa57f2ef09fa3c1d7f401134420a9c2c89e3df635c22c07bd095764f9be2ee"
       },
       "poster": "sofia/poster.webp",
       "sampleVoice": "af_bella"

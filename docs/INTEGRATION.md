@@ -56,7 +56,7 @@ All nine are fictional characters, not likenesses of real people. Every model ha
 | id | Who | File size: full / small / tiny | Gaussians: full / small / tiny |
 |---|---|---|---|
 | `iris` | woman, 30s | 47.7 / 27.9 / 4.2 MB | 124,649 / 72,911 / 10,799 |
-| `sofia` | woman, late 20s | 48.0 / 28.9 / 4.9 MB | 125,555 / 75,560 / 12,798 |
+| `sofia` | woman, late 20s | 62.8 / 35.5 / 6.4 MB | 164,213 / 92,875 / 16,773 |
 | `marcus` | man, early 30s | 48.7 / 28.0 / 4.2 MB | 127,285 / 73,095 / 10,799 |
 | `nova` | android | 24.4 / 17.3 / 2.4 MB | 100,736 / 71,458 / 9,992 |
 | `nami` | water spirit, 20s (teal hair, glowing forehead markings) | 48.1 / 28.1 / 4.2 MB | 125,779 / 73,529 / 10,799 |
@@ -85,8 +85,8 @@ do nothing there, and `v.blink()` returns `false`.
 
 | id | Known limits |
 |---|---|
-| `iris` | Big grins and laughs show a narrow mouth slit with see-through tooth edges. A faint blue-grey patch under the lower lip at 15° to 30° turns to one side. |
-| `sofia` | The teeth are a little see-through in a half-open smile. The ears are ragged when the head is turned, and the far cheek breaks up past 30° turns. The lower teeth drop less on "ah" than in her photos. Loose hair has no strand detail. |
+| `iris` | Big grins and laughs show a narrow mouth slit with see-through tooth edges. A faint blue-grey patch under the lower lip at 15° to 30° turns to one side. Faint smudges beside and under the mouth, most on "oo" and turned right; a red patch on the lower lip in "ah". |
+| `sofia` | Black between the upper lip and the teeth in open smiles; the teeth look a little grey, and the wide mouth can look cut out, with specks at one corner. A grey-brown patch on the near cheek, ragged ears and, past 30°, a broken far cheek when the head is turned. Loose hair has no strand detail. |
 | `marcus` | No visible lower-teeth row (a thin dark gap instead). A fine crinkle texture on the forehead. A soft centre line on the lower lip at ee, mm and oo. Slight cheek mottle with a strong eye smile on a turned head. |
 | `nova` | A faint diagonal streak below the collar, at the bottom left. `tiny` is soft and blotchy. No expressions (see the rig table). |
 | `soli` | No visible lower-teeth row, and the upper teeth look a little grey in a wide-open mouth. Her `xSmileOpen` goes up to 0.65, not 1. |
