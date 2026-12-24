@@ -1,6 +1,7 @@
 // Runs the code samples of docs/INTEGRATION.md in headless Chromium (software GL), so the guide cannot drift from the kit.
 // Each tested block in the guide is preceded by an HTML comment "guide-test: <name>"; this file reads the blocks from there.
 import test from "node:test";
+import { HOSTED_ONLY } from "../avatars/files.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -9,7 +10,7 @@ import { start, openPage } from "./helpers.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GUIDE = fs.readFileSync(path.join(ROOT, "docs/INTEGRATION.md"), "utf8");
-const IDS = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash", "basalt", "iris-360"];
+const IDS = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash", "basalt", "thrag", "velisse", "iris-360"];
 const FRONT_RIG = "ah wide oo ee mid smile press gazeX gazeY blink xBrowUp xFrown xEyeSmile xSmileOpen xEyesWide xSad xSmileAh browUp furrow breath";
 const ORBIT_RIG = "ah wide oo ee mid smile press gazeX gazeY";
 // Nova's build has speech shapes, gaze and blink only: no brows, breath or trained expressions (docs/INTEGRATION.md's rig table).
@@ -61,6 +62,7 @@ test.after(async () => { await S?.close(); });
 
 test("every model: the rig table of the guide (headers of all sizes)", () => {
   for (const id of IDS) for (const size of ["full", "small", "tiny"]) {
+    if (HOSTED_ONLY.has(`${id}/${size}.bin`) && !fs.existsSync(path.join(ROOT, "avatars", id, size + ".bin"))) continue;   // in the bucket, not in git (avatars/files.js)
     const fd = fs.openSync(path.join(ROOT, "avatars", id, size + ".bin"), "r"), b4 = Buffer.alloc(4); fs.readSync(fd, b4, 0, 4, 0);
     const hb = Buffer.alloc(b4.readUInt32LE(0)); fs.readSync(fd, hb, 0, hb.length, 4); fs.closeSync(fd);
     const h = JSON.parse(hb.toString("utf8"));
@@ -94,7 +96,7 @@ test("every model loads in the viewer: controls, limits, orbit, blink", { timeou
     assert.deepEqual(r.zoom, [0.25, 2.5]);
     assert.match(r.renderer, /^gpu/, id + " renderer");
     assert.equal(r.threw, "unknown control noSuchControl");
-    if (front) { const tilt = id === "nova" ? 2 : 3, turn = id === "ash" ? 9 : id === "basalt" ? 12 : 40; assert.deepEqual([r.yaw, r.pitch, r.roll], [[-turn, turn], [-tilt, tilt], [-1, 4]], id + " head limits"); assert.equal(r.orbit, null); assert.equal(r.blink, true); }
+    if (front) { const tilt = id === "nova" ? 2 : 3, turn = { ash: 9, basalt: 12, thrag: 23.5, velisse: 13.5 }[id] ?? 40; assert.deepEqual([r.yaw, r.pitch, r.roll], [[-turn, turn], [-tilt, tilt], [-1, 4]], id + " head limits"); assert.equal(r.orbit, null); assert.equal(r.blink, true); }
     else { assert.deepEqual([r.yaw, r.pitch], [[-34, 34], [-2, 2]], id + " head limits"); assert.equal(r.orbit.full, true); assert.equal(r.blink, false); assert.ok(Math.abs(r.orbitSet - Math.PI / 2) < 1e-6, "orbit set: " + r.orbitSet + " " + JSON.stringify(r.orbit)); }
   }
   assert.deepEqual(page.errors, []);

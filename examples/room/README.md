@@ -1,6 +1,6 @@
 # A room on one line
 
-Several avatars (2 to 9 seats) talk with each other, and a person joins by typing. They share one line the way stations
+Several avatars (2 to 10 seats) talk with each other, and a person joins by typing. They share one line the way stations
 share a wire: each seat waits until the line is free and then a random moment, the first one takes the line and speaks,
 the others hold until it is free again.
 
@@ -80,7 +80,7 @@ All optional, and every one of them is also a field on the connection screen, so
 
 | Option | Meaning | Default |
 |---|---|---|
-| `seats` | 2 to 9. Seat nine reuses an avatar with another name and character | `4` |
+| `seats` | 2 to 10, one avatar each | `4` |
 | `quality` | `full` (about 45 MB a seat), `small` (28 MB), `tiny` (4 MB) | `small` for up to four seats with a mouse, `tiny` otherwise |
 | `topic` | what the room talks about | a question about the sea and the mountains |
 | `turns` | stop after this many turns (yours count) | `30` |
@@ -138,7 +138,7 @@ node --test tests/room.test.mjs      # from the repository root
 - **With no model servers, the page is a plain connection form** (software rendering, the tiny models, three seats):
   the real cast still loads, nothing scripted plays, the transcript stays empty, and pressing Start says plainly
   which address did not answer and why (no demo, no `?demo=1`, no "nothing works" look).
-- **A phone-sized connection screen** (390 x 844, nine requested seats): all nine real seats are offered, none
+- **A phone-sized connection screen** (390 x 844, ten requested seats): all ten real seats are offered, none
   disabled for want of a recording, the page does not scroll sideways, each canvas keeps the model's shape.
 - **A live round against `examples/voice-to-voice/test/mock-servers.mjs`**, with the stand-in servers' address and a
   bearer token for each typed into the connection screen's own fields (not a query parameter), three seats, five
@@ -175,7 +175,7 @@ The figures for the two model servers on their own are in the
 |---|---|
 | `index.html`, `room.css`, `room.js` | the page: the seats, the connection screen, the turns, the transcript |
 | `line.js` | the shared line: who speaks next; also a seat's view of the room, name matching and `PASS` |
-| `cast.js` | the nine seats (name, avatar, voice, one line of character), the shared rules and the system prompt |
+| `cast.js` | the ten seats (name, avatar, voice, one line of character), the shared rules and the system prompt |
 
 The stage, the streamed player, the mouth shapes from audio, the sentence splitter and the text model's streaming come
 from [`../voice-to-voice/`](../voice-to-voice/) (`stage.js`, `player.js`, `visemes.js`, `pcm.js`, `personas.js`,

@@ -30,7 +30,7 @@ called directly from the page.
    sign-in sheet, all switch in place: nothing else typed in is lost, and switching mid-call interrupts whatever
    she was saying, then keeps the same conversation going as the new face once it has loaded.
 
-Address options, all optional: `avatar=iris|sofia|marcus|nova|nami|soli|ash|basalt`, `quality=full|small|tiny`, `base=<address>`,
+Address options, all optional: `avatar=iris|sofia|marcus|nova|nami|soli|ash|basalt|thrag|velisse`, `quality=full|small|tiny`, `base=<address>`,
 `model=<name>` (default `claude-v5.5-sonnet`).
 
 ## The text model, straight from the page
@@ -125,7 +125,7 @@ never spoken.
 
 - **`[look:left]`, `[look:right]`, `[look:center]`** turn her head that way — an eased camera move
   (`stage.viewer.setPose({ yaw }, { easeS })`), not a new expression in the viewer itself.
-- **`[switch:<name>]`** (`iris`, `sofia`, `marcus`, `nova`, `nami`, `soli`, `ash` or `basalt`) becomes a different avatar mid-call, the same
+- **`[switch:<name>]`** (`iris`, `sofia`, `marcus`, `nova`, `nami`, `soli`, `ash`, `basalt`, `thrag` or `velisse`) becomes a different avatar mid-call, the same
   `loadAvatar()` the pickers use — but without interrupting the very turn that asked for it: any sentence still to
   come in that same reply speaks as the new face once it has loaded, not lost. She is told to switch when asked for
   someone else by name, or any time she judges it genuinely fits the moment — sparingly, and saying something as

@@ -1,4 +1,4 @@
-// Who sits where. The kit has eight avatars, so from the ninth seat on a face comes back with another name and another character.
+// Who sits where: one seat for each of the kit's ten front-facing avatars.
 // "female" and "male" are the two voices LFM3-Audio has. All of them are fictional characters.
 import { FACE_RULES } from "../voice-to-voice/adapters/brain.js";
 
@@ -11,7 +11,8 @@ export const CAST = Object.freeze([
   { name: "Soli", avatar: "soli", voice: "female", trait: "You are a fire elemental: warm, upbeat and energising, and you nudge the others towards the next small step." },
   { name: "Ash", avatar: "ash", voice: "male", trait: "You are an autumn spirit: cosy, generous and unhurried, and you bring things back to good food and the seasons." },
   { name: "Basalt", avatar: "basalt", voice: "male", trait: "You are a friendly stone golem: patient and steady, you slow the talk down and ask what will still hold up tomorrow." },
-  { name: "Nora", avatar: "sofia", voice: "female", trait: "You look for the angle nobody has mentioned yet and offer it as something to add, with a smile." },
+  { name: "Thrag", avatar: "thrag", voice: "male", trait: "You are a big, friendly orc quartermaster: gruff but generous, and you ask what the plan needs packed and who will carry it." },
+  { name: "Velisse", avatar: "velisse", voice: "female", trait: "You are an alien ambassador from an ocean world: gracious and curious, and you ask how things are done here, then offer how your people would do them." },
 ]);
 
 export const MIN_SEATS = 2, MAX_SEATS = CAST.length;

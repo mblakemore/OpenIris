@@ -214,7 +214,7 @@ test("with no model servers, the room is a plain connection form: nothing script
 test("a phone-sized connection screen does not scroll sideways, and all nine seats are offered (there is no five-seat demo cap any more)", { timeout: 180000 }, async t => {
   const env = await start();
   t.after(() => env.close());
-  const page = await openPage(env.browser, `${env.url}examples/room/?seats=9&quality=tiny&autostart=1`, { width: 390, height: 844 });
+  const page = await openPage(env.browser, `${env.url}examples/room/?seats=10&quality=tiny&autostart=1`, { width: 390, height: 844 });
   await waitFor(page, () => window.room && (window.room.running || window.room.error), 180000);
   const r = await page.evaluate(() => ({ error: window.room.error, servers: window.room.servers, seats: window.room.seats.map(s => s.name), select: document.getElementById("seats").value,
     options: [...document.getElementById("seats").options].map(o => o.value), notice: document.getElementById("notice").hidden,
@@ -222,9 +222,9 @@ test("a phone-sized connection screen does not scroll sideways, and all nine sea
     canvases: [...document.querySelectorAll(".cell canvas")].map(c => { const b = c.getBoundingClientRect(); return b.width / b.height; }) }));
   if (process.env.ROOM_SHOTS) await page.screenshot({ path: path.join(process.env.ROOM_SHOTS, "room-connect-390.png") });
   assert.equal(r.notice, false, "the no-answer notice is shown");
-  assert.deepEqual(r.seats, ["Iris", "Marcus", "Sofia", "Nova", "Nami", "Soli", "Ash", "Basalt", "Nora"], "nine real seats, none of them a recorded stand-in");
-  assert.deepEqual(r.options, Array.from({ length: 8 }, (_, i) => String(i + 2)), "seats 2 to 9 are all selectable, none disabled for want of a recording");
-  assert.equal(r.select, "9"); assert.equal(r.start, "Start", "Start failed quietly to connect; it did not fall back to a demo");
+  assert.deepEqual(r.seats, ["Iris", "Marcus", "Sofia", "Nova", "Nami", "Soli", "Ash", "Basalt", "Thrag", "Velisse"], "ten real seats, none of them a recorded stand-in");
+  assert.deepEqual(r.options, Array.from({ length: 9 }, (_, i) => String(i + 2)), "seats 2 to 10 are all selectable, none disabled for want of a recording");
+  assert.equal(r.select, "10"); assert.equal(r.start, "Start", "Start failed quietly to connect; it did not fall back to a demo");
   assert.ok(r.overflow <= 0, `the page is ${r.overflow} px wider than the screen`);
   for (const ratio of r.canvases) assert.ok(Math.abs(ratio - 704 / 793) < 0.02, `a canvas keeps the model's shape (${ratio.toFixed(3)})`);
   assert.equal(page.errors.filter(e => /status of 404/.test(e)).length, 2, JSON.stringify(page.errors));

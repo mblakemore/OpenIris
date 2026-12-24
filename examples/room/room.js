@@ -16,7 +16,7 @@
 // OpenAI-compatible mechanism used elsewhere in the kit (../voice-to-voice/adapters/brain.js's brainApi/streamChat), with
 // three example addresses offered as placeholders, not three code paths (see PRESETS below).
 //
-// Address options (all optional): seats (2 to 9), quality (tiny|small|full), topic, turns, lfm3 (speech server), brain (text
+// Address options (all optional): seats (2 to 10), quality (tiny|small|full), topic, turns, lfm3 (speech server), brain (text
 // model), model, autostart (1: needs a browser that allows audio without a gesture). `window.room` holds the live objects
 // for the tests and the console.
 import { createStage, QUALITIES } from "../voice-to-voice/stage.js";

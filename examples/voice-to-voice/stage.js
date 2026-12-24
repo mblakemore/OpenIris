@@ -20,7 +20,7 @@ export async function createStage(target, o) {
   target.prepend(canvas);
   let viewer;
   try {
-    viewer = await OpenAvatarViewer.create(canvas, { modelUrl: new URL(`../../avatars/${o.persona.id}/${o.quality}.bin`, import.meta.url).href, background: "#0f1013",
+    viewer = await OpenAvatarViewer.create(canvas, { modelUrl: (await import("../../avatars/files.js")).modelFileUrl(o.persona.id, o.quality), background: "#0f1013",
       on: { progress: f => o.onProgress?.(f) } });
   } catch (error) { canvas.remove(); throw error; }
   // Marcus's own default camera distance differs from the rest at this quality tier; corrects for it so he frames

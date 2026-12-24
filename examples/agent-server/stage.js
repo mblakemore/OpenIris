@@ -11,10 +11,11 @@ import { createBehaviour, parseTags, anchorCues } from "../../viewer/openavatar-
 import { estimateTimings, silentWavUrl, speakWithBrowser, unlockBrowserVoice, resolveVoiceFor } from "./browser-voice.js";
 import { homeZoomFor } from "../../avatars/home-zoom.js";
 import { behaviourConfigFor } from "../../avatars/behaviour.js";
+import { modelFileUrl } from "../../avatars/files.js";   // this folder, or the bucket on the published site
 
-export const AVATARS = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash", "basalt"];
+export const AVATARS = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash", "basalt", "thrag", "velisse"];
 export const QUALITIES = ["full", "small", "tiny"];
-const MALE = new Set(["marcus", "ash", "basalt", "sketch"]);      // for the browser voice's guess; the rest are women
+const MALE = new Set(["marcus", "ash", "basalt", "thrag", "sketch"]);      // for the browser voice's guess; the rest are women
 
 // modelUrl: a model file outside ../../avatars/ (then `avatar` is only a name, and no per-avatar zoom correction applies).
 // pointer: false leaves the canvas's drag and zoom to the page.
@@ -25,7 +26,7 @@ export async function createStage({ canvas, audio, avatar = "iris", quality = "s
   // No voice named: one guessed for this avatar from the browser's own (a Google voice of the right gender if it has
   // one; browser-voice.js's voiceNameFor), rather than the browser's default voice, whoever that is.
   if (!voiceName) voiceName = await resolveVoiceFor(MALE.has(avatar) ? "male" : "female", globalThis.navigator?.language) || undefined;
-  const viewer = await OpenAvatarViewer.create(canvas, { modelUrl: modelUrl || `../../avatars/${avatar}/${quality}.bin`, background, pointer, on: { progress: onProgress } });
+  const viewer = await OpenAvatarViewer.create(canvas, { modelUrl: modelUrl || modelFileUrl(avatar, quality), background, pointer, on: { progress: onProgress } });
   await OpenAvatarViewer.loadLexicon();                           // optional pronouncing dictionary: better lip shapes
   // The default camera frames a close talking-head shot (her hairline runs off the top of the canvas); a page with
   // more room to show her in can pull back and down instead, with { zoom, pitch } (see openavatar-viewer.js's own

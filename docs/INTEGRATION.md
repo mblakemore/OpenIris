@@ -44,14 +44,14 @@ Plain ES modules: no build step, no npm package, no run-time dependencies, no se
 | `viewer/openavatar-behaviour.js` | Optional. Breathing, blinks, gaze, conversation states, head motion from the voice, expression tags. |
 | `viewer/openavatar-align.js` | Optional. Text + audio in, per-character timings out, in the browser. It imports `./openavatar-viewer.js`: keep the two together. |
 | `viewer/lexicon/cmudict.txt` | Optional pronouncing dictionary (3.3 MB) and its license file. Improves lip shapes with timed speech. The viewer looks for it at `lexicon/` next to `openavatar-viewer.js`. |
-| `avatars/<id>/full.bin`, `small.bin`, `tiny.bin` | One avatar in three sizes. You need one file. |
+| `avatars/<id>/full.bin`, `small.bin`, `tiny.bin` | One avatar in three sizes. You need one file. The published site loads them from a storage bucket instead, and Thrag's `full.bin` (over git's 100 MiB limit) is only there: `avatars/files.js`'s `modelFileUrl(id, size)` gives the right address for either. |
 | `media/samples/<id>.wav`, `<id>.json` | A short line in each front-facing avatar's voice, with its text and character timings. |
 
 Two upstream modules, `openavatar-listen.js` (microphone listener) and `openavatar-attention.js` (camera attention), are not part of this kit.
 
 ## The avatars
 
-All nine are fictional characters, not likenesses of real people. Every model has the same canvas aspect, 704 / 793.
+All eleven are fictional characters, not likenesses of real people. Every model has the same canvas aspect, 704 / 793.
 
 | id | Who | File size: full / small / tiny | Gaussians: full / small / tiny |
 |---|---|---|---|
@@ -63,6 +63,8 @@ All nine are fictional characters, not likenesses of real people. Every model ha
 | `soli` | fire elemental, 20s (flame-like hair, ember freckles) | 53.0 / 29.0 / 4.1 MB | 138,708 / 75,926 / 10,789 |
 | `ash` | autumn spirit, a man (gold-to-crimson hair with leaves) | 51.1 / 27.5 / 3.9 MB | 133,638 / 71,919 / 9,999 |
 | `basalt` | stone golem (dark basalt, moss brows, a glowing amber crack) | 73.6 / 39.0 / 7.1 MB | 192,547 / 101,978 / 18,564 |
+| `thrag` | orc quartermaster (green skin, tusks, a red mohawk, a fur collar) | 112.4 / 54.1 / 8.6 MB | 294,040 / 141,620 / 22,511 |
+| `velisse` | alien ambassador from an ocean world (blue skin, a shell-like crest, ear fins) | 100.7 / 57.8 / 13.6 MB | 263,572 / 151,311 / 35,444 |
 | `iris-360` | Iris, viewable from every side | 56.5 / 35.2 / 2.3 MB | 247,571 / 154,376 / 10,000 |
 
 Sizes are the files on disk (1 MB = 1,000,000 bytes). Use `full` on a desktop, `small` on phones, and `tiny` in tests or where the
@@ -72,10 +74,12 @@ download matters most. `tiny` has a softer face; every mouth shape still works.
 
 | Models | Controls | Head |
 |---|---|---|
-| `iris`, `sofia`, `marcus`, `nami`, `soli`, `ash` | Speech shapes `ah wide oo ee mid smile press`; gaze `gazeX gazeY`; `blink`; `browUp`, `furrow`; `breath`; seven trained expressions `xBrowUp xFrown xEyeSmile xSmileOpen xEyesWide xSad xSmileAh` | The camera stays in front. The head turns up to ±40°, tilts ±3° up and down, and rolls −1° to +4°. |
+| `iris`, `sofia`, `marcus`, `nami`, `soli`, `ash`, `thrag`, `velisse` | Speech shapes `ah wide oo ee mid smile press`; gaze `gazeX gazeY`; `blink`; `browUp`, `furrow`; `breath`; seven trained expressions `xBrowUp xFrown xEyeSmile xSmileOpen xEyesWide xSad xSmileAh` | The camera stays in front. The head turns up to ±40°, tilts ±3° up and down, and rolls −1° to +4°. |
 | `nova` | Speech shapes, gaze and `blink` only: `ah wide oo ee mid smile press gazeX gazeY blink` | The camera stays in front. The head turns up to ±40°, tilts ±2° up and down, and rolls −1° to +4°. |
 | `ash` | As `iris` | As `iris`, but the head turns only up to ±9°: his model is clean only that far, and the viewer limits every turn to it. |
 | `basalt` | The same controls as `iris`, listed in another order (look them up by name) | As `iris`, but the head turns only up to ±12°. |
+| `thrag` | As `iris` | As `iris`, but the head turns only up to ±23.5°. |
+| `velisse` | As `iris` | As `iris`, but the head turns only up to ±13.5°. |
 | `iris-360` | Speech shapes and gaze only: `ah wide oo ee mid smile press gazeX gazeY` | Orbit: the camera goes all the way round (`setPose({ orbit })`). Head turn ±34°, tilt ±2°. |
 
 `iris-360` has no blink, brow, breath or expression controls. The behaviour module runs on it, but its blinks and expression cues
@@ -86,12 +90,14 @@ do nothing there, and `v.blink()` returns `false`.
 | id | Known limits |
 |---|---|
 | `iris` | Big grins and laughs show a narrow mouth slit with see-through tooth edges. A faint blue-grey patch under the lower lip at 15° to 30° turns to one side. Faint smudges beside and under the mouth, most on "oo" and turned right; a red patch on the lower lip in "ah". |
-| `sofia` | Black between the upper lip and the teeth in open smiles; the teeth look a little grey, and the wide mouth can look cut out, with specks at one corner. A grey-brown patch on the near cheek, ragged ears and, past 30°, a broken far cheek when the head is turned. Loose hair has no strand detail. |
+| `sofia` | The kit caps her `smile` at 0.25 while she speaks (`avatars/behaviour.js`). Black between the upper lip and the teeth in open smiles; the teeth look a little grey, and the wide mouth can look cut out, with specks at one corner. A grey-brown patch on the near cheek, ragged ears and, past 30°, a broken far cheek when the head is turned. Loose hair has no strand detail. |
 | `marcus` | No visible lower-teeth row (a thin dark gap instead). A fine crinkle texture on the forehead. A soft centre line on the lower lip at ee, mm and oo. Slight cheek mottle with a strong eye smile on a turned head. |
 | `nova` | A faint diagonal streak below the collar, at the bottom left. `tiny` is soft and blotchy. No expressions (see the rig table). |
 | `soli` | No visible lower-teeth row, and the upper teeth look a little grey in a wide-open mouth. Her `xSmileOpen` goes up to 0.65, not 1. |
 | `ash` | Turns blur past about 9°, which is why his head limit is 9° (see the rig table). The lower-teeth row hides behind the lower lip. His model also tells the behaviour module (through `viewer.modelHints()`) to leave `xSmileOpen` out and to cap `smile` at 0.25 and `xEyeSmile` at 0.15 while he talks. Past a small sideways gaze one eye ghosts, so his gaze range is narrower than the others'. |
-| `basalt` | `tiny` is blurry, and `small` ghosts slightly in a smile. On wide the mouth pinches at the corners and has a small step near the middle of the lower lip; a slight dip in the chin. His model tells the behaviour module to leave out `xBrowUp`, `xFrown`, `xEyesWide`, `xSmileOpen` and `xSmileAh`, and to cap `xEyeSmile` at 0.15 while he talks. His gaze range is narrow. He is the heaviest model: about 1.4 times the Gaussians of the others, so check the frame rate on a phone. |
+| `basalt` | `tiny` is blurry, and `small` ghosts slightly in a smile. On wide the mouth pinches at the corners and has a small step near the middle of the lower lip; a slight dip in the chin. His model tells the behaviour module to leave out `xBrowUp`, `xFrown`, `xEyesWide`, `xSmileOpen` and `xSmileAh`, and to cap `xEyeSmile` at 0.15 while he talks. His gaze range is narrow. He is heavy: about 1.4 times the Gaussians of the others, so check the frame rate on a phone. |
+| `thrag` | The heaviest model: about 2.3 times the Gaussians of Iris at `full`, so prefer `small` on a phone. A small lip peak beside each tusk on "ah" and "wide", and faint lines beside the tusks on wide turns. Raised brows and wide eyes are mild, so he looks a little stern. His model tells the behaviour module to leave out `xSmileAh` and `xSad`, and to cap `smile` at 0.25 and `xEyeSmile` at 0.15 while he talks. His gaze range is narrow. `tiny` is blurry around the eyes and fur. |
+| `velisse` | Open grins, especially turned, are her weakest expression; her frown is faint and her blink flickers slightly. Past 13.5° small nicks show where the crest meets the skull. A thin pale rim on the jaw and skull against dark backgrounds. Her model carries the same behaviour hints as Thrag's. About twice Iris's Gaussians at `full`. |
 | `nami` | Softer than the others: irises and lashes are soft at 30° turns, there is no lower-teeth row, and the oo opening is small. A pale outline in front of one ear at far turns, a small dark smudge on top of the bun, a faint cyan band at the base of the neck. |
 
 `iris-360` has a softer face than `iris`. On every `tiny` model open smiles look poor, and the behaviour module caps them there:
@@ -103,7 +109,7 @@ Working pages to copy from. Each folder has its own README that says how to run 
 
 | Folder | What it shows |
 |---|---|
-| [`examples/basic/`](../examples/basic/) | The avatar on a page with speech and captions, and a grid of all eight. Start from [`minimal.html`](../examples/basic/minimal.html). |
+| [`examples/basic/`](../examples/basic/) | The avatar on a page with speech and captions, and a grid of all ten. Start from [`minimal.html`](../examples/basic/minimal.html). |
 | [`examples/hologram/`](../examples/hologram/) | A four-sided mirror-pyramid display that can use `iris-360`. |
 | [`examples/agent-server/`](../examples/agent-server/) | A small server through which an agent makes the avatar speak. |
 | [`examples/agent-py/`](../examples/agent-py/) | An agent in Python driving the avatar. |
@@ -283,7 +289,7 @@ The viewer reads the audio clock fresh every frame, so the mouth cannot drift as
 | `instanced` | `true` / `false` forces the draw path. Default: chosen by GPU type ([performance](#browser-support-and-performance)). |
 | `autostart` | `false`: do not start the render loop; call `v.resume()` or `v.renderOnce()`. |
 
-The calls in this block run as written on any of the eight front-facing models:
+The calls in this block run as written on any of the ten front-facing models:
 
 <!-- guide-test: api -->
 ```js
@@ -426,7 +432,7 @@ Two `config` keys, both off by default, for a model whose expressions do not ren
 
 A model can declare these itself, in its header's `rig.behaviour` (the OpenIrisEditor gate writes them, with the head limits
 `rig.yaw_limit` and `rig.pitch_limit`). `createBehaviour` reads them from `v.modelHints()` and puts them under your `config`, so you
-need no per-face code (Ash's and Basalt's models do this), and your page still decides:
+need no per-face code (Ash's, Basalt's, Thrag's and Velisse's models do this), and your page still decides:
 
 - Your `noControls`, even `[]`, replaces the model's list.
 - Your `speakingCaps` object is merged over the model's, control by control; yours wins. `speakingCaps: null` turns the model's
@@ -478,7 +484,7 @@ your page and ease back with `v.setPose({ yaw: 0, pitch: 0 }, { easeS: 0.4 })`.
 
 `persona: { seed }` derives a stable set of habits from a number: where the avatar looks when thinking, which way it tilts, single or
 double nods, how expressive it is. Give each avatar its own seed. Fields can be set directly, as in
-`persona: { seed: 7, expressiveness: 0.9, nodStyle: "single" }`; `DEFAULT_PERSONA` lists them. The eight front-facing models share one
+`persona: { seed: 7, expressiveness: 0.9, nodStyle: "single" }`; `DEFAULT_PERSONA` lists them. The ten front-facing models share one
 rig layout, so everything in this guide works on all of them; on Nova the controls its rig lacks (the rig table) do nothing. They have no voice of their own: use any TTS voice.
 
 ## Filler clips while your agent works
@@ -587,4 +593,4 @@ To update, copy again from a newer release of this repository.
 `node --test tests/guide.test.mjs` reads the code blocks out of this file and runs them in headless Chromium with software GL: the
 minimal page, the timed helper with the sample clip and with the aligner, a Web Audio node with and without `startTime`, the API
 block, the behaviour block (`think`, `speak` with tags and cues, the states after a reply, `yield`, `endReply`), the filler helper,
-clean-up and a second viewer, the error codes, and the controls and head limits of all nine models.
+clean-up and a second viewer, the error codes, and the controls and head limits of all eleven models.

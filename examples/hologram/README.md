@@ -72,7 +72,7 @@ Then:
 
 Tap the screen to show or hide the controls. They hide by themselves after a few seconds.
 
-- **Play / Stop / Loop**: eight recorded lines from `media/samples/` (one per voice), played with their character
+- **Play / Stop / Loop**: ten recorded lines from `media/samples/` (one per voice), played with their character
   timings so the lips close and round at the right moments. Loop repeats the line with a 1.5 second pause.
 - **Use my microphone**: the mouth follows your voice. Your voice is not played back. Needs https or `localhost`.
 - **Size** and **Centre gap**: move the four pictures until each head sits under the middle of one side. A side
@@ -95,7 +95,7 @@ The slider and switch settings are kept in the browser's local storage under `op
 | Option | Meaning |
 |---|---|
 | `?size=tiny` \| `small` \| `full` | Which model file to load. Default `small` (about 28 MB for `iris-360`; `tiny` about 4 MB, `full` about 48 MB). |
-| `?avatar=<id>` | A folder under `avatars/`: `iris-360` (default), or a front-facing avatar: `iris`, `sofia`, `marcus`, `nova`, `nami`, `soli`, `ash`, `basalt`. A front-facing avatar has no sides or back, so all four sides show the same front view. |
+| `?avatar=<id>` | A folder under `avatars/`: `iris-360` (default), or a front-facing avatar: `iris`, `sofia`, `marcus`, `nova`, `nami`, `soli`, `ash`, `basalt`, `thrag`, `velisse`. A front-facing avatar has no sides or back, so all four sides show the same front view. |
 
 Example: `examples/hologram/?avatar=nova&size=tiny`.
 

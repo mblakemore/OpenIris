@@ -13,11 +13,12 @@
 // URL options: ?size=tiny|small|full (default small), ?avatar=<id> (a folder under avatars/, default iris-360).
 import { OpenAvatarViewer } from "../../viewer/openavatar-viewer.js";
 import { AWAKE_SOURCES } from "./awake-video.js";
+import { modelFileUrl } from "../../avatars/files.js";
 
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 const SIZES = ["tiny", "small", "full"], DEFAULT_AVATAR = "iris-360";
-const CLIPS = [["iris", "Iris"], ["sofia", "Sofia"], ["marcus", "Marcus"], ["nova", "Nova"], ["nami", "Nami"], ["soli", "Soli"], ["ash", "Ash"], ["basalt", "Basalt"]];   // media/samples/<id>.wav + <id>.json
+const CLIPS = [["iris", "Iris"], ["sofia", "Sofia"], ["marcus", "Marcus"], ["nova", "Nova"], ["nami", "Nami"], ["soli", "Soli"], ["ash", "Ash"], ["basalt", "Basalt"], ["thrag", "Thrag"], ["velisse", "Velisse"]];   // media/samples/<id>.wav + <id>.json
 const STORE_KEY = "openiris-hologram-v1", HIDE_MS = 6000, LOOP_GAP_MS = 1500, MAX_RENDER = 512;
 const TURN_RAD_PER_S = 0.3;                                       // a lap in about 21 s: a slow turn, not a spin
 
@@ -164,7 +165,7 @@ function resetSides() { sideCache.fill(null); S.side = 0; if (S.viewer && S.orbi
 function modelUrl() {
   const id = q.get("avatar") || DEFAULT_AVATAR, size = SIZES.includes(q.get("size")) ? q.get("size") : "small";
   if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) return null;             // a folder name under avatars/, nothing else
-  return `../../avatars/${id}/${size}.bin`;
+  return modelFileUrl(id, size);                                 // this folder, or the bucket on the published site (avatars/files.js)
 }
 async function loadModel(url) {
   startMsg("Loading the model…");

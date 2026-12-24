@@ -2,7 +2,7 @@
 // worker. The session, the player, the microphone and the mouth are the voice-to-voice example's own modules.
 //
 // Address options (all optional):
-//   avatar=iris|sofia|marcus|nova|nami|soli|ash|basalt  quality=full|small|tiny
+//   avatar=iris|sofia|marcus|nova|nami|soli|ash|basalt|thrag|velisse  quality=full|small|tiny
 //   silence=<ms>      bargein=0|1      mouth=visemes|loudness      vad=silero|energy      hint=0
 //   verify=1          after each reply, compare the streamed audio with the runner's own whole-reply decode (in the turn's stats)
 //   ort=<json>        ONNX session options for experiments, e.g. {"vocoder":{"preferredOutputLocation":null}}

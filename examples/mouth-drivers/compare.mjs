@@ -19,7 +19,7 @@ import { simulateDrivers, compareTracks, decodeWav, openness, frameAccuracy } fr
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "../..");
 export const MODEL_FILE = path.join(HERE, "../voice-to-voice/vendor/headaudio/dist/model-en-mixed.bin");
-export const SAMPLES = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash", "basalt"];
+export const SAMPLES = ["iris", "sofia", "marcus", "nova", "nami", "soli", "ash", "basalt", "thrag", "velisse"];
 /** The rate the page's audio context runs at: the clip is resampled to it, as the page does. */
 export const RATE = 48000;
 

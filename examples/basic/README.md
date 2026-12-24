@@ -6,7 +6,7 @@ A talking avatar on a plain web page. No build step, no server code, no network 
 |---|---|
 | [`minimal.html`](minimal.html) | **Start here.** The smallest useful page, about 60 lines with comments: one canvas, one model, one clip with timings, a Play button. |
 | [`index.html`](index.html) | The full demo: one avatar you can drag, two lines to play, live captions, a guided tour of expressions, an avatar dropdown. |
-| [`grid.html`](grid.html) | The eight avatars side by side, all driven by one clip. |
+| [`grid.html`](grid.html) | The ten avatars side by side, all driven by one clip. |
 
 ## Run it
 
@@ -27,12 +27,12 @@ Then open <http://127.0.0.1:8787/examples/basic/>. Any static web server works. 
 - The greeting is written with expression tags, as a language model would write them (`[smile]`, `[brow]`). The tags are removed from the text and become expressions on the words they sit next to.
 - **Show me what you can do** plays a guided tour of about 34 seconds: head turns, looks up and down, wide eyes, raised brows, a frown, a thinking look, a sad look, a smile, a laugh, a nod, a head shake and a slow blink. Each move is timed on the words (`tour.js`).
 - Between lines an idle director keeps the avatar alive: it looks around and back at you, shifts posture, smiles, breathes and blinks. It glances at your pointer when it comes near the face.
-- The dropdown switches between Iris, Sofia, Marcus, Nova, Nami, Soli, Ash and Basalt. The new model loads behind the current one and is swapped in.
+- The dropdown switches between Iris, Sofia, Marcus, Nova, Nami, Soli, Ash, Basalt, Thrag and Velisse. The new model loads behind the current one and is swapped in.
 
 **`grid.html`**
 
-- The eight avatars load one after another. Pick the hello line or the tour line and press **Play the line**: every mouth follows it, and you hear it once, in Iris's voice.
-- All eight viewers share one `<audio>` element, so they stay in sync. An avatar that finishes loading while the line plays joins at the current word.
+- The ten avatars load one after another. Pick the hello line or the tour line and press **Play the line**: every mouth follows it, and you hear it once, in Iris's voice.
+- All ten viewers share one `<audio>` element, so they stay in sync. An avatar that finishes loading while the line plays joins at the current word.
 - Drag any face to turn them all. Faces scrolled off screen stop drawing.
 
 **`minimal.html`**
@@ -43,14 +43,14 @@ Then open <http://127.0.0.1:8787/examples/basic/>. Any static web server works. 
 
 | Option | Effect |
 |---|---|
-| `index.html#sofia` or `index.html?avatar=sofia` | Start with that avatar (`iris`, `sofia`, `marcus`, `nova`, `nami`, `soli`, `ash`, `basalt`). The hash wins if both are given. |
+| `index.html#sofia` or `index.html?avatar=sofia` | Start with that avatar (`iris`, `sofia`, `marcus`, `nova`, `nami`, `soli`, `ash`, `basalt`, `thrag`, `velisse`). The hash wins if both are given. |
 | `?quality=full` / `small` / `tiny` | Choose the model size on any of the three pages. |
 
 Without `?quality=`, `index.html` loads the full model (45 to 49 MB) on a device with a mouse and the small one (about 28 MB) on phones and tablets. `grid.html` and `minimal.html` load the small models. The tiny models (about 4 MB) load fast but look soft in close-up.
 
 ## Voices and clips
 
-| Line | Iris | Marcus, Basalt | Sofia, Nova, Nami, Soli, Ash |
+| Line | Iris | Marcus, Basalt | Sofia, Nova, Nami, Soli, Ash, Thrag, Velisse |
 |---|---|---|---|
 | Greeting | `clips/sample.mp3` | `clips/marcus_hello.mp3`, `clips/basalt_hello.mp3` | the avatar's own sample line, `media/samples/<id>.wav` |
 | Tour | `clips/sample2.mp3` | `clips/marcus_story.mp3`, `clips/basalt_story.mp3` | Iris's recording, `clips/sample2.mp3` |
@@ -92,6 +92,6 @@ It checks that:
 - `minimal.html` loads, the mouth is closed before Play, the mouth controls open and close after Play, and the caption grows.
 - `index.html` loads Iris, the greeting moves the mouth, the caption highlights one word and moves on, the button turns into Stop and back, the tour fires its first move, and Reset view returns the camera.
 - `?avatar=sofia` loads Sofia and plays her own line; the dropdown then swaps to Marcus, updates the hash and plays his recording; `#nami` loads Nami.
-- `grid.html` loads all eight models, and after Play every face receives word events and moves its mouth while the one shared clip plays.
+- `grid.html` loads all ten models, and after Play every face receives word events and moves its mouth while the one shared clip plays.
 - No page logs an error.
 

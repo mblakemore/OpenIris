@@ -10,7 +10,7 @@ npm run serve        # then open http://127.0.0.1:8787/examples/mouth-drivers/
 ```
 
 The page needs no server of its own and sends nothing anywhere: the three mouths and the numbers are worked out in the
-browser. Pick an avatar and one of the eight recorded lines (`media/samples/<id>.wav` with its timings), press **Play**, or
+browser. Pick an avatar and one of the ten recorded lines (`media/samples/<id>.wav` with its timings), press **Play**, or
 drag the slider or the plot to hold one moment still. `?avatar=`, `?clip=` and `?quality=small|tiny|full` do the same from
 the address.
 
@@ -27,7 +27,7 @@ the address.
 - **You have timings** (a speech service that reports them, or text you can align to the audio with the viewer's
   aligner): use the timed driver. It is the only one that knows which sound is being said.
 - **You have sound and nothing else** (a speech-to-speech model, a recording, a voice with no timings) and you own the
-  audio graph: shapes from audio. Over the eight lines here it follows the timed mouth more closely than loudness does and
+  audio graph: shapes from audio. Over the ten lines here it follows the timed mouth more closely than loudness does and
   is not early or late. It costs more to set up: an audio worklet, a 14 kB model file, and the sound must pass through
   your own Web Audio nodes with a delay of 0.12 s or more. [`../voice-to-voice/player.js`](../voice-to-voice/player.js)
   shows the whole graph.
@@ -62,7 +62,7 @@ The plot shows the three openings over the line.
 
 ## Measured
 
-**The eight recorded lines of this repository** (Kokoro voices, 6.4 to 9.4 s each). These figures come from
+**The ten recorded lines of this repository** (Kokoro voices, 6.4 to 9.7 s each). These figures come from
 `node examples/mouth-drivers/compare.mjs`; the page shows the same ones, and the test checks that it does.
 
 | Line | Opening correlation: shapes / loudness | Best lag: shapes / loudness | Average difference: shapes / loudness | Phrase starts matched: shapes / loudness | Right sound (shapes) |
@@ -75,11 +75,13 @@ The plot shows the three openings over the line.
 | Soli | 0.80 / 0.69 | 0 / -17 ms | 0.14 / 0.23 | 6 of 6 / 6 of 6 | 25 % |
 | Ash | 0.77 / 0.53 | -17 / -17 ms | 0.15 / 0.36 | 5 of 5 / 5 of 5 | 22 % |
 | Basalt | 0.63 / 0.52 | 0 / -33 ms | 0.22 / 0.30 | 6 of 11 / 7 of 11 | 21 % |
-| **All eight** | **0.68 / 0.55** | | **0.19 / 0.29** | **35 of 53 / 34 of 53** | **22 %** |
+| Thrag | 0.84 / 0.72 | 0 / -33 ms | 0.12 / 0.22 | 8 of 8 / 8 of 8 | 27 % |
+| Velisse | 0.79 / 0.72 | 0 / -17 ms | 0.15 / 0.23 | 6 of 7 / 6 of 7 | 29 % |
+| **All ten** | **0.71 / 0.58** | | **0.18 / 0.28** | **49 of 68 / 48 of 68** | **23 %** |
 
-In plain words: shapes from audio follows the timed mouth better than loudness on seven lines of eight and about equally on
+In plain words: shapes from audio follows the timed mouth better than loudness on nine lines of ten and about equally on
 Nova's. It is on time, where loudness runs up to 67 ms early. It does not tell the sounds apart: the nearest shape is
-right for 14 to 25 % of frames, and a vowel is told from a consonant for 50 to 64 %. Soli's, Ash's and Basalt's reference timings come from the kit's own aligner (`viewer/openavatar-align.js`), which also works from the sound, so their figures flatter the audio drivers a little. The jaw alone and the lip closures
+right for 14 to 29 % of frames, and a vowel is told from a consonant for 50 to 65 %. Soli's, Ash's, Basalt's, Thrag's and Velisse's reference timings come from the kit's own aligner (`viewer/openavatar-align.js`), which also works from the sound, so their figures flatter the audio drivers a little. The jaw alone and the lip closures
 are followed poorly by both (jaw 0.17 to 0.42 for shapes and 0.36 to 0.58 for loudness; lip press 0.32 or less for
 shapes and 0.41 or less for loudness).
 
@@ -109,7 +111,7 @@ visemes, with its prototypes unchanged.
 ## Command line
 
 ```bash
-node examples/mouth-drivers/compare.mjs                 # all eight lines, and the totals
+node examples/mouth-drivers/compare.mjs                 # all ten lines, and the totals
 node examples/mouth-drivers/compare.mjs --clip nova     # one line
 node examples/mouth-drivers/compare.mjs --clip path/to/clip --json out.json
 ```
@@ -125,8 +127,8 @@ node --test tests/mouth-drivers.test.mjs      # from the repository root
 ```
 
 - Under Node: the measures on made-up series (correlation, best lag, phrase starts, opening, jaw); the WAV reader; the three
-  drivers on all eight lines (every driver opens the mouth and shuts it after the line; shapes from audio is within 35 ms
-  of the timed mouth on every line and closer than loudness over the eight).
+  drivers on all ten lines (every driver opens the mouth and shuts it after the line; shapes from audio is within 35 ms
+  of the timed mouth on every line and closer than loudness over the ten).
 - In headless Chromium with software rendering and the tiny models, 1280 by 800: the page loads three faces; the table
   is full and its figures are the command line's; for each face, the picture of the mouth at that driver's widest opening
   differs from the picture with the mouth shut, and the same moment drawn twice does not differ; Play gives sound at the

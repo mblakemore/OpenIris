@@ -3,3 +3,6 @@ test-results/
 playwright-report/
 .cache/
 *.log
+
+# Too big for git (over 100 MiB): only in the bucket. See avatars/files.js.
+avatars/thrag/full.bin

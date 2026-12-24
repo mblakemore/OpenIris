@@ -10,14 +10,19 @@
 | **Soli** | v005 | `soli/full.bin`, `soli/small.bin`, `soli/tiny.bin` | [`soli/PROVENANCE.md`](soli/PROVENANCE.md) |
 | **Ash** | v008 | `ash/full.bin`, `ash/small.bin`, `ash/tiny.bin` | [`ash/PROVENANCE.md`](ash/PROVENANCE.md) |
 | **Basalt** | v007 | `basalt/full.bin`, `basalt/small.bin`, `basalt/tiny.bin` | [`basalt/PROVENANCE.md`](basalt/PROVENANCE.md) |
+| **Thrag** | v005 | `thrag/full.bin` (in the bucket only), `thrag/small.bin`, `thrag/tiny.bin` | [`thrag/PROVENANCE.md`](thrag/PROVENANCE.md) |
+| **Velisse** | v003 | `velisse/full.bin`, `velisse/small.bin`, `velisse/tiny.bin` | [`velisse/PROVENANCE.md`](velisse/PROVENANCE.md) |
 | **Iris, 360°** | v6b | `iris-360/full.bin`, `iris-360/small.bin`, `iris-360/tiny.bin` | [`iris-360/PROVENANCE.md`](iris-360/PROVENANCE.md) |
 
 All are fictional characters, not likenesses of real people. The training images of Iris, Sofia, Marcus, Nova, Nami and
 the 360° model were generated with Wan 2.2 T2V-A14B (Apache-2.0). Soli and Ash were made from a generated portrait with
 image models instead (Z-Image-Turbo, FLUX.2 [klein] 4B and Qwen-Image-Edit-2511, all Apache-2.0); their own files say how.
 Basalt's portrait and stills were made with FLUX.2 [klein] 4B, a RefControl LoRA for it and Qwen-Image-Edit-2511 (all
-Apache-2.0); his file says how. The 360° model is Iris again, trained on views from all around. `catalogue.json` records the
+Apache-2.0); his file says how. Thrag's and Velisse's portraits and stills were made with FLUX.2 [klein] 4B alone. The 360° model is Iris again, trained on views from all around. `catalogue.json` records the
 size and SHA-256 of each file.
+
+The published site loads the model files from a public storage bucket rather than from GitHub Pages (`files.js`).
+Thrag's `full.bin` is too big for git, so it is only there.
 
 ## License
 
